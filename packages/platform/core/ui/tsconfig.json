@@ -1,0 +1,15 @@
+{
+    "extends": "@io-platform/dev-config/tsconfig/tsconfig",
+    "compilerOptions": {
+        "rootDir": "./src",
+        "types": ["vite/client","element-plus/global"]
+    },
+    "include": [
+        "src/**/*.ts",
+        "src/**/*.d.ts",
+        "src/**/*.tsx",
+        "src/**/*.vue",
+        "../../../../node_modules/@io-platform/core-common/src/types/**/*.d.ts"
+    ],
+    "exclude": ["node_modules"]
+}
