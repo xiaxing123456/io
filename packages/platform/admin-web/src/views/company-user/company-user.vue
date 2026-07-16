@@ -8,7 +8,7 @@
   </div>
 </template>
 <script lang="ts" setup>
-import { companyUser } from '@admin-vue/views/company-user/company-user';
+import { companyUser } from '@admin-web/views/company-user/company-user';
 
 const { pltGridRef, pltGridOption } = companyUser();
 </script>

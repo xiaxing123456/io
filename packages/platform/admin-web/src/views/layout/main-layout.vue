@@ -35,10 +35,14 @@ const layoutMainList = ref([
   height: 100%;
   width: 100%;
   overflow: hidden;
+  color: var(--plt-color-text-primary);
+  background-color: var(--plt-color-bg-container);
+
   .app-body {
     width: 100%;
     height: calc(100% - 50px);
     padding: 20px;
+    background-color: var(--plt-color-bg-page);
   }
 }
 </style>

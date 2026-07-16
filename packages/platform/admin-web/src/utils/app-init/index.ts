@@ -3,11 +3,13 @@ import type { App } from 'vue';
 import { setupI18n } from '@admin-web/i18n';
 import { initRouter } from '@admin-web/router';
 import { initStores } from '@admin-web/stores';
+import { appAccessStore } from '@admin-web/stores/modules/app-access';
 import { envVariables } from '@admin-web/utils/env-var';
 
 // element-plus
 import ElementPlus from 'element-plus';
 import 'element-plus/dist/index.css';
+import 'element-plus/theme-chalk/dark/css-vars.css';
 
 // vxe-table
 import VxeUITable from 'vxe-table';
@@ -40,8 +42,9 @@ export const initApp = async (app: App) => {
 
   // 配置 pinia-store
   await initStores(app, { namespace });
+  appAccessStore().initializeAppearance();
 
   // 配置路由
-  initRouter(app);
+  await initRouter(app);
   return app;
 };

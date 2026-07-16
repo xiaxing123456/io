@@ -1,5 +1,5 @@
 <template>
-  <vxe-modal ref="pltDialogRef" class="plt-dialog" v-bind="modalAttrs">
+  <vxe-modal ref="pltDialogRef" v-bind="modalAttrs">
     <template v-for="slotName in passthroughSlotNames" :key="slotName" #[slotName]="slotProps">
       <slot :name="slotName" v-bind="slotProps || {}" />
     </template>
@@ -21,7 +21,7 @@ import { computed, useSlots } from 'vue';
 import { pltDialog } from './plt-dialog';
 
 defineOptions({
-  name: 'PltDIalog',
+  name: 'PltDialog',
 });
 
 const props = withDefaults(defineProps<PltDialogProps>(), {

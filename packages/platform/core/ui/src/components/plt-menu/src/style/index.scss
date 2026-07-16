@@ -150,7 +150,7 @@
 .collapse-animation,
 .submenu {
   border: 1px solid var(--plt-basic-border-color-minor);
-  box-shadow: var(--el-box-shadow-light);
+  box-shadow: var(--plt-shadow-popup);
 }
 
 .collapse-animation {
@@ -236,7 +236,7 @@
 
 .el-popper.menu-tooltip {
   background-color: var(--plt-menu-background-color) !important;
-  box-shadow: var(--el-box-shadow-light) !important;
+  box-shadow: var(--plt-shadow-popup) !important;
   font-size: var(--plt-basic-font-size-xs) !important;
   border-radius: var(--plt-basic-radius-s);
 

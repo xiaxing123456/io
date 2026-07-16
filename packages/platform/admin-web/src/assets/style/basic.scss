@@ -5,6 +5,25 @@ body,
   height: 100%;
 }
 
+html {
+  color-scheme: light;
+}
+
+body {
+  color: var(--plt-color-text-primary);
+  background-color: var(--plt-color-bg-page);
+  font-size: var(--plt-basic-font-size-common);
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
+}
+
 body,
 div,
 dl,

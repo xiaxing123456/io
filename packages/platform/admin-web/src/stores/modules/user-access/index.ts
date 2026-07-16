@@ -172,9 +172,14 @@ export const userAccessStore = defineStore(PiniaName.UserAccess, {
     clearInfo() {
       this.clearToken();
       this.userInfo = null;
+
+      this.navigationType = MenuStatus.CompanyPerson;
+      this.menuTreeList = [];
+
+      this.clearUserTab(ClearUserTabType.CloseAll);
     },
   },
   persist: {
-    pick: ['accessToken', 'timeStamp', 'userInfo', 'menuTreeList'],
+    pick: ['accessToken', 'timeStamp', 'userInfo', 'navigationType', 'menuTreeList', 'userTabs'],
   },
 });

@@ -1,0 +1,18 @@
+.plt-dialog {
+  width: 100%;
+  .is--visible.is--mask:before {
+    background: rgba(0, 0, 0, 0.5);
+  }
+}
+
+.plt-dialog.type--modal {
+  position: fixed;
+  .vxe-modal--box {
+    position: absolute;
+    border-radius: 0;
+    background-color: var(--plt-dropdown-background-color);
+    border: 0;
+    color: var(--plt-basic-color-text-main);
+    font-size: var(--plt-basic-font-size-common);
+  }
+}
