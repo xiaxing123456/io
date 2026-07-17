@@ -19,7 +19,7 @@ export const userAccessStore = defineStore(PiniaName.UserAccess, {
     return {
       accessToken: null,
       timeStamp: 0,
-      tokenTimeoutValue: 2 * 3600 * 1000, // 默认2小时
+      tokenTimeoutValue: 24 * 3600 * 1000, // 默认2小时
       userInfo: null,
       navigationType: MenuStatus.CompanyPerson,
       menuTreeList: [],

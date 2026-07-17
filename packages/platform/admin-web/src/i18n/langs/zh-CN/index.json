@@ -1,6 +1,9 @@
 {
   "admin-web": {
-    "global": {},
+    "global": {
+      "cancel_btn": "取消",
+      "confirm_btn": "确定"
+    },
     "message": {
       "placeholder": {
         "span_input": "请输入",

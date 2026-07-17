@@ -1,12 +1,8 @@
-/* 处理 input 的白/蓝边 */
-.el-input__inner {
-  box-shadow: none !important;
-  --el-select-input-focus-border-color: none !important;
-}
-
-// 处理 input 白色背景
-.el-input__wrapper {
-  background: none !important;
-  box-shadow: none !important;
-  --el-select-input-focus-border-color: none !important;
+// el-button
+.el-button {
+  min-width: 96px;
+  height: 36px;
+  min-height: 0;
+  padding: var(--plt-basic-padding-s);
+  line-height: 1;
 }

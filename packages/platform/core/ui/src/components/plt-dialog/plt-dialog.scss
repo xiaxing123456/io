@@ -10,9 +10,55 @@
   .vxe-modal--box {
     position: absolute;
     border-radius: 0;
-    background-color: var(--plt-dropdown-background-color);
+    background: linear-gradient(180deg, #e2ebfc, #ffffff 180px);
     border: 0;
     color: var(--plt-basic-color-text-main);
     font-size: var(--plt-basic-font-size-common);
+
+    .vxe-modal--header {
+      height: 56px;
+      font-weight: normal;
+      padding-left: var(--plt-basic-padding-common);
+      border-bottom: 0;
+      flex-shrink: 0;
+      background-color: transparent;
+
+      .vxe-modal--header-title {
+        font-size: var(--plt-basic-font-size-common);
+      }
+      .vxe-modal--header-title::before {
+        content: '\e778';
+        font-family: iconfont;
+
+        display: inline-block;
+        background: url('../../assets/images/empty/dialog-title.webp') no-repeat center center;
+        margin-right: var(--plt-basic-margin-s);
+        color: var(--plt-basic-color-primary-16);
+        font-size: var(--plt-basic-font-size-m);
+        font-weight: 400;
+      }
+      .vxe-modal--zoom-btn,
+      .vxe-modal--close-btn {
+        font-size: var(--plt-basic-icon-size-common);
+      }
+    }
+
+    .vxe-modal--body {
+      .vxe-modal--content {
+        padding: 0 var(--plt-basic-padding-common);
+        overflow: auto;
+        overflow-x: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+    }
+
+    .vxe-modal--footer {
+      padding: var(--plt-basic-padding-common);
+      text-align: center;
+      &:empty {
+        display: none;
+      }
+    }
   }
 }

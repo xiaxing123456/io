@@ -48,6 +48,6 @@ const passthroughSlotNames = computed(() =>
 const { pltDialogRef, modalAttrs } = pltDialog(props, emits);
 </script>
 
-<style lang="scss" scoped>
+<style lang="scss">
 @use './plt-dialog.scss';
 </style>

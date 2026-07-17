@@ -41,7 +41,11 @@
     </el-dropdown>
   </div>
 
-  <user-info-dialog v-if="userInfoDialog.isShow" v-model="userInfoDialog.isShow"></user-info-dialog>
+  <user-info-dialog
+    v-if="userInfoDialog.isShow"
+    v-model="userInfoDialog.isShow"
+    :user-id="userInfo.id"
+  ></user-info-dialog>
 </template>
 <script lang="ts" setup>
 import UserInfoDialog from '@admin-web/views/layout/components/app-header/components/user-info-dialog/user-info-dialog.vue';
@@ -53,6 +57,7 @@ import { computed, ref } from 'vue';
 const appAccess = appAccessStore();
 const userAccess = userAccessStore();
 const userInfo = computed(() => ({
+  id: userAccess.userInfo?.id || -1,
   avatar: userAccess.userInfo?.avatar || '',
   username: userAccess.userInfo?.nickname || '',
   showName: true,

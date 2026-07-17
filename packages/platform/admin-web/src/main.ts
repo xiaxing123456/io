@@ -1,3 +1,6 @@
+// 优先注册全局变量
+import '@admin-web/utils/global-var';
+
 import { initApp } from '@admin-web/utils/app-init';
 import { createApp } from 'vue';
 import App from './App.vue';

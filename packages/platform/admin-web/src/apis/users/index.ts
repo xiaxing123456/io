@@ -1,6 +1,6 @@
+import { LoginDto, LoginVo, SysRoleVo } from '@admin-web/apis/users/index.type';
 import { envMicrServices } from '@admin-web/utils/env-var';
 import { reqGet, reqPost } from '@admin-web/utils/request';
-import { LoginDto, LoginVo } from './index.type';
 
 const baseUrl = envMicrServices.managerServer;
 
@@ -16,6 +16,12 @@ export const login = async (params: LoginDto): Promise<{ data: LoginVo }> => {
   });
 };
 
+/** 获取当前用户菜单 */
 export const currentUserMenu = () => {
   return reqGet(`${baseUrl}/sys/navMenu/currentUserMenu`);
+};
+
+/** 按照用户id获取角色列表 */
+export const getRoleListByUserId = (params: { userId: number }): Promise<{ data: SysRoleVo[] }> => {
+  return reqPost(`${baseUrl}/sys/role/getRoleListByUserId`, params);
 };
