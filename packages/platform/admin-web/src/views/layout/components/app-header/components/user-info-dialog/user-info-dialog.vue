@@ -6,16 +6,19 @@
     :before-hide-method="handleClose"
     @show="showDialog"
   >
-    <div ref="dialogRef" class="">
+    <div ref="dialogRef" class="plt-container">
       <el-form ref="formRef" :model="formData" label-position="top">
-        <el-form-item label="姓名">
-          <el-input v-model="formData.username"></el-input>
-        </el-form-item>
         <el-form-item label="账户">
-          <el-input v-model="formData.accountName"></el-input>
+          <el-input v-model="formData.accountName" maxlength="22"></el-input>
+        </el-form-item>
+        <el-form-item label="姓名">
+          <el-input v-model="formData.username" maxlength="50"></el-input>
         </el-form-item>
         <el-form-item label="电话">
-          <el-input v-model="formData.phone"></el-input>
+          <el-input v-model="formData.phone" maxlength="11"></el-input>
+        </el-form-item>
+        <el-form-item label="个人描述">
+          <el-input v-model="formData.description" type="textarea" maxlength="255"></el-input>
         </el-form-item>
       </el-form>
     </div>
@@ -32,7 +35,7 @@
   </plt-dialog>
 </template>
 <script lang="ts" setup>
-import { getRoleListByUserId } from '@admin-web/apis/users';
+import { getRoleListByUserId, updateProfileInfo } from '@admin-web/apis/users';
 import { useApi } from '@admin-web/composables/use-api';
 import { t } from '@admin-web/i18n';
 import { userAccessStore } from '@admin-web/stores/modules/user-access';
@@ -52,6 +55,7 @@ const formData = reactive({
   username: '',
   accountName: '',
   phone: '',
+  description: '',
 });
 
 const initDialog = useApi(async () => {
@@ -75,7 +79,20 @@ const handleClose = () => {
   emit('update:modelValue', false);
 };
 
-const handleSubmit = () => {};
+const handleSubmit = useApi(async () => {
+  try {
+    const params = {
+      accountName: formData.accountName,
+      nickname: formData.username,
+      phone: formData.phone,
+      description: formData.description,
+      avatar: '',
+    };
+    await updateProfileInfo(params);
+  } catch (error) {
+    logger.log(error);
+  }
+}, dialogRef).fetchResource;
 </script>
 
 <style lang="scss" scoped></style>

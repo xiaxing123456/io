@@ -1,6 +1,11 @@
-import { LoginDto, LoginVo, SysRoleVo } from '@admin-web/apis/users/index.type';
+import {
+  LoginDto,
+  LoginVo,
+  SysRoleVo,
+  UpdateOwnProfileDto,
+} from '@admin-web/apis/users/index.type';
 import { envMicrServices } from '@admin-web/utils/env-var';
-import { reqGet, reqPost } from '@admin-web/utils/request';
+import { reqGet, reqPost, reqPut } from '@admin-web/utils/request';
 
 const baseUrl = envMicrServices.managerServer;
 
@@ -24,4 +29,9 @@ export const currentUserMenu = () => {
 /** 按照用户id获取角色列表 */
 export const getRoleListByUserId = (params: { userId: number }): Promise<{ data: SysRoleVo[] }> => {
   return reqPost(`${baseUrl}/sys/role/getRoleListByUserId`, params);
+};
+
+/** 修改当前用户资料 */
+export const updateProfileInfo = (params: UpdateOwnProfileDto) => {
+  return reqPut(`${baseUrl}/user/updateProfileInfo`, params);
 };

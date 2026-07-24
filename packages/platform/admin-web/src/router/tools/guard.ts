@@ -30,16 +30,19 @@ export const useRouteGuard = (router: Router, options?: UseRouteGuardOptions): R
    * @param from
    * @param next
    */
-  const handleRoutePermission = (
+  const handleRoutePermission = async (
     to: RouteLocationNormalizedGeneric,
     _from: RouteLocationNormalizedLoadedGeneric,
     next: NavigationGuardNext
   ) => {
-    const userStore = userAccessStore();
+    const userAccess = userAccessStore();
 
     // 如果是默认首页
     if (to.path === '/') {
-      const defaultHomeMenu = userStore.defaultHomeMenu;
+      const defaultHomeMenu = userAccess.defaultHomeMenu;
+      if (!defaultHomeMenu) {
+        await userAccess.initServer();
+      }
       if (defaultHomeMenu) {
         next({
           ...defaultHomeMenu.routerLink,
@@ -47,9 +50,10 @@ export const useRouteGuard = (router: Router, options?: UseRouteGuardOptions): R
         });
         return;
       }
-      next({
-        name: 'PageError403',
-      });
+      if (defaultHomeMenu)
+        next({
+          name: 'PageError403',
+        });
       return;
     }
     next();
