@@ -1,24 +1,39 @@
 <template>
-  <vxe-grid ref="pltGridRef" class="plt-grid" v-bind="getAttrs"></vxe-grid>
+  <vxe-grid
+    ref="pltGridRef"
+    class="plt-grid"
+    v-bind="getAttrs"
+    @cell-click="onCellClick"
+    @checkbox-change="onCheckboxChange"
+  >
+    <template v-for="slotName in slotNames" :key="slotName" #[slotName]="slotProps">
+      <slot :name="slotName" v-bind="slotProps || {}"></slot>
+    </template>
+  </vxe-grid>
 </template>
 <script lang="ts" setup>
-import type { PltGridEmits, PltGridOwnProps } from '../../types/plt-grid/plt-grid';
-
 import { pltGrid } from './plt-grid';
 defineOptions({
   name: 'PltGrid',
   inheritAttrs: false,
 });
 
-const props = withDefaults(defineProps<PltGridOwnProps>(), {
-  showDragBtn: false,
-  multipleChoice: true,
-  customColumnDrag: false,
+const props = defineProps({
+  multipleChoice: {
+    type: Boolean,
+    default: true,
+  },
 });
 
-const emits = defineEmits<PltGridEmits>();
+const { pltGridRef, getAttrs, slotNames, onCellClick, onCheckboxChange } = pltGrid(props);
 
-const { pltGridRef, getAttrs } = pltGrid(props, emits);
+defineExpose({
+  pltGridRef,
+});
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.plt-grid {
+  user-select: none;
+}
+</style>

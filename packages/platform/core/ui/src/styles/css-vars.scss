@@ -49,6 +49,13 @@
   --plt-basic-padding-xxxl: 48px;
   --plt-basic-padding-common: var(--plt-basic-padding-s);
 
+  /* 按钮 */
+  --plt-btn-height: 36px;
+  --plt-btn-min-width: 96px;
+  --plt-btn-margin: 12px;
+  --plt-btn-default-background-color: transparent;
+  --plt-btn-disabled-opacity: 0.5;
+
   /* 圆角 */
   --plt-basic-radius-xs: 2px;
   --plt-basic-radius-s: 4px;
@@ -78,10 +85,21 @@
   --plt-basic-color-text-minor-dark: #666666; // 次要文本色
   --plt-basic-color-text-minor-light: #999999; // 次要文本色
   --plt-basic-color-text-explain: #cccccc; // 说明性文本色
+  --plt-basic-color-text-disabled: var(--plt-basic-color-text-minor-light); // 禁用文本色
 
   /* 边框色 */
   --plt-basic-border-color-main: #d6d6d6;
   --plt-basic-border-color-minor: #e5e5e5;
+
+  /**
+    滚动条颜色
+    */
+  --plt-scrollbar-thumb-color: #d7d7d7;
+
+  /**
+    滚动条hover颜色
+    */
+  --plt-scrollbar-thumb-hover-color: #999999;
 
   /* 语义色 */
   --plt-color-bg-page: #f5f7fa;
@@ -142,6 +160,7 @@
   --plt-basic-color-text-minor-dark: #a3a6ad;
   --plt-basic-color-text-minor-light: #8d9095;
   --plt-basic-color-text-explain: #6c6e72;
+  --plt-basic-color-text-disabled: var(--plt-basic-color-text-minor-light);
 
   --plt-basic-border-color-main: #4c4d4f;
   --plt-basic-border-color-minor: #363637;

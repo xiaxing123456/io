@@ -23,4 +23,6 @@ export const envVariables = {
 export const envMicrServices = {
   /** ## 后台管理服务 */
   managerServer: import.meta.env.VITE_MANAGER_SERVER,
+  /** ## 文件服务 */
+  fileServer: import.meta.env.VITE_FILE_SERVER,
 };

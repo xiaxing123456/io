@@ -88,6 +88,7 @@ export default defineComponent({
     const resolvedIconComponent = computed(() => {
       const iconKey: string | undefined = props.icon;
 
+      console.log('iconKey', iconKey);
       // 第一步：从 props.icon 中提取（如果存在）
       if (typeof iconKey === 'string' && iconKey.trim()) {
         const directMatch = fontToSvgMap[iconKey] || iconKey;

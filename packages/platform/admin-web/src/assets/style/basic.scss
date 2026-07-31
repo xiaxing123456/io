@@ -80,3 +80,34 @@ p {
 a {
   text-decoration: none;
 }
+
+// 滚动条
+/* 滚动条滑块在轨道上的交叉区域的样式 */
+::-webkit-scrollbar-corner {
+  background: transparent; /* 滚动条交叉区域透明 */
+}
+*::-webkit-scrollbar-thumb {
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  transition: all 0.2s;
+  background-color: transparent !important;
+}
+*:hover::-webkit-scrollbar-thumb {
+  background-color: var(--plt-scrollbar-thumb-color) !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  box-shadow: none !important;
+  background-color: var(--plt-scrollbar-thumb-hover-color) !important;
+}
+
+*::-webkit-scrollbar {
+  width: 8px !important;
+  height: 8px !important;
+}
+
+/* 容器hover时显示滚动条 */
+*:hover::-webkit-scrollbar {
+  width: 8px !important;
+  height: 8px !important;
+}

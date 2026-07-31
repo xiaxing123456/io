@@ -80,7 +80,7 @@ export {
 
 // 导出常用函数(便于直接使用)
 export { evaluateLogic, getSortValForOptionIndex, getTrimData } from './utils/array';
-export { hasPltAuth } from './utils/auth';
+export { hasAllPermissions, hasAnyPermission, hasPltAuth } from './utils/auth';
 export { compose } from './utils/compose';
 export { appendElement, createElment, getActiveDialogSubBox } from './utils/dom';
 export { isEqual, isEqualTrim } from './utils/equal';

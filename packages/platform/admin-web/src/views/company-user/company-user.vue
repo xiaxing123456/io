@@ -1,20 +1,26 @@
 <template>
   <div class="plt-container">
-    <div></div>
-    <div class="plt-grid-wrap">
-      <plt-grid ref="pltGridRef" v-bind="pltGridOption"></plt-grid>
-      <vxe-grid v-bind="pltGridOption"></vxe-grid>
+    <div class="plt-action-bar">
+      <plt-action-button-area :actionButtonList="actionButtonList"></plt-action-button-area>
     </div>
+    <div ref="gridWrapRef" class="plt-grid-wrap">
+      <plt-grid ref="pltGridRef" v-bind="pltGridOption"></plt-grid>
+    </div>
+    <plt-pagination
+      v-model:current-page="pagination.page"
+      v-model:page-size="pagination.pageSize"
+      :page-sizes="pagination.pageSizes"
+      layout="total, sizes, prev, pager, next, jumper"
+      :total="pagination.total"
+      @page-change="handlePageChange"
+    ></plt-pagination>
   </div>
 </template>
 <script lang="ts" setup>
 import { companyUser } from '@admin-web/views/company-user/company-user';
 
-const { pltGridRef, pltGridOption } = companyUser();
+const { gridWrapRef, pltGridRef, pltGridOption, pagination, handlePageChange, actionButtonList } =
+  companyUser();
 </script>
 
-<style lang="scss" scoped>
-.plt-grid-wrap {
-  height: calc(100% - 52px);
-}
-</style>
+<style lang="scss" scoped></style>

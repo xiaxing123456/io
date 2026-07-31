@@ -2,8 +2,8 @@ import type { MenuStatus } from '@admin-web/enums/global.enum';
 
 export interface UserMenuVo {
   id: number;
-  parentId: number;
-  menuChode: string;
+  parentId: number | null;
+  menuCode: string;
   menuName: string;
   path: string;
   menuSvgId: string;

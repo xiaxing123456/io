@@ -1,8 +1,8 @@
 @font-face {
   font-family: "iconfont"; /* Project id 5196319 */
-  src: url('iconfont.woff2?t=1783933251942') format('woff2'),
-       url('iconfont.woff?t=1783933251942') format('woff'),
-       url('iconfont.ttf?t=1783933251942') format('truetype');
+  src: url('iconfont.woff2?t=1785401873484') format('woff2'),
+       url('iconfont.woff?t=1785401873484') format('woff'),
+       url('iconfont.ttf?t=1785401873484') format('truetype');
 }
 
 .iconfont {
@@ -11,6 +11,94 @@
   font-style: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-plt-delete:before {
+  content: "\e637";
+}
+
+.icon-plt-left_double:before {
+  content: "\e63a";
+}
+
+.icon-plt-right_double:before {
+  content: "\e641";
+}
+
+.icon-plt-add:before {
+  content: "\e642";
+}
+
+.icon-plt-pen:before {
+  content: "\e645";
+}
+
+.icon-plt-arrow_top:before {
+  content: "\e646";
+}
+
+.icon-plt-fuzhi_Light:before {
+  content: "\e648";
+}
+
+.icon-plt-dakai_Light:before {
+  content: "\e64b";
+}
+
+.icon-plt-user_edit:before {
+  content: "\e64e";
+}
+
+.icon-plt-geren_Light:before {
+  content: "\e650";
+}
+
+.icon-plt-serach:before {
+  content: "\e7c0";
+}
+
+.icon-plt-fujian_Light:before {
+  content: "\e69b";
+}
+
+.icon-plt-shaixuan_Light:before {
+  content: "\e69d";
+}
+
+.icon-plt-daochu_Light1:before {
+  content: "\e6a5";
+}
+
+.icon-plt-quanxian_Light:before {
+  content: "\e6a7";
+}
+
+.icon-plt-huoqulianjie_Light:before {
+  content: "\e6a8";
+}
+
+.icon-plt-yidong_Light:before {
+  content: "\e6aa";
+}
+
+.icon-plt-chaolianjie_Light:before {
+  content: "\e6da";
+}
+
+.icon-plt-xiazai_Light1:before {
+  content: "\e6fe";
+}
+
+.icon-plt-shuaxin_Light:before {
+  content: "\e700";
+}
+
+.icon-plt-youcebiaotitubiao:before {
+  content: "\e778";
+}
+
+.icon-plt-yanzhengyanzhengma:before {
+  content: "\e624";
 }
 
 .icon-plt-icon-time:before {

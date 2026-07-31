@@ -20,8 +20,6 @@ export interface UpdateOwnProfileDto {
   nickname: string;
   /** 手机号 */
   phone: string;
-  /** 头像 */
-  avatar: string;
   /** 描述 */
   description: string;
 }
@@ -46,8 +44,14 @@ export interface SysUserInfo {
   phone: string;
   /** 头像 */
   avatar: string;
+  /** 头像文件id */
+  avatarFileId: number;
+  /** 头像版本号 */
+  avatarVersion: number;
   /** 描述 */
   description: string;
+  /** 状态 */
+  status: number;
   /** 创建时间 */
   createTime: string;
   /** 更新时间 */

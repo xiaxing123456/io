@@ -6,8 +6,9 @@ import {
   UserTabsOpt,
 } from '@admin-web/stores/modules/user-access/index.type';
 
+import { generateImageFileUrl } from '@admin-web/apis/file';
 import { currentUserMenu } from '@admin-web/apis/sys-menu';
-import { login } from '@admin-web/apis/users';
+import { getProfileInfo, login } from '@admin-web/apis/users';
 import { MenuStatus } from '@admin-web/enums/global.enum';
 import { PiniaName } from '@admin-web/stores/index.enum';
 import { updateTreeNodeForTree } from '@io-platform/core-common';
@@ -59,6 +60,8 @@ export const userAccessStore = defineStore(PiniaName.UserAccess, {
     /** 初始化服务 */
     async initServer() {
       if (this.loginStatus) {
+        // 更新用户信息
+        this.updateUserInfo();
         // 更新用户菜单
         await this.updateUserMenu();
         return;
@@ -70,7 +73,7 @@ export const userAccessStore = defineStore(PiniaName.UserAccess, {
       try {
         const { data } = await login(params);
         this.setToken({ accessToken: data.token });
-        this.userInfo = data.userInfo;
+        await this.updateUserInfo();
         await this.updateUserMenu();
       } catch (error) {
         logger.log(error);
@@ -91,6 +94,16 @@ export const userAccessStore = defineStore(PiniaName.UserAccess, {
     /** 清除token信息 */
     clearToken() {
       this.accessToken = null;
+    },
+
+    // ============= 用户信息控制 ============
+    /** 更新用户信息 */
+    async updateUserInfo() {
+      const { data } = await getProfileInfo();
+      this.userInfo = data;
+      if (data.avatarFileId && this.userInfo) {
+        this.userInfo.avatar = generateImageFileUrl(data.avatarFileId);
+      }
     },
 
     // ============= 菜单控制 =================

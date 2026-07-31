@@ -2,7 +2,14 @@
   "admin-web": {
     "global": {
       "cancel_btn": "取消",
-      "confirm_btn": "确定"
+      "confirm_btn": "确定",
+
+      "field_account_name": "账号",
+      "field_nickname": "姓名",
+      "field_email": "邮箱",
+      "field_phone": "电话",
+      "field_role": "角色",
+      "field_status": "状态"
     },
     "message": {
       "placeholder": {
@@ -10,6 +17,10 @@
         "span_select": "请选择",
         "span_input_password": "请输入密码"
       }
+    },
+    "formatter": {
+      "user_status_disabled": "禁用",
+      "user_status_normal": "正常"
     },
     "login_page": {
       "title": "用户登录",

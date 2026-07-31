@@ -10,6 +10,7 @@ import type {
 
 import { CreateHttpClient } from '@io-platform/core-http';
 
+import { BusinessStatusCode } from '@admin-web/enums/business.enum';
 import { router } from '@admin-web/router';
 import { userAccessStore } from '@admin-web/stores/modules/user-access';
 import { ElMessage } from 'element-plus';
@@ -74,13 +75,18 @@ export class CreatePlatformHttp {
       afterResponse: (response: AxiosResponse) => {
         const ajaxConfig = response.config as AjaxConfigOptions;
 
+        const { success, message, code } = response.data;
         // 业务失败处理
-        if (!response?.data?.success) {
-          const msg = response.data?.message;
-
+        if (!success) {
           // 是否隐藏Toast 默认显示
-          if (!ajaxConfig?.pltConfig?.hideToast && msg) ElMessage.error(msg);
+          if (!ajaxConfig?.pltConfig?.hideToast && message) ElMessage.error(message);
           return Promise.reject(response);
+        }
+
+        // 用户信息刷新
+        if (code === BusinessStatusCode.S210) {
+          const userAccess = userAccessStore();
+          userAccess.updateUserInfo();
         }
         return response;
       },

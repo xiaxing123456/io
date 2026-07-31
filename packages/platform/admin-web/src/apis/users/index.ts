@@ -1,9 +1,4 @@
-import {
-  LoginDto,
-  LoginVo,
-  SysRoleVo,
-  UpdateOwnProfileDto,
-} from '@admin-web/apis/users/index.type';
+import { LoginDto, LoginVo, SysRoleVo, SysUserInfo } from '@admin-web/apis/users/index.type';
 import { envMicrServices } from '@admin-web/utils/env-var';
 import { reqGet, reqPost, reqPut } from '@admin-web/utils/request';
 
@@ -21,6 +16,16 @@ export const login = async (params: LoginDto): Promise<{ data: LoginVo }> => {
   });
 };
 
+/** 更新用户信息资料 */
+export const getProfileInfo = (): Promise<{ data: SysUserInfo }> => {
+  return reqGet(`${baseUrl}/user/getProfileInfo`);
+};
+
+/** 修改当前用户资料 */
+export const updateProfileInfo = (params: FormData) => {
+  return reqPut(`${baseUrl}/user/updateProfileInfo`, params);
+};
+
 /** 获取当前用户菜单 */
 export const currentUserMenu = () => {
   return reqGet(`${baseUrl}/sys/navMenu/currentUserMenu`);
@@ -29,9 +34,4 @@ export const currentUserMenu = () => {
 /** 按照用户id获取角色列表 */
 export const getRoleListByUserId = (params: { userId: number }): Promise<{ data: SysRoleVo[] }> => {
   return reqPost(`${baseUrl}/sys/role/getRoleListByUserId`, params);
-};
-
-/** 修改当前用户资料 */
-export const updateProfileInfo = (params: UpdateOwnProfileDto) => {
-  return reqPut(`${baseUrl}/user/updateProfileInfo`, params);
 };

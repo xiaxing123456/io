@@ -8,6 +8,9 @@
   >
     <div ref="dialogRef" class="plt-container">
       <el-form ref="formRef" :model="formData" label-position="top">
+        <el-form-item label="用户头像">
+          <plt-image-cropper @crop="callbackAvatarUpload"></plt-image-cropper>
+        </el-form-item>
         <el-form-item label="账户">
           <el-input v-model="formData.accountName" maxlength="22"></el-input>
         </el-form-item>
@@ -35,6 +38,8 @@
   </plt-dialog>
 </template>
 <script lang="ts" setup>
+import type { PltImageCropperResult } from '@io-platform/core-ui/src';
+
 import { getRoleListByUserId, updateProfileInfo } from '@admin-web/apis/users';
 import { useApi } from '@admin-web/composables/use-api';
 import { t } from '@admin-web/i18n';
@@ -52,12 +57,12 @@ const dialogRef = ref();
 
 const formRef = ref();
 const formData = reactive({
-  username: '',
   accountName: '',
+  username: '',
   phone: '',
   description: '',
 });
-
+const avatarFile = ref();
 const initDialog = useApi(async () => {
   try {
     const { data } = await getRoleListByUserId({ userId: props.userId });
@@ -66,6 +71,7 @@ const initDialog = useApi(async () => {
     formData.username = userAccess.userInfo?.nickname;
     formData.accountName = userAccess.userInfo?.accountName;
     formData.phone = userAccess.userInfo?.phone;
+    formData.description = userAccess.userInfo?.description;
   } catch (error) {
     logger.log(error);
   }
@@ -86,13 +92,28 @@ const handleSubmit = useApi(async () => {
       nickname: formData.username,
       phone: formData.phone,
       description: formData.description,
-      avatar: '',
     };
-    await updateProfileInfo(params);
+
+    const formDataParams = new FormData();
+
+    Object.entries(params).forEach(([key, value]) => {
+      formDataParams.append(key, value ?? '');
+    });
+
+    if (avatarFile.value) {
+      formDataParams.append('avatarFile', avatarFile.value);
+    }
+    await updateProfileInfo(formDataParams);
+    handleClose();
   } catch (error) {
     logger.log(error);
   }
 }, dialogRef).fetchResource;
+
+/** 上传头像回调 */
+const callbackAvatarUpload = (res: PltImageCropperResult) => {
+  avatarFile.value = res.file;
+};
 </script>
 
 <style lang="scss" scoped></style>

@@ -3,10 +3,30 @@ declare global {
     [key: string]: any;
     [key: number]: any;
   };
-  interface Vo<T> {
+
+  type Vo<T> = Promise<Result<T>>;
+
+  interface Result<T> {
     success: boolean;
     message: string;
     data: T;
+  }
+
+  interface PageResult<T> {
+    records: T[];
+    total: number;
+    start: number;
+    limit: number;
+  }
+
+  /** 查询参数 */
+  interface QueryRequest {
+    start: number;
+    limit: number;
+    keyword?: string;
+    andList?: string[];
+    orList?: string[];
+    orders: { name: string; order: 'desc' | 'asc' }[];
   }
 
   const logger: {

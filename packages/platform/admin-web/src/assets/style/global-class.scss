@@ -7,6 +7,19 @@
   width: 100%;
 }
 
+.plt-action-bar {
+  padding: var(--plt-basic-padding-s) 0;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.plt-grid-wrap {
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  flex: 1;
+}
+
 .cursor-p {
   cursor: pointer;
 }

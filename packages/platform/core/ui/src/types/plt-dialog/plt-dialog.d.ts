@@ -21,6 +21,11 @@ export interface PltDialogProps {
   height?: number | string;
   /** 是否显示遮罩层 默认false */
   mask?: boolean;
+  /**
+   * 是否显示底部区域。
+   * 未传时会根据 footer 插槽自动判断；显式传入 false 可隐藏底部区域。
+   */
+  showFooter?: boolean;
   /** 是否允许点击遮罩层关闭窗口 默认false */
   maskClosable?: boolean;
   /** 自定义类名 默认'' */

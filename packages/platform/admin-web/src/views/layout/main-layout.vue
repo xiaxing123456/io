@@ -5,13 +5,15 @@
         <app-nav></app-nav>
       </template>
       <template #main>
-        <app-header></app-header>
-        <div class="app-body">
-          <router-view v-slot="{ Component, route }">
-            <keep-alive>
-              <component :is="Component" :key="route.fullPath"></component>
-            </keep-alive>
-          </router-view>
+        <div class="app-main-content">
+          <app-header></app-header>
+          <div class="app-body">
+            <router-view v-slot="{ Component, route }">
+              <keep-alive>
+                <component :is="Component" :key="route.fullPath"></component>
+              </keep-alive>
+            </router-view>
+          </div>
         </div>
       </template>
     </plt-mobile-container>
@@ -38,10 +40,19 @@ const layoutMainList = ref([
   color: var(--plt-color-text-primary);
   background-color: var(--plt-color-bg-container);
 
-  .app-body {
+  .app-main-content {
+    display: flex;
+    flex-direction: column;
     width: 100%;
-    height: calc(100% - 50px);
-    padding: 20px;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .app-body {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    padding: var(--plt-basic-padding-common);
     background-color: var(--plt-color-bg-page);
   }
 }

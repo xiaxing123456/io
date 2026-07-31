@@ -56,6 +56,7 @@
     "@vue/eslint-config-typescript": "^14.6.0",
     "@vue/tsconfig": "^0.8.1",
     "autoprefixer": "^10.4.23",
+    "code-inspector-plugin": "^2.0.6",
     "cross-env": "7.0.3",
     "dotenv": "17.2.3",
     "dotenv-cli": "^11.0.0",

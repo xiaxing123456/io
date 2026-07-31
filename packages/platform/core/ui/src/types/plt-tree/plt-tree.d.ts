@@ -1,20 +1,4 @@
-export type PltRowId = string | number;
+import type { VxeTreeProps } from 'vxe-pc-ui';
 
-export interface PltTreeRowData {
-    id: PltRowId;
-    parentId: PltRowId | null;
-    label: string;
-    children?: PltTreeRowData[];
-    [key: string]: any;
-}
-
-export type PltTreeRowDataKey<T extends keyof PltTreeRowData> = keyof Pick<PltTreeRowData, T>;
-
-export type MoveType = 'top' | 'middle' | 'bottom';
-
-export type MoveRootType = Exclude<MoveType, 'middle'>;
-
-export interface SearchResult {
-    filteredTree: PltTreeRowData[];
-    matchedIds: string[];
-}
+/** plt-tree 属性，保持与 vxe-tree 一致。 */
+export type PltTreeProps<T = any> = VxeTreeProps<T>;
