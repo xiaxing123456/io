@@ -41,6 +41,7 @@ export const useTree = () => {
     keyField: 'id',
     parentField: 'parentId',
     data: [],
+    expandAll: true,
     expandNodeKeys: [sysMenuList[0].id],
     nodeConfig: {
       currentMethod({ node }) {

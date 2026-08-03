@@ -4,6 +4,12 @@ export interface MenuPermissionVo {
   subjectPermissionList: SubjectMenuPermissionVo[];
 }
 
+/** 用户/角色菜单权限信息 */
+export interface UserMenuCheckPermissionVo {
+  /** 是否可访问 */
+  accessible: boolean;
+}
+
 /** 菜单权限列表 */
 export interface MenuPermissionItemVo {
   /** 权限定义ID */

@@ -14,3 +14,18 @@ export enum Orders {
   /** 升序 */
   Asc = 'asc',
 }
+
+/**
+ * @name 弹窗类型
+ * @var Add === 添加弹窗
+ * @var Edit === 编辑弹窗
+ * @var Copy === 复制弹窗
+ */
+export enum DialogTypeEnum {
+  /** 添加弹窗 */
+  Add = 'add',
+  /** 编辑弹窗 */
+  Edit = 'edit',
+  /** 复制弹窗 */
+  Copy = 'copy',
+}

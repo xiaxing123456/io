@@ -24,6 +24,9 @@ export const userAccessStore = defineStore(PiniaName.UserAccess, {
       userInfo: null,
       navigationType: MenuStatus.CompanyPerson,
       menuTreeList: [],
+      menuPermissionStatus: {
+        accessible: false,
+      },
       activeUserTab: '',
       userTabs: [],
     };
@@ -134,6 +137,11 @@ export const userAccessStore = defineStore(PiniaName.UserAccess, {
         this.navigationType === MenuStatus.CompanyPerson
           ? MenuStatus.CompanyManagement
           : MenuStatus.CompanyPerson;
+    },
+
+    /** 设置菜单权限状态 */
+    setMenuPermissionStatus(status: UserAccessState['menuPermissionStatus']) {
+      this.menuPermissionStatus = status;
     },
 
     // ================== 页签控制 ===================

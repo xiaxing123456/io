@@ -9,7 +9,7 @@
     </div>
     <div class="plt-empty__description">
       <slot name="description">
-        <p>{{ description }}</p>
+        <p>{{ emptyDescription }}</p>
       </slot>
     </div>
     <div class="plt-empty__bottom">
@@ -20,6 +20,7 @@
 
 <script lang="ts" setup>
 import { computed } from 'vue';
+import { translatePlatform } from '../../locale';
 import { PltEmptyProps } from '../../types/plt-empty/plt-empty';
 
 defineOptions({
@@ -30,8 +31,9 @@ const props = withDefaults(defineProps<PltEmptyProps>(), {
   image: '',
   width: '',
   height: '',
-  description: '暂无数据',
 });
+
+const emptyDescription = computed(() => props.description || translatePlatform('empty.description'));
 
 const imageWidth = computed(() => {
   if (typeof props.width === 'number') return `${props.width}px`;

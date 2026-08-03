@@ -32,6 +32,7 @@
   },
   "dependencies": {
     "@io-platform/core-common": "workspace:*",
+    "@io-platform/core-locales": "workspace:*",
     "@vueuse/core": "^14.1.0",
     "cropperjs": "^1.6.2",
     "lodash-es": "^4.17.22",

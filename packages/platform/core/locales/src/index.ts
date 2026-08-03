@@ -1,9 +1,25 @@
-import { i18n, loadLocaleMessages, setupI18n } from './i18n';
+import type { ComposerTranslation } from 'vue-i18n';
+
+import { i18n, registerLocaleSource, setLocale, setupI18n } from './i18n';
 import { loadLocalesMapFromDir } from './tools';
-import { LocaleSetupOptions, SystemLanguage } from './typing';
+import { SystemLanguage } from './typing';
 
-const $t = i18n.global.t;
-const $te = i18n.global.te;
+const $t: ComposerTranslation = i18n.global.t;
+const $te: (key: string, locale?: string) => boolean = i18n.global.te;
 
-export { $t, $te, i18n, loadLocaleMessages, loadLocalesMapFromDir, setupI18n, SystemLanguage };
-export type { LocaleSetupOptions };
+export {
+  $t,
+  $te,
+  i18n,
+  loadLocalesMapFromDir,
+  registerLocaleSource,
+  setLocale,
+  setupI18n,
+  SystemLanguage,
+};
+export type {
+  LocaleMessageLoader,
+  LocaleMessages,
+  LocaleSetupOptions,
+  LocaleSource,
+} from './typing';

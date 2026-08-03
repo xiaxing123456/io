@@ -1,0 +1,25 @@
+:root,
+[data-plt-theme='light'],
+[data-plt-theme='dark'] {
+  // 按钮
+  --plt-btn-height: 36px;
+  --plt-btn-min-width: 96px;
+  --plt-btn-margin: 12px;
+  --plt-btn-default-background-color: transparent;
+  --plt-btn-disabled-opacity: 0.5;
+  --plt-menu-row-height: 42px;
+  --plt-menu-font-color: var(--plt-color-text-primary);
+  --plt-menu-icon-right-paddding: 10px;
+  --plt-menu-background-color: #f2f6ff;
+  --plt-user-avatar-color: var(--plt-basic-color-white);
+  --plt-user-avatar-background: linear-gradient(#4c99ff, #006eff);
+  --plt-user-avatar-name-color: var(--plt-color-text-primary);
+  --plt-user-avatar-name-gap: 6px;
+  --plt-mobile-container-preview-bg: var(--plt-color-bg-page);
+  --plt-mobile-container-splitter-bg: var(--plt-color-border-light);
+  --plt-mobile-container-splitter-hover-bg: var(--plt-basic-color-primary);
+}
+
+[data-plt-theme='dark'] {
+  --plt-menu-background-color: #1d1e1f;
+}

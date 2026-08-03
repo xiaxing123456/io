@@ -6,6 +6,7 @@ import { defineConfig } from 'vite';
 const externalDependencies = [
   '@element-plus/icons-vue',
   '@io-platform/core-common',
+  '@io-platform/core-locales',
   '@vueuse/core',
   'element-plus',
   'lodash-es',
@@ -13,6 +14,7 @@ const externalDependencies = [
   'splitpanes',
   'vue',
   'vue-router',
+  'vxe-pc-ui',
   'vxe-table',
   'xe-utils',
 ];
@@ -30,6 +32,7 @@ export default defineConfig({
     lib: {
       entry: {
         index: fileURLToPath(new URL('./src/index.ts', import.meta.url)),
+        plugin: fileURLToPath(new URL('./src/plugin.ts', import.meta.url)),
         'components/index': fileURLToPath(new URL('./src/components/index.ts', import.meta.url)),
         'components/plt-loading/index': fileURLToPath(
           new URL('./src/components/plt-loading/index.ts', import.meta.url)

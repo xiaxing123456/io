@@ -240,6 +240,9 @@ importers:
       '@io-platform/core-common':
         specifier: workspace:*
         version: link:../common
+      '@io-platform/core-locales':
+        specifier: workspace:*
+        version: link:../locales
       '@vueuse/core':
         specifier: ^14.1.0
         version: 14.1.0(vue@3.5.35(typescript@5.9.3))

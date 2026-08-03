@@ -47,10 +47,11 @@ export const pltDialog = (props: PltDialogProps, emits: PltDialogEmits) => {
   const modalAttrs = computed(() => {
     const className = ` plt-dialog ${props.className}`;
     const { showFooter: _showFooter, ...modalProps } = props;
-    console.log('modalProps', modalProps, _showFooter, props);
+    console.log('modalProps', modalProps, _showFooter, props, attrs);
     return {
       ...attrs,
       ...modalProps,
+      type: 'modal',
       className,
       beforeHideMethod,
       onShow: showModal,

@@ -17,6 +17,9 @@
         <el-form-item label="姓名">
           <el-input v-model="formData.username" maxlength="50"></el-input>
         </el-form-item>
+        <el-form-item label="邮箱">
+          <el-input v-model="formData.email" maxlength="50"></el-input>
+        </el-form-item>
         <el-form-item label="电话">
           <el-input v-model="formData.phone" maxlength="11"></el-input>
         </el-form-item>
@@ -61,6 +64,7 @@ const formData = reactive({
   username: '',
   phone: '',
   description: '',
+  email: '',
 });
 const avatarFile = ref();
 const initDialog = useApi(async () => {
@@ -72,6 +76,7 @@ const initDialog = useApi(async () => {
     formData.accountName = userAccess.userInfo?.accountName;
     formData.phone = userAccess.userInfo?.phone;
     formData.description = userAccess.userInfo?.description;
+    formData.email = userAccess.userInfo?.email;
   } catch (error) {
     logger.log(error);
   }

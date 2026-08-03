@@ -1,6 +1,7 @@
 import type {
   MenuPermissionVo,
   UpdateSubjectMenuPermissionDto,
+  UserMenuCheckPermissionVo,
 } from '@admin-web/apis/power-managemement/index.type';
 import type { UserMenuVo } from '@admin-web/apis/sys-menu/index.type';
 
@@ -28,4 +29,15 @@ export const getPermissionListByMenuCode = (menuCode: string): Vo<MenuPermission
 /** 更新菜单权限 */
 export const updateMenuPermission = (params: UpdateSubjectMenuPermissionDto[]): Vo<void> => {
   return reqPut(`${baseUrl}/sys/permission/updateMenuPermission`, params);
+};
+
+/**
+ * 按用户获取查看权限
+ * @param menuCode
+ * @returns
+ */
+export const menuCanAccess = (menuCode: string): Vo<UserMenuCheckPermissionVo> => {
+  return reqGet(`${baseUrl}/sys/permission/menu/${menuCode}/canAccess`, undefined, {
+    pltConfig: { cancelPrevious: true },
+  });
 };

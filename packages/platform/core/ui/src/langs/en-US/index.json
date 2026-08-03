@@ -1,0 +1,28 @@
+{
+  "core-ui": {
+    "common": {
+      "cancel": "Cancel",
+      "confirm": "Confirm"
+    },
+    "empty": {
+      "description": "No data"
+    },
+    "imageCropper": {
+      "title": "Upload image",
+      "sourceAlt": "Image to crop",
+      "previewAlt": "Cropped image",
+      "replace": "Upload again",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "rotate": "Rotate 90° clockwise",
+      "zoomInAria": "Zoom in on image",
+      "zoomOutAria": "Zoom out on image",
+      "rotateAria": "Rotate image clockwise",
+      "select": "Select image",
+      "loadFailed": "The image could not be loaded. Please choose another image.",
+      "typeUnsupported": "Only {types} image formats are supported",
+      "cropFailed": "The image could not be cropped. Please try again.",
+      "selectFirst": "Please select an image to crop first"
+    }
+  }
+}

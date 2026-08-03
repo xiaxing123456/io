@@ -22,6 +22,7 @@ import { pltDialog } from './plt-dialog';
 
 defineOptions({
   name: 'PltDialog',
+  inheritAttrs: false,
 });
 
 const props = withDefaults(defineProps<PltDialogProps>(), {

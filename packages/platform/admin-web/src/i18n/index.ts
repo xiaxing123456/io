@@ -1,29 +1,26 @@
 import {
   $t,
-  setupI18n as coreSetup,
   loadLocalesMapFromDir,
-  LocaleSetupOptions,
+  registerLocaleSource,
+  setupI18n as coreSetup,
+  type LocaleSetupOptions,
   SystemLanguage,
 } from '@io-platform/core-locales/src';
-import { App } from 'vue';
+import type { App } from 'vue';
 
 const modules = import.meta.glob('./langs/**/*.json');
 const localesMap = loadLocalesMapFromDir(/\.\/langs\/([^/]+)\/(.*)\.json$/, modules);
 
-/**
- * 加载应用特有的语言包
- * 这里也可以改造为从服务端获取翻译数据
- * @param lang
- */
-async function loadMessages(lang: SystemLanguage) {
-  const [appLocaleMessages] = await Promise.all([localesMap[lang]?.()]);
-  return appLocaleMessages?.default;
-}
+registerLocaleSource({
+  name: 'admin-web',
+  async load(locale) {
+    return (await localesMap[locale]?.())?.default;
+  },
+});
 
 export const setupI18n = async (app: App, options: LocaleSetupOptions = {}) => {
   await coreSetup(app, {
-    defaultLocale: SystemLanguage.ZhCn,
-    loadMessages,
+    defaultLocale: options.defaultLocale || SystemLanguage.ZhCn,
   });
 };
 

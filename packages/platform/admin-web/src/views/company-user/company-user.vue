@@ -15,12 +15,27 @@
       @page-change="handlePageChange"
     ></plt-pagination>
   </div>
+
+  <user-dialog
+    v-if="userDialogInfo.show"
+    v-model="userDialogInfo.show"
+    :type="userDialogInfo.type"
+  ></user-dialog>
 </template>
 <script lang="ts" setup>
+import UserDialog from '@admin-web/views/company-user/components/user-dialog.vue';
+
 import { companyUser } from '@admin-web/views/company-user/company-user';
 
-const { gridWrapRef, pltGridRef, pltGridOption, pagination, handlePageChange, actionButtonList } =
-  companyUser();
+const {
+  gridWrapRef,
+  pltGridRef,
+  pltGridOption,
+  pagination,
+  handlePageChange,
+  userDialogInfo,
+  actionButtonList,
+} = companyUser();
 </script>
 
 <style lang="scss" scoped></style>

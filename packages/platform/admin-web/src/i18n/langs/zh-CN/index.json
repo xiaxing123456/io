@@ -9,7 +9,9 @@
       "field_email": "邮箱",
       "field_phone": "电话",
       "field_role": "角色",
-      "field_status": "状态"
+      "field_status": "状态",
+
+      "span_no_permission": "暂无权限，请联系管理员"
     },
     "message": {
       "placeholder": {

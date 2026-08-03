@@ -1,4 +1,4 @@
-@use './override/index.scss';
-
 @use './css-vars.scss';
+@use './third-party.scss';
+@use './override/index.scss';
 @import './iconfont/iconfont.css';

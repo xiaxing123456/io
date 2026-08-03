@@ -1,0 +1,28 @@
+{
+  "core-ui": {
+    "common": {
+      "cancel": "取消",
+      "confirm": "确定"
+    },
+    "empty": {
+      "description": "暂无数据"
+    },
+    "imageCropper": {
+      "title": "上传图片",
+      "sourceAlt": "待裁剪图片",
+      "previewAlt": "已裁剪图片",
+      "replace": "重新上传",
+      "zoomIn": "放大",
+      "zoomOut": "缩小",
+      "rotate": "顺时针旋转 90°",
+      "zoomInAria": "放大图片",
+      "zoomOutAria": "缩小图片",
+      "rotateAria": "顺时针旋转图片",
+      "select": "选择图片",
+      "loadFailed": "图片加载失败，请重新选择",
+      "typeUnsupported": "仅支持 {types} 格式的图片",
+      "cropFailed": "图片裁剪失败，请重试",
+      "selectFirst": "请先选择需要裁剪的图片"
+    }
+  }
+}

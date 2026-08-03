@@ -3,7 +3,7 @@ import type { VxePagerDefines } from 'vxe-pc-ui';
 
 import { getCompanyUserList } from '@admin-web/apis/company-user';
 import { useApi } from '@admin-web/composables/use-api';
-import { Orders } from '@admin-web/enums/global.enum';
+import { DialogTypeEnum, Orders } from '@admin-web/enums/global.enum';
 import { userStatusFormat } from '@admin-web/utils/method/formatter';
 import { PltActionButtonEnum } from '@io-platform/core-ui/src';
 import { computed, onMounted, reactive, ref } from 'vue';
@@ -71,10 +71,6 @@ export const companyUser = () => {
     }
   }, gridWrapRef).fetchResource;
 
-  onMounted(async () => {
-    await initPage();
-  });
-
   /** 分页 */
   const handlePageChange = async ({
     currentPage,
@@ -85,6 +81,21 @@ export const companyUser = () => {
     await initPage();
   };
 
+  onMounted(async () => {
+    await initPage();
+  });
+
+  const userDialogInfo = ref({
+    show: false,
+    type: DialogTypeEnum.Add,
+  });
+
+  const triggerUserAddDialog = () => {
+    userDialogInfo.value.show = true;
+    userDialogInfo.value.type = DialogTypeEnum.Add;
+  };
+
+  /** 操作按钮 */
   const actionButtonList = computed(() => [
     {
       label: '新建',
@@ -92,8 +103,17 @@ export const companyUser = () => {
       type: 'default',
       icon: 'icon-plt-add',
       iconColor: '#246de6',
-      operator: () => {},
+      operator: triggerUserAddDialog,
     },
   ]);
-  return { gridWrapRef, pltGridRef, pltGridOption, pagination, handlePageChange, actionButtonList };
+
+  return {
+    gridWrapRef,
+    pltGridRef,
+    pltGridOption,
+    pagination,
+    handlePageChange,
+    userDialogInfo,
+    actionButtonList,
+  };
 };

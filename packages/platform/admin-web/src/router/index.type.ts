@@ -4,6 +4,8 @@ import { NavigationGuardWithThis, NavigationHookAfter } from 'vue-router';
 export interface RouteMetaCustomizeOptions extends Record<string, any> {
   /** ## 是否是忽略登录的路由 */
   isIgnoreLogin?: boolean;
+  /** ## 是否是忽略权限的路由 */
+  isIgnoreAuth?: boolean;
 }
 
 export interface UseRouteGuardOptions {

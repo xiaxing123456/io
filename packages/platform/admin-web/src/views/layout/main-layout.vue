@@ -10,8 +10,9 @@
           <div class="app-body">
             <router-view v-slot="{ Component, route }">
               <keep-alive>
-                <component :is="Component" :key="route.fullPath"></component>
+                <component v-show="isAccessible" :is="Component" :key="route.fullPath"></component>
               </keep-alive>
+              <unauthorized v-show="!isAccessible"></unauthorized>
             </router-view>
           </div>
         </div>
@@ -20,16 +21,13 @@
   </div>
 </template>
 <script lang="ts" setup>
+import Unauthorized from '@admin-web/components/unauthorized/unauthorized.vue';
 import AppHeader from '@admin-web/views/layout/components/app-header/app-header.vue';
 import AppNav from '@admin-web/views/layout/components/app-nav/app-nav.vue';
 
-import { ref } from 'vue';
+import { mainLayout } from '@admin-web/views/layout/main-layout';
 
-/** 主页面布局 */
-const layoutMainList = ref([
-  { key: 'nav', slot: 'nav', width: 260, minWidth: 80, maxWidth: 400 },
-  { key: 'main', slot: 'main' },
-]);
+const { layoutMainList, isAccessible } = mainLayout();
 </script>
 
 <style lang="scss" scoped>

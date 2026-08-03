@@ -6,20 +6,12 @@ import { initStores } from '@admin-web/stores';
 import { appAccessStore } from '@admin-web/stores/modules/app-access';
 import { envVariables } from '@admin-web/utils/env-var';
 
-// element-plus
-import ElementPlus from 'element-plus';
-import 'element-plus/dist/index.css';
-import 'element-plus/theme-chalk/dark/css-vars.css';
-
-// vxe-table
-import VxeUITable from 'vxe-table';
-import 'vxe-table/lib/style.css';
-
-// vxe-ui
-import VxeUIBase from 'vxe-pc-ui';
-import 'vxe-pc-ui/es/style.css';
-// 引入平台UI组件
-import { platformUIComponents } from '@io-platform/core-ui/src';
+import {
+  PlatformComponentSize,
+  PlatformTheme,
+  platformUI,
+} from '@io-platform/core-ui/src';
+import { SystemLanguage } from '@io-platform/core-locales/src';
 
 import '@admin-web/assets/style/index.scss';
 
@@ -31,13 +23,11 @@ export const initApp = async (app: App) => {
   // 国际化 i18n 配置
   await setupI18n(app);
 
-  //  全局注册组件
-  app.use(ElementPlus);
-  app.use(VxeUITable);
-  app.use(VxeUIBase);
-  [...platformUIComponents].forEach(component => {
-    // 兼容setup语法 使用defineOptions导出的组件name
-    app.component(component.name || component?.customOptions?.name, component);
+  // 统一安装平台自定义组件、Element Plus 和 VXE
+  app.use(platformUI, {
+    locale: SystemLanguage.ZhCn,
+    theme: PlatformTheme.Light,
+    size: PlatformComponentSize.Small,
   });
 
   // 配置 pinia-store

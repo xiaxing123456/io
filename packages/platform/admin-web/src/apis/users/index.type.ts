@@ -40,6 +40,8 @@ export interface SysUserInfo {
   accountName: string;
   /** 昵称 */
   nickname: string;
+  /** 邮箱 */
+  email: string;
   /** 手机号码 */
   phone: string;
   /** 头像 */

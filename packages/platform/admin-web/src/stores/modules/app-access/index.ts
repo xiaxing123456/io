@@ -1,8 +1,9 @@
 import type { AppAccessState, AppTheme } from '@admin-web/stores/modules/app-access/index.type';
 import { VxeUI, type VxeComponentSizeType } from 'vxe-pc-ui';
 
+import { getPlatformUIRuntime, setPlatformLocale, setPlatformTheme } from '@io-platform/core-ui/src';
 import { PiniaName } from '@admin-web/stores/index.enum';
-import { SystemLanguage } from '@io-platform/core-locales/src';
+import { setLocale, SystemLanguage } from '@io-platform/core-locales/src';
 import { defineStore } from 'pinia';
 
 export const appAccessStore = defineStore(PiniaName.AppAccess, {
@@ -22,16 +23,13 @@ export const appAccessStore = defineStore(PiniaName.AppAccess, {
      */
     setComponentsSize(size: VxeComponentSizeType) {
       this.componentsSize = size;
-      VxeUI.setConfig({ size });
+      getPlatformUIRuntime()?.setSize(size) ?? VxeUI.setConfig({ size });
     },
     /**
      * 将主题同步到平台、Element Plus 和 VXE
      */
     applyTheme(theme: AppTheme) {
-      const documentElement = document.documentElement;
-      documentElement.dataset.pltTheme = theme;
-      documentElement.classList.toggle('dark', theme === 'dark');
-      VxeUI.setTheme(theme);
+      setPlatformTheme(theme);
     },
     /**
      * 设置主题
@@ -47,13 +45,17 @@ export const appAccessStore = defineStore(PiniaName.AppAccess, {
       const theme: AppTheme = this.theme === 'dark' ? 'dark' : 'light';
       this.theme = theme;
       this.applyTheme(theme);
-      VxeUI.setConfig({ size: this.componentsSize });
+      getPlatformUIRuntime()?.setSize(this.componentsSize) ??
+        VxeUI.setConfig({ size: this.componentsSize });
+      setPlatformLocale(this.language);
     },
     /**
      * 设置语言
      */
-    setLanguage(language: SystemLanguage) {
+    async setLanguage(language: SystemLanguage) {
       this.language = language;
+      await setLocale(language);
+      setPlatformLocale(language);
     },
   },
   persist: {

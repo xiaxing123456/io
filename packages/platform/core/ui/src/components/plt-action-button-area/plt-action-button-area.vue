@@ -97,7 +97,7 @@
                 "
                 @click="handleHoverDropdownConfirm(item, index)"
               >
-                {{ confirmText }}
+                {{ resolvedConfirmText }}
               </el-button>
             </div>
           </div>
@@ -117,6 +117,7 @@ import type {
 import type { CascaderMenuOption } from '../../types/plt-cascader-menu/plt-cascader-menu';
 
 import { computed, reactive, useAttrs } from 'vue';
+import { translatePlatform } from '../../locale';
 import { PltActionButtonEnum } from '../../enums/plt-action-button-area/plt-action-button-area.enum';
 import PltCascaderMenu from '../plt-cascader-menu/plt-cascader-menu.vue';
 import PltIcon from '../plt-icon/plt-icon.vue';
@@ -130,9 +131,11 @@ defineOptions({
 const props = withDefaults(defineProps<PltActionButtonAreaProps>(), {
   actionButtonList: () => [],
   expandButtonKey: '',
-  confirmText: '确定',
 });
 
+const resolvedConfirmText = computed(
+  () => props.confirmText || translatePlatform('common.confirm')
+);
 const attrs = useAttrs();
 const hoverDropdownSelectionMap = reactive<Record<string, string[]>>({});
 const hoverDropdownVisibleMap = reactive<Record<string, boolean>>({});

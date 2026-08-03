@@ -5,7 +5,7 @@
   -->
   <plt-dialog
     v-model="showImageCropperDialog"
-    title="上传图片"
+    :title="t('title')"
     width="720px"
     height="680px"
     :min-height="560"
@@ -14,7 +14,12 @@
     <div class="plt-image-cropper__dialog">
       <div class="plt-image-cropper__stage">
         <!-- Cropper.js 会以该 img 为基础创建画布、遮罩层和可拖拽裁剪框。 -->
-        <img ref="cropImageRef" class="plt-image-cropper__source" :src="sourceObjectUrl" alt="待裁剪图片" />
+        <img
+          ref="cropImageRef"
+          class="plt-image-cropper__source"
+          :src="sourceObjectUrl"
+          :alt="t('sourceAlt')"
+        />
       </div>
 
       <div class="plt-image-cropper__toolbar">
@@ -27,35 +32,35 @@
           :accept="imgTypes.join(',')"
           :on-change="handleReplaceFileChange"
         >
-          <el-button text type="primary">重新上传</el-button>
+          <el-button text type="primary">{{ t('replace') }}</el-button>
         </el-upload>
 
         <div class="plt-image-cropper__tools">
-          <el-tooltip content="放大" placement="top">
+          <el-tooltip :content="t('zoomIn')" placement="top">
             <el-button
               class="plt-image-cropper__tool-button"
               text
-              aria-label="放大图片"
+              :aria-label="t('zoomInAria')"
               @click="zoomImage(ZOOM_STEP)"
             >
               <el-icon><ZoomIn /></el-icon>
             </el-button>
           </el-tooltip>
-          <el-tooltip content="缩小" placement="top">
+          <el-tooltip :content="t('zoomOut')" placement="top">
             <el-button
               class="plt-image-cropper__tool-button"
               text
-              aria-label="缩小图片"
+              :aria-label="t('zoomOutAria')"
               @click="zoomImage(-ZOOM_STEP)"
             >
               <el-icon><ZoomOut /></el-icon>
             </el-button>
           </el-tooltip>
-          <el-tooltip content="顺时针旋转 90°" placement="top">
+          <el-tooltip :content="t('rotate')" placement="top">
             <el-button
               class="plt-image-cropper__tool-button"
               text
-              aria-label="顺时针旋转图片"
+              :aria-label="t('rotateAria')"
               @click="rotateImage"
             >
               <el-icon><RefreshRight /></el-icon>
@@ -67,8 +72,10 @@
 
     <template #footer>
       <div class="plt-image-cropper__footer">
-        <el-button @click="handleCancel">取消</el-button>
-        <el-button type="primary" :loading="cropping" @click="handleConfirm">确定</el-button>
+        <el-button @click="handleCancel">{{ t('cancel') }}</el-button>
+        <el-button type="primary" :loading="cropping" @click="handleConfirm">
+          {{ t('confirm') }}
+        </el-button>
       </div>
     </template>
   </plt-dialog>
@@ -83,10 +90,10 @@
     :accept="imgTypes.join(',')"
     :on-change="handleInitialFileChange"
   >
-    <img v-if="previewUrl" class="plt-image-cropper__preview" :src="previewUrl" alt="已裁剪图片" />
+    <img v-if="previewUrl" class="plt-image-cropper__preview" :src="previewUrl" :alt="t('previewAlt')" />
     <div v-else class="plt-image-cropper__placeholder">
       <el-icon class="plt-image-cropper__upload-icon"><Plus /></el-icon>
-      <span>选择图片</span>
+      <span>{{ t('select') }}</span>
     </div>
   </el-upload>
 </template>
@@ -103,6 +110,7 @@ import Cropper from 'cropperjs';
 import 'cropperjs/dist/cropper.css';
 import { ElMessage } from 'element-plus';
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
+import { translatePlatform } from '../../locale';
 
 defineOptions({
   name: 'PltImageCropper',
@@ -119,6 +127,12 @@ const props = withDefaults(defineProps<PltImageCropperProps>(), {
   imgTypes: () => ['image/jpeg', 'image/png'],
   aspectRatio: 1,
 });
+
+const t = (key: string, params: Record<string, unknown> = {}) =>
+  translatePlatform(
+    key === 'cancel' || key === 'confirm' ? `common.${key}` : `imageCropper.${key}`,
+    params
+  );
 
 /**
  * 事件类型写在 defineEmits 内部，而不引用外部重载接口。
@@ -249,14 +263,14 @@ const preloadImage = (url: string) =>
   new Promise<void>((resolve, reject) => {
     const image = new Image();
     image.onload = () => resolve();
-    image.onerror = () => reject(new Error('图片加载失败，请重新选择'));
+    image.onerror = () => reject(new Error(t('loadFailed')));
     image.src = url;
   });
 
 /** MIME 白名单校验同时服务于首次上传和重新上传。 */
 const validateFile = (file: File) => {
   if (props.imgTypes.includes(file.type)) return true;
-  reportError(`仅支持 ${props.imgTypes.join('、')} 格式的图片`);
+  reportError(t('typeUnsupported', { types: props.imgTypes.join('、') }));
   return false;
 };
 
@@ -272,7 +286,7 @@ const setSourceFile = async (file: File, replace: boolean) => {
     await preloadImage(nextObjectUrl);
   } catch (error) {
     URL.revokeObjectURL(nextObjectUrl);
-    reportError(error instanceof Error ? error.message : '图片加载失败，请重新选择');
+    reportError(error instanceof Error ? error.message : t('loadFailed'));
     return;
   }
 
@@ -334,7 +348,7 @@ const getOutputFileName = (file: File, outputType: string) => {
 const canvasToBlob = (canvas: HTMLCanvasElement, type: string) =>
   new Promise<Blob>((resolve, reject) => {
     canvas.toBlob(
-      blob => (blob ? resolve(blob) : reject(new Error('图片裁剪失败，请重试'))),
+      blob => (blob ? resolve(blob) : reject(new Error(t('cropFailed')))),
       type,
       0.92
     );
@@ -347,14 +361,14 @@ const canvasToBlob = (canvas: HTMLCanvasElement, type: string) =>
 const createCropResult = async (): Promise<PltImageCropperResult> => {
   const file = sourceFile;
   const currentCropper = cropper;
-  if (!file || !currentCropper) throw new Error('请先选择需要裁剪的图片');
+  if (!file || !currentCropper) throw new Error(t('selectFirst'));
 
   const canvas = currentCropper.getCroppedCanvas({
     imageSmoothingEnabled: true,
     imageSmoothingQuality: 'high',
     fillColor: getOutputType(file) === 'image/jpeg' ? '#fff' : 'transparent',
   });
-  if (!canvas) throw new Error('图片裁剪失败，请重试');
+  if (!canvas) throw new Error(t('cropFailed'));
 
   const outputType = getOutputType(file);
   const dataUrl = canvas.toDataURL(outputType, 0.92);
@@ -381,7 +395,7 @@ const handleConfirm = async () => {
     emits('crop', result);
     showImageCropperDialog.value = false;
   } catch (error) {
-    reportError(error instanceof Error ? error.message : '图片裁剪失败，请重试');
+    reportError(error instanceof Error ? error.message : t('cropFailed'));
   } finally {
     cropping.value = false;
   }

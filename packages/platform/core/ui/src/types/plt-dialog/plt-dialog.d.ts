@@ -32,6 +32,8 @@ export interface PltDialogProps {
   className?: string;
   /** 容器选择器，支持 CSS 选择器字符串或 Ref<HTMLElement | null> */
   dragContainSelector?: string | Ref<HTMLElement | null>;
+  /** 弹窗类型  */
+  type?: string;
 
   /** 弹窗隐藏前置方法  */
   beforeHideMethod?: BeforeHideMethod;
