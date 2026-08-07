@@ -62,14 +62,12 @@ export const userAccessStore = defineStore(PiniaName.UserAccess, {
     // ============= 用户服务控制 ============
     /** 初始化服务 */
     async initServer() {
-      if (this.loginStatus) {
-        // 更新用户信息
-        this.updateUserInfo();
-        // 更新用户菜单
-        await this.updateUserMenu();
-        return;
+      if (!this.loginStatus) {
+        return false;
       }
-      return Promise.resolve(false);
+      // 更新用户信息、更新用户菜单
+      await Promise.all([this.updateUserInfo(), this.updateUserMenu()]);
+      return true;
     },
     /** 登录服务 */
     async loginServer(params: LoginDto) {
@@ -142,6 +140,13 @@ export const userAccessStore = defineStore(PiniaName.UserAccess, {
     /** 设置菜单权限状态 */
     setMenuPermissionStatus(status: UserAccessState['menuPermissionStatus']) {
       this.menuPermissionStatus = status;
+    },
+
+    /** 获取菜单权限 */
+    getMenuPermissionMask(menuCode: string) {
+      const menuItem = this.menuNameMaps[menuCode];
+      console.log(menuItem);
+      return menuItem.permissionMask;
     },
 
     // ================== 页签控制 ===================

@@ -50,6 +50,7 @@ export const useApi = (
   };
 
   return {
+    loading,
     fetchResource,
   };
 };

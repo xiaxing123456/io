@@ -118,8 +118,6 @@ export const useGrid = ({ selectNode }: { selectNode: Ref<UserMenuVo | undefined
     try {
       // 更新权限
       await updateMenuPermission(params);
-
-      // userAccess.initServer();
     } catch (e) {
       logger.error(e);
       throw e;

@@ -43,7 +43,7 @@
 <script lang="ts" setup>
 import type { PltImageCropperResult } from '@io-platform/core-ui/src';
 
-import { getRoleListByUserId, updateProfileInfo } from '@admin-web/apis/users';
+import { updateProfileInfo } from '@admin-web/apis/users';
 import { useApi } from '@admin-web/composables/use-api';
 import { t } from '@admin-web/i18n';
 import { userAccessStore } from '@admin-web/stores/modules/user-access';
@@ -69,8 +69,6 @@ const formData = reactive({
 const avatarFile = ref();
 const initDialog = useApi(async () => {
   try {
-    const { data } = await getRoleListByUserId({ userId: props.userId });
-    console.log(data);
     if (!userAccess.userInfo) return;
     formData.username = userAccess.userInfo?.nickname;
     formData.accountName = userAccess.userInfo?.accountName;

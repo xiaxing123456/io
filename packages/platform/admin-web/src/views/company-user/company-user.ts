@@ -1,15 +1,21 @@
+import type { SysUserInfo } from '@admin-web/apis/users/index.type';
 import type { PltGridProps } from '@io-platform/core-ui/src/types/plt-grid/plt-grid';
 import type { VxePagerDefines } from 'vxe-pc-ui';
 
-import { getCompanyUserList } from '@admin-web/apis/company-user';
+import { deleteSysUser, getCompanyUserList } from '@admin-web/apis/company-user';
 import { useApi } from '@admin-web/composables/use-api';
+import { useAuth } from '@admin-web/composables/use-auth';
 import { DialogTypeEnum, Orders } from '@admin-web/enums/global.enum';
 import { userStatusFormat } from '@admin-web/utils/method/formatter';
 import { PltActionButtonEnum } from '@io-platform/core-ui/src';
+import { ElMessageBox } from 'element-plus';
 import { computed, onMounted, reactive, ref } from 'vue';
 export const companyUser = () => {
+  const { validateAuth } = useAuth();
+
   const gridWrapRef = ref();
   const pltGridRef = ref();
+  const selectedList = ref<SysUserInfo[]>([]);
   const pltGridOption = ref<PltGridProps>({
     border: true,
     columns: [
@@ -28,10 +34,6 @@ export const companyUser = () => {
       {
         field: 'phone',
         title: '电话',
-      },
-      {
-        field: 'role',
-        title: '角色',
       },
       {
         field: 'status',
@@ -71,6 +73,10 @@ export const companyUser = () => {
     }
   }, gridWrapRef).fetchResource;
 
+  const handleSelectChange = ({ rows }: { rows: SysUserInfo[] }) => {
+    selectedList.value = rows;
+  };
+
   /** 分页 */
   const handlePageChange = async ({
     currentPage,
@@ -88,11 +94,35 @@ export const companyUser = () => {
   const userDialogInfo = ref({
     show: false,
     type: DialogTypeEnum.Add,
+    data: null as SysUserInfo | null,
   });
 
-  const triggerUserAddDialog = () => {
+  /** 触发用户对话框 */
+  const triggerUserDialog = (type: DialogTypeEnum) => {
     userDialogInfo.value.show = true;
-    userDialogInfo.value.type = DialogTypeEnum.Add;
+    userDialogInfo.value.type = type;
+    userDialogInfo.value.data = type === DialogTypeEnum.Edit ? selectedList.value[0] : null;
+  };
+
+  /** 用户对话框回调 */
+  const callbackUserDialog = () => {
+    initPage();
+  };
+
+  /** 触发删除用户 */
+  const TriggerDeleteUser = async () => {
+    await ElMessageBox.confirm('确定删除选中行吗？', '', {
+      confirmButtonText: '确定',
+      cancelButtonText: '取消',
+      type: 'warning',
+    });
+    try {
+      const ids = selectedList.value.map(item => item.id);
+      await deleteSysUser({ ids });
+      await initPage();
+    } catch (e) {
+      logger.error(e);
+    }
   };
 
   /** 操作按钮 */
@@ -103,7 +133,28 @@ export const companyUser = () => {
       type: 'default',
       icon: 'icon-plt-add',
       iconColor: '#246de6',
-      operator: triggerUserAddDialog,
+      operator: () => triggerUserDialog(DialogTypeEnum.Add),
+      isHide: !validateAuth(2),
+    },
+    {
+      label: '编辑',
+      buttonType: PltActionButtonEnum.Button,
+      type: 'default',
+      icon: 'icon-plt-pen',
+      iconColor: '#ff9946',
+      operator: () => triggerUserDialog(DialogTypeEnum.Edit),
+      isHide: !validateAuth(2),
+      disabled: selectedList.value.length !== 1,
+    },
+    {
+      label: '删除',
+      buttonType: PltActionButtonEnum.Button,
+      type: 'default',
+      icon: 'icon-plt-delete',
+      iconColor: '#fc0606',
+      operator: TriggerDeleteUser,
+      isHide: !validateAuth(4),
+      disabled: !selectedList.value.length,
     },
   ]);
 
@@ -112,8 +163,11 @@ export const companyUser = () => {
     pltGridRef,
     pltGridOption,
     pagination,
+    handleSelectChange,
     handlePageChange,
     userDialogInfo,
     actionButtonList,
+    triggerUserDialog,
+    callbackUserDialog,
   };
 };

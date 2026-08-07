@@ -45,7 +45,6 @@ export const useTree = () => {
     expandNodeKeys: [sysMenuList[0].id],
     nodeConfig: {
       currentMethod({ node }) {
-        console.log('currentMethod', node);
         return !node.children.length;
       },
     },

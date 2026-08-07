@@ -1,6 +1,8 @@
-import { LoginDto, LoginVo, SysRoleVo, SysUserInfo } from '@admin-web/apis/users/index.type';
+import type { LoginDto, LoginVo, SysUserInfo } from '@admin-web/apis/users/index.type';
+
 import { envMicrServices } from '@admin-web/utils/env-var';
 import { reqGet, reqPost, reqPut } from '@admin-web/utils/request';
+import { SysRoleEntity } from '../company-role/index.type';
 
 const baseUrl = envMicrServices.managerServer;
 
@@ -10,14 +12,14 @@ export const generateValidateCode = () => {
 };
 
 /** 登录 */
-export const login = async (params: LoginDto): Promise<{ data: LoginVo }> => {
+export const login = async (params: LoginDto): Vo<LoginVo> => {
   return reqPost(`${baseUrl}/user/login`, params, {
     pltConfig: { cancelPrevious: true },
   });
 };
 
 /** 更新用户信息资料 */
-export const getProfileInfo = (): Promise<{ data: SysUserInfo }> => {
+export const getProfileInfo = (): Vo<SysUserInfo> => {
   return reqGet(`${baseUrl}/user/getProfileInfo`);
 };
 
@@ -32,6 +34,6 @@ export const currentUserMenu = () => {
 };
 
 /** 按照用户id获取角色列表 */
-export const getRoleListByUserId = (params: { userId: number }): Promise<{ data: SysRoleVo[] }> => {
+export const getRoleListByUserId = (params: { userId: number }): Vo<SysRoleEntity[]> => {
   return reqPost(`${baseUrl}/sys/role/getRoleListByUserId`, params);
 };

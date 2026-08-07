@@ -31,7 +31,7 @@ const props = withDefaults(defineProps<PltDialogProps>(), {
   showMinimize: false,
   escClosable: true,
   minWidth: 320,
-  minHeight: 480,
+  minHeight: 280,
   width: '40%',
   height: '70%',
   mask: false,

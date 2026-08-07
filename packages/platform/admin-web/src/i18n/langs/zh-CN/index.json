@@ -27,6 +27,14 @@
     "login_page": {
       "title": "用户登录",
       "login": "登录"
+    },
+    "company_role": {
+      "permission_all": "全部",
+      "add_user_dialog": {
+        "title": "添加用户",
+        "selected_users": "已选用户",
+        "clear_all": "清除全部"
+      }
     }
   }
 }

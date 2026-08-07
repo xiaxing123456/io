@@ -1,1 +1,12 @@
-{}
+{
+  "admin-web": {
+    "company_role": {
+      "permission_all": "All",
+      "add_user_dialog": {
+        "title": "Add Users",
+        "selected_users": "Selected Users",
+        "clear_all": "Clear All"
+      }
+    }
+  }
+}

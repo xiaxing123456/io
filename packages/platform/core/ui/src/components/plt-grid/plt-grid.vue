@@ -4,7 +4,9 @@
     class="plt-grid"
     v-bind="getAttrs"
     @cell-click="onCellClick"
+    @cell-dblclick="onCellDblclick"
     @checkbox-change="onCheckboxChange"
+    @checkbox-all="onCheckboxAll"
   >
     <template v-for="slotName in slotNames" :key="slotName" #[slotName]="slotProps">
       <slot :name="slotName" v-bind="slotProps || {}"></slot>
@@ -24,8 +26,17 @@ const props = defineProps({
     default: true,
   },
 });
+const emit = defineEmits(['select-row', 'cell-dblclick']);
 
-const { pltGridRef, getAttrs, slotNames, onCellClick, onCheckboxChange } = pltGrid(props);
+const {
+  pltGridRef,
+  getAttrs,
+  slotNames,
+  onCellClick,
+  onCellDblclick,
+  onCheckboxChange,
+  onCheckboxAll,
+} = pltGrid(props, emit);
 
 defineExpose({
   pltGridRef,

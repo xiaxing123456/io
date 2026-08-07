@@ -1,4 +1,5 @@
 import type {
+  MenuPermissionItemVo,
   MenuPermissionVo,
   UpdateSubjectMenuPermissionDto,
   UserMenuCheckPermissionVo,
@@ -13,6 +14,17 @@ const baseUrl = envMicrServices.managerServer;
 /** 获取权限全部菜单 */
 export const getAuthMenuTree = (): Vo<UserMenuVo[]> => {
   return reqGet(`${baseUrl}/sys/navMenu/getAuthMenuTree`);
+};
+
+/**
+ * 根据菜单编码获取权限列表
+ * @param menuCode
+ * @returns
+ */
+export const getPermissionConfigByMenuCode = (menuCode: string): Vo<MenuPermissionItemVo[]> => {
+  return reqGet(`${baseUrl}/sys/permission/menu/${menuCode}/permissionConfig`, undefined, {
+    pltConfig: { cancelPrevious: true },
+  });
 };
 
 /**

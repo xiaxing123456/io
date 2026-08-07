@@ -4,7 +4,17 @@ declare global {
     [key: number]: any;
   };
 
-  type Vo<T> = Promise<Result<T>>;
+  interface BaseEntity {
+    /** 唯一标识 */
+    id: number;
+    /** 创建时间 */
+    createTime: string;
+    /** 更新时间 */
+    updateTime: string;
+    isDeleted: number;
+  }
+
+  type Vo<T = null> = Promise<Result<T>>;
 
   interface Result<T> {
     success: boolean;
@@ -47,5 +57,6 @@ declare global {
     GC: typeof GC;
   }
 }
+export {};
 
 export {};

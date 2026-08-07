@@ -6,13 +6,23 @@ type GridCellClick = VxeGridEvents.CellClick;
 type GridCellClickParams = Parameters<GridCellClick>[0];
 type GridCheckboxChange = VxeGridEvents.CheckboxChange;
 type GridCheckboxChangeParams = Parameters<GridCheckboxChange>[0];
+type GridCheckboxAll = VxeGridEvents.CheckboxAll;
+type GridCheckboxAllParams = Parameters<GridCheckboxAll>[0];
+type GridCellDblclick = VxeGridEvents.CellDblclick;
+type GridCellDblclickParams = Parameters<GridCellDblclick>[0];
+type GridSelectionParams = GridCellClickParams | GridCheckboxChangeParams | GridCheckboxAllParams;
 type GridAttrs = VxeGridProps &
   Record<string, unknown> & {
     onCellClick?: GridCellClick | GridCellClick[];
     onCheckboxChange?: GridCheckboxChange | GridCheckboxChange[];
+    onCheckboxAll?: GridCheckboxAll | GridCheckboxAll[];
   };
+type PltGridEmit = {
+  (event: 'select-row', params: GridSelectionParams & { rows: unknown[] }): void;
+  (event: 'cell-dblclick', params: GridCellDblclickParams): void;
+};
 
-export const pltGrid = (props: { multipleChoice: boolean }) => {
+export const pltGrid = (props: { multipleChoice: boolean }, emit: PltGridEmit) => {
   const attrs = useAttrs() as GridAttrs;
   const slots = useSlots();
 
@@ -21,7 +31,12 @@ export const pltGrid = (props: { multipleChoice: boolean }) => {
   const slotNames = computed(() => Object.keys(slots));
 
   const getAttrs = computed(() => {
-    const { onCellClick: _onCellClick, onCheckboxChange: _onCheckboxChange, ...gridAttrs } = attrs;
+    const {
+      onCellClick: _onCellClick,
+      onCheckboxChange: _onCheckboxChange,
+      onCheckboxAll: _onCheckboxAll,
+      ...gridAttrs
+    } = attrs;
     const columns = [...(attrs.columns || [])];
 
     if (props.multipleChoice && !columns.some(column => column.type === 'checkbox')) {
@@ -62,27 +77,41 @@ export const pltGrid = (props: { multipleChoice: boolean }) => {
   };
 
   const selectOnlyRow = async (params: GridCellClickParams) => {
-    if (!canSelectRow(params)) return;
+    if (!canSelectRow(params)) return false;
 
     await params.$table.clearCheckboxRow();
     await params.$table.setCheckboxRow(params.row, true);
     selectionAnchor.value = params.row;
+    return true;
   };
 
   const toggleRow = async (params: GridCellClickParams) => {
-    if (!canSelectRow(params)) return;
+    if (!canSelectRow(params)) return false;
 
     const checked = params.$table.isCheckedByCheckboxRow(params.row);
     await params.$table.setCheckboxRow(params.row, !checked);
     selectionAnchor.value = params.row;
+    return true;
   };
 
-  const callCheckboxChangeListeners = (params: GridCheckboxChangeParams) => {
-    const listeners = attrs.onCheckboxChange;
+  const callListeners = <T>(
+    listeners: ((params: T) => void) | ((params: T) => void)[] | undefined,
+    params: T
+  ) => {
     if (!listeners) return;
 
     const listenerList = Array.isArray(listeners) ? listeners : [listeners];
     listenerList.forEach(listener => listener(params));
+  };
+
+  const emitSelectRow = (
+    params: GridSelectionParams,
+    rows = params.$table.getCheckboxRecords()
+  ) => {
+    emit('select-row', {
+      ...params,
+      rows,
+    });
   };
 
   const onCheckboxChange: GridCheckboxChange = params => {
@@ -90,7 +119,13 @@ export const pltGrid = (props: { multipleChoice: boolean }) => {
     if (!event.shiftKey) {
       selectionAnchor.value = params.row;
     }
-    callCheckboxChangeListeners(params);
+    callListeners(attrs.onCheckboxChange, params);
+    emitSelectRow(params);
+  };
+
+  const onCheckboxAll: GridCheckboxAll = params => {
+    callListeners(attrs.onCheckboxAll, params);
+    emitSelectRow(params);
   };
 
   const selectRowRange = async (params: GridCellClickParams) => {
@@ -99,8 +134,7 @@ export const pltGrid = (props: { multipleChoice: boolean }) => {
     const currentIndex = visibleData.indexOf(params.row);
 
     if (anchorIndex < 0 || currentIndex < 0) {
-      await selectOnlyRow(params);
-      return;
+      return selectOnlyRow(params);
     }
 
     const startIndex = Math.min(anchorIndex, currentIndex);
@@ -113,43 +147,40 @@ export const pltGrid = (props: { multipleChoice: boolean }) => {
     if (rows.length) {
       await params.$table.setCheckboxRow(rows, true);
     }
+    return true;
   };
 
   const handleMultipleChoice = async (params: GridCellClickParams) => {
     const event = params.$event as MouseEvent;
 
     if (event.shiftKey) {
-      await selectRowRange(params);
-      return;
+      return selectRowRange(params);
     }
 
     if (params.triggerCheckbox || params.column.type === 'checkbox') {
-      return;
+      return false;
     }
 
     if (event.ctrlKey || event.metaKey) {
-      await toggleRow(params);
-      return;
+      return toggleRow(params);
     }
 
-    await selectOnlyRow(params);
-  };
-
-  const callCellClickListeners = (params: GridCellClickParams) => {
-    const listeners = attrs.onCellClick;
-    if (!listeners) return;
-
-    const listenerList = Array.isArray(listeners) ? listeners : [listeners];
-    listenerList.forEach(listener => listener(params));
+    return selectOnlyRow(params);
   };
 
   const onCellClick: GridCellClick = async params => {
     try {
-      if (props.multipleChoice) {
-        await handleMultipleChoice(params);
+      if (props.multipleChoice && (await handleMultipleChoice(params))) {
+        emitSelectRow(params);
       }
     } finally {
-      callCellClickListeners(params);
+      callListeners(attrs.onCellClick, params);
+    }
+  };
+
+  const onCellDblclick: GridCellDblclick = params => {
+    if (params.column.params?.dbCell !== false) {
+      emit('cell-dblclick', params);
     }
   };
 
@@ -158,6 +189,8 @@ export const pltGrid = (props: { multipleChoice: boolean }) => {
     getAttrs,
     slotNames,
     onCellClick,
+    onCellDblclick,
     onCheckboxChange,
+    onCheckboxAll,
   };
 };

@@ -1,9 +1,13 @@
 import type { AppAccessState, AppTheme } from '@admin-web/stores/modules/app-access/index.type';
 import { VxeUI, type VxeComponentSizeType } from 'vxe-pc-ui';
 
-import { getPlatformUIRuntime, setPlatformLocale, setPlatformTheme } from '@io-platform/core-ui/src';
 import { PiniaName } from '@admin-web/stores/index.enum';
 import { setLocale, SystemLanguage } from '@io-platform/core-locales/src';
+import {
+  getPlatformUIRuntime,
+  setPlatformLocale,
+  setPlatformTheme,
+} from '@io-platform/core-ui/src';
 import { defineStore } from 'pinia';
 
 export const appAccessStore = defineStore(PiniaName.AppAccess, {
@@ -11,7 +15,7 @@ export const appAccessStore = defineStore(PiniaName.AppAccess, {
     return {
       pageKey: 0,
       theme: 'light',
-      componentsSize: 'small',
+      componentsSize: '',
       language: SystemLanguage.ZhCn,
     };
   },

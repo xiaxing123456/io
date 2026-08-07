@@ -71,14 +71,3 @@ export interface UserRouteConfigVO {
   menuSort: number;
   menuSvgId: string;
 }
-
-/** 角色信息 */
-export interface SysRoleVo {
-  id: number;
-  roleCode: string;
-  roleName: string;
-  description: string;
-  status: MenuStatus;
-  createTime: string;
-  updateTime: string;
-}

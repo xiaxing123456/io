@@ -74,7 +74,7 @@ export const platformUI = {
     const vueApp = app as App;
     // 两套组件库的 size 类型并不完全一致，先归一为 Element Plus 支持的类型。
     const elementSize = (options.size || PlatformComponentSize.Default) as ComponentSize;
-
+    console.log('elementSize', elementSize);
     // 组件注册
     vueApp.use(ElementPlus, { size: elementSize });
     vueApp.use(VxeUITable as unknown as Plugin);
