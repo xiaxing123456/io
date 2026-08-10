@@ -56,11 +56,12 @@
     v-if="roleAddUserDialogInfo.show"
     v-model="roleAddUserDialogInfo.show"
     :roleId="roleAddUserDialogInfo.roleId"
+    @callback="callbackAddUserDialog"
   ></role-add-user-dialog>
 </template>
 <script lang="ts" setup>
-import RoleDialog from '@admin-web/views/company-role/components/role-dialog/role-dialog.vue';
 import RoleAddUserDialog from '@admin-web/views/company-role/components/role-add-user-dialog/role-add-user-dialog.vue';
+import RoleDialog from '@admin-web/views/company-role/components/role-dialog/role-dialog.vue';
 
 import { companyRole } from '@admin-web/views/company-role/company-role';
 
@@ -85,6 +86,7 @@ const {
 
   gridActionButtonList,
   roleAddUserDialogInfo,
+  callbackAddUserDialog,
 } = companyRole();
 </script>
 

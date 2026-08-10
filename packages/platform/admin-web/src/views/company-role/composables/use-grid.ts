@@ -72,6 +72,7 @@ export const useGrid = ({ selectNode }: { selectNode: Ref<SysRoleEntity | null> 
         const { data } = await getRoleUserList(selectNode.value.id, params);
         pagination.total = data.total;
         pltGridOption.value.data = data.records;
+        selectedList.value = [];
       } catch (e) {
         logger.error(e);
       }
@@ -113,6 +114,11 @@ export const useGrid = ({ selectNode }: { selectNode: Ref<SysRoleEntity | null> 
     roleAddUserDialogInfo.value.roleId = selectNode.value?.id || -1;
   };
 
+  /** 用户弹窗回调 */
+  const callbackAddUserDialog = async () => {
+    await initGrid();
+  };
+
   /** 触发删除用户 */
   const TriggerDeleteUser = async () => {
     await ElMessageBox.confirm('确定删除用户吗？', '', {
@@ -137,7 +143,7 @@ export const useGrid = ({ selectNode }: { selectNode: Ref<SysRoleEntity | null> 
       type: 'default',
       icon: 'icon-plt-tianjiayonghu_Light',
       iconColor: '#29ce74',
-      operator: () => triggerAddUserDialog,
+      operator: triggerAddUserDialog,
       isHide: !validateAuth(2),
     },
     {
@@ -156,10 +162,12 @@ export const useGrid = ({ selectNode }: { selectNode: Ref<SysRoleEntity | null> 
     pltGridRef,
     pltGridOption,
     pagination,
+    initGrid,
     handleSelectChange,
     handlePageChange,
 
     gridActionButtonList,
     roleAddUserDialogInfo,
+    callbackAddUserDialog,
   };
 };

@@ -8,6 +8,22 @@ export interface SysRoleEntity extends BaseEntity {
    */
   roleName: string;
   /**
+   * 是否系统内置角色：1是，0否
+   */
+  builtIn: number;
+  /**
+   * 权限范围：1按授权记录计算，2动态拥有全部权限
+   */
+  permissionScope: number;
+  /**
+   * 是否允许通过普通接口分配：1是，0否
+   */
+  assignable: number;
+  /**
+   * 是否普通用户默认角色：1是，0否
+   */
+  defaultRole: number;
+  /**
    * 描述
    */
   description: string;

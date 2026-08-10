@@ -19,6 +19,7 @@ export const companyRole = () => {
     treeActionButtonList,
     roleDialogInfo,
   } = useTree();
+
   const {
     gridWrapRef,
     pltGridRef,
@@ -29,6 +30,7 @@ export const companyRole = () => {
 
     gridActionButtonList,
     roleAddUserDialogInfo,
+    callbackAddUserDialog,
   } = useGrid({
     selectNode,
   });
@@ -66,5 +68,6 @@ export const companyRole = () => {
 
     gridActionButtonList,
     roleAddUserDialogInfo,
+    callbackAddUserDialog,
   };
 };
