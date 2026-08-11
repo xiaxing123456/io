@@ -16,11 +16,6 @@ button.el-button {
     margin-left: var(--plt-btn-margin);
   }
 
-  &:focus-visible {
-    outline: 2px solid var(--plt-color-primary-light-5);
-    outline-offset: 2px;
-  }
-
   &.el-button--default:not(
       .el-button--primary,
       .el-button--success,
@@ -41,6 +36,9 @@ button.el-button {
     --el-button-disabled-border-color: var(--plt-color-primary);
     --el-button-disabled-bg-color: var(--plt-btn-default-background-color);
     --el-button-disabled-text-color: var(--plt-color-primary);
+  }
+  &:focus-visible {
+    outline: none;
   }
 
   &.text-button {
