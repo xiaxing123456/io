@@ -1,28 +1,20 @@
 :root,
 [data-plt-theme='light'],
 [data-plt-theme='dark'] {
-  --plt-basic-margin-xs: 4px;
-  --plt-basic-margin-s: 8px;
-  --plt-basic-margin-m: 12px;
-  --plt-basic-margin-l: 16px;
-  --plt-basic-margin-xl: 24px;
-  --plt-basic-margin-xxl: 32px;
-  --plt-basic-margin-common: var(--plt-basic-margin-s);
+  // 外边距
+  --plt-margin-xs: 4px;
+  --plt-margin-s: 8px;
+  --plt-margin-m: 12px;
+  --plt-margin-l: 16px;
+  --plt-margin-xl: 24px;
+  --plt-margin-xxl: 32px;
 
-  --plt-basic-padding-xs: 4px;
-  --plt-basic-padding-s: 8px;
-  --plt-basic-padding-m: 12px;
-  --plt-basic-padding-l: 16px;
-  --plt-basic-padding-xl: 24px;
-  --plt-basic-padding-xxl: 32px;
-  --plt-basic-padding-xxxl: 48px;
-  --plt-basic-padding-common: var(--plt-basic-padding-s);
-
-  --plt-space-1: var(--plt-basic-padding-xs);
-  --plt-space-2: var(--plt-basic-padding-s);
-  --plt-space-3: var(--plt-basic-padding-m);
-  --plt-space-4: var(--plt-basic-padding-l);
-  --plt-space-6: var(--plt-basic-padding-xl);
-  --plt-space-8: var(--plt-basic-padding-xxl);
-  --plt-space-common: var(--plt-space-2);
+  // 内边距
+  --plt-padding-xs: 4px;
+  --plt-padding-s: 8px;
+  --plt-padding-m: 12px;
+  --plt-padding-l: 16px;
+  --plt-padding-xl: 24px;
+  --plt-padding-xxl: 32px;
+  --plt-padding-xxxl: 48px;
 }

@@ -1,83 +1,94 @@
 :root,
 [data-plt-theme='light'] {
-  --plt-basic-color-primary: #409eff;
-  --plt-basic-color-primary-rgb: 64, 158, 255;
-  --plt-basic-color-primary-16: var(--plt-basic-color-primary);
-  --plt-basic-color-white: #ffffff;
-  --plt-basic-color-error: #fc514e;
-  --plt-basic-color-warning: #ffa200;
-  --plt-basic-color-success: #58d617;
-  --plt-basic-color-message: #999999;
+  // 主题色
+  --plt-color-primary: #409eff;
+  --plt-color-primary-rgb: 64, 158, 255;
+  --plt-color-primary-light-1: rgba(var(--plt-color-primary-rgb), 0.9);
+  --plt-color-primary-light-2: rgba(var(--plt-color-primary-rgb), 0.8);
+  --plt-color-primary-light-3: rgba(var(--plt-color-primary-rgb), 0.7);
+  --plt-color-primary-light-4: rgba(var(--plt-color-primary-rgb), 0.6);
+  --plt-color-primary-light-5: rgba(var(--plt-color-primary-rgb), 0.5);
+  --plt-color-primary-light-6: rgba(var(--plt-color-primary-rgb), 0.4);
+  --plt-color-primary-light-7: rgba(var(--plt-color-primary-rgb), 0.3);
+  --plt-color-primary-light-8: rgba(var(--plt-color-primary-rgb), 0.2);
+  --plt-color-primary-light-9: rgba(var(--plt-color-primary-rgb), 0.1);
 
-  --plt-basic-bg-color: var(--plt-basic-color-white);
-  --plt-basic-bg-color-rgb: 255, 255, 255;
-  --plt-basic-bg-color-16-gray: #f9f9f9;
-  --plt-basic-table-textarea-bg: #ffffff;
-  --plt-basic-color-text-main: #1a1a1a;
-  --plt-basic-color-text-normal: #333333;
-  --plt-basic-color-text-minor-dark: #666666;
-  --plt-basic-color-text-minor-light: #999999;
-  --plt-basic-color-text-explain: #cccccc;
-  --plt-basic-color-text-disabled: var(--plt-basic-color-text-minor-light);
-  --plt-basic-border-color-main: #d6d6d6;
-  --plt-basic-border-color-minor: #e5e5e5;
+  // 状态色
+  --plt-color-success: #58d617;
+  --plt-color-warning: #ffa200;
+  --plt-color-danger: #fc514e;
+  --plt-color-info: #999999;
 
-  --plt-color-primary: var(--plt-basic-color-primary);
-  --plt-color-primary-rgb: var(--plt-basic-color-primary-rgb);
-  --plt-color-success: var(--plt-basic-color-success);
-  --plt-color-warning: var(--plt-basic-color-warning);
-  --plt-color-danger: var(--plt-basic-color-error);
-  --plt-color-info: var(--plt-basic-color-message);
+  // 背景色
+  --plt-color-white: #ffffff;
   --plt-color-bg-page: #f5f7fa;
-  --plt-color-bg-container: var(--plt-basic-bg-color);
-  --plt-color-bg-elevated: var(--plt-basic-bg-color);
-  --plt-color-text-primary: var(--plt-basic-color-text-main);
-  --plt-color-text-secondary: var(--plt-basic-color-text-minor-dark);
-  --plt-color-text-placeholder: var(--plt-basic-color-text-minor-light);
-  --plt-color-border: var(--plt-basic-border-color-main);
-  --plt-color-border-light: var(--plt-basic-border-color-minor);
+  --plt-color-bg-container: #ffffff;
+  --plt-color-bg-container-rgb: 255, 255, 255;
+  --plt-color-bg-elevated: #ffffff;
+  --plt-color-bg-muted: #f9f9f9;
+  --plt-color-bg-textarea: #ffffff;
   --plt-color-fill: #f2f3f5;
   --plt-color-fill-light: #f5f7fa;
-  --plt-color-hover: rgba(var(--plt-basic-color-primary-rgb), 0.1);
-  --plt-color-active: rgba(var(--plt-basic-color-primary-rgb), 0.2);
-  --plt-color-focus: rgba(var(--plt-basic-color-primary-rgb), 0.35);
+
+  // 文本色
+  --plt-color-text-primary: #1a1a1a;
+  --plt-color-text-regular: #333333;
+  --plt-color-text-secondary: #666666;
+  --plt-color-text-placeholder: #999999;
+  --plt-color-text-explain: #cccccc;
+  --plt-color-text-disabled: #999999;
+
+  // 边框色
+  --plt-color-border: #d6d6d6;
+  --plt-color-border-light: #e5e5e5;
+
+  // 交互色
+  --plt-color-hover: rgba(var(--plt-color-primary-rgb), 0.1);
+  --plt-color-active: rgba(var(--plt-color-primary-rgb), 0.2);
+  --plt-color-focus: rgba(var(--plt-color-primary-rgb), 0.35);
+
+  // 阴影
   --plt-shadow-popup: 0 4px 16px rgb(0 0 0 / 12%);
   --plt-shadow-focus: 0 0 0 2px var(--plt-color-focus);
+
+  // 滚动条
   --plt-scrollbar-thumb-color: #d7d7d7;
   --plt-scrollbar-thumb-hover-color: #999999;
-
-  --plt-basic-color-primary-light-1: rgba(var(--plt-basic-color-primary-rgb), 0.9);
-  --plt-basic-color-primary-light-2: rgba(var(--plt-basic-color-primary-rgb), 0.8);
-  --plt-basic-color-primary-light-3: rgba(var(--plt-basic-color-primary-rgb), 0.7);
-  --plt-basic-color-primary-light-4: rgba(var(--plt-basic-color-primary-rgb), 0.6);
-  --plt-basic-color-primary-light-5: rgba(var(--plt-basic-color-primary-rgb), 0.5);
-  --plt-basic-color-primary-light-6: rgba(var(--plt-basic-color-primary-rgb), 0.4);
-  --plt-basic-color-primary-light-7: rgba(var(--plt-basic-color-primary-rgb), 0.3);
-  --plt-basic-color-primary-light-8: rgba(var(--plt-basic-color-primary-rgb), 0.2);
-  --plt-basic-color-primary-light-9: rgba(var(--plt-basic-color-primary-rgb), 0.1);
 }
 
 [data-plt-theme='dark'] {
   color-scheme: dark;
-  --plt-basic-bg-color: #141414;
-  --plt-basic-bg-color-rgb: 20, 20, 20;
-  --plt-basic-bg-color-16-gray: #0a0a0a;
-  --plt-basic-table-textarea-bg: #1d1e1f;
-  --plt-basic-color-text-main: #e5eaf3;
-  --plt-basic-color-text-normal: #cfd3dc;
-  --plt-basic-color-text-minor-dark: #a3a6ad;
-  --plt-basic-color-text-minor-light: #8d9095;
-  --plt-basic-color-text-explain: #6c6e72;
-  --plt-basic-border-color-main: #4c4d4f;
-  --plt-basic-border-color-minor: #363637;
+
+  // 背景色
   --plt-color-bg-page: #0a0a0a;
   --plt-color-bg-container: #141414;
+  --plt-color-bg-container-rgb: 20, 20, 20;
   --plt-color-bg-elevated: #1d1e1f;
+  --plt-color-bg-muted: #0a0a0a;
+  --plt-color-bg-textarea: #1d1e1f;
   --plt-color-fill: #303030;
   --plt-color-fill-light: #262727;
-  --plt-color-hover: rgba(255, 255, 255, 0.08);
-  --plt-color-active: rgba(var(--plt-basic-color-primary-rgb), 0.2);
+
+  // 文本色
+  --plt-color-text-primary: #e5eaf3;
+  --plt-color-text-regular: #cfd3dc;
+  --plt-color-text-secondary: #a3a6ad;
+  --plt-color-text-placeholder: #8d9095;
+  --plt-color-text-explain: #6c6e72;
+  --plt-color-text-disabled: #8d9095;
+
+  // 边框色
+  --plt-color-border: #4c4d4f;
+  --plt-color-border-light: #363637;
+
+  // 交互色
+  --plt-color-hover: rgb(255 255 255 / 8%);
+  --plt-color-active: rgba(var(--plt-color-primary-rgb), 0.2);
+
+  // 阴影
   --plt-shadow-popup: 0 8px 24px rgb(0 0 0 / 48%);
+
+  // 滚动条
   --plt-scrollbar-thumb-color: #4c4d4f;
   --plt-scrollbar-thumb-hover-color: #6c6e72;
 }

@@ -14,16 +14,21 @@ import 'vxe-pc-ui/es/style.css';
 import VxeUITable from 'vxe-table';
 import 'vxe-table/lib/style.css';
 
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { platformUIComponents } from './index-components';
 import { platformElementLocale, setPlatformLocale, setupPlatformLocales } from './locale';
 import { PlatformTheme, setPlatformTheme } from './theme';
 
 export enum PlatformComponentSize {
-  Default = '',
+  /** 尺寸：大 */
   Large = 'large',
+  /** 尺寸：默认 */
+  Default = '',
+  /** 尺寸：中 */
   Medium = 'medium',
+  /** 尺寸：小 */
   Small = 'small',
+  /** 尺寸：超小 */
   Mini = 'mini',
 }
 
@@ -52,6 +57,13 @@ export interface PlatformUIRuntime {
 /** 最近一次安装所创建的运行时控制器。 */
 let runtime: PlatformUIRuntime | undefined;
 
+/** Element Plus 不支持 medium 和 mini，映射到最接近的可用尺寸。 */
+const normalizeElementSize = (size: VxeComponentSizeType): ComponentSize => {
+  if (size === PlatformComponentSize.Medium) return 'default';
+  if (size === PlatformComponentSize.Mini) return 'small';
+  return size || PlatformComponentSize.Default;
+};
+
 /** 全局注册组件清单中的全部 Plt 组件。 */
 const registerComponents = (app: App) => {
   platformUIComponents.forEach(component => {
@@ -72,32 +84,36 @@ export const getPlatformUIRuntime = () => runtime;
 export const platformUI = {
   install(app: unknown, options: PlatformUIOptions = {}) {
     const vueApp = app as App;
-    // 两套组件库的 size 类型并不完全一致，先归一为 Element Plus 支持的类型。
-    const elementSize = (options.size || PlatformComponentSize.Default) as ComponentSize;
-    console.log('elementSize', elementSize);
+    const initialSize = options.size || PlatformComponentSize.Default;
+    const elementSize = ref<ComponentSize>(normalizeElementSize(initialSize));
+    const setSize = (size: VxeComponentSizeType) => {
+      elementSize.value = normalizeElementSize(size);
+      VxeUI.setConfig({ size });
+    };
+
     // 组件注册
-    vueApp.use(ElementPlus, { size: elementSize });
+    vueApp.use(ElementPlus, { size: elementSize.value });
     vueApp.use(VxeUITable as unknown as Plugin);
-    vueApp.use(VxeUIBase as unknown as Plugin, { size: options.size });
+    vueApp.use(VxeUIBase as unknown as Plugin, { size: initialSize });
     registerComponents(vueApp);
 
     // 注册中英文资源，并通过响应式全局配置让 Element Plus 跟随语言切换。
     setupPlatformLocales(options.locale);
     provideGlobalConfig(
-      computed(() => ({ locale: platformElementLocale.value })),
+      computed(() => ({ locale: platformElementLocale.value, size: elementSize.value })),
       vueApp,
       true
     );
 
     // 主题和尺寸在首次安装时立即生效，避免应用挂载后的视觉闪烁。
     setPlatformTheme(options.theme || PlatformTheme.Light);
-    if (options.size) VxeUI.setConfig({ size: options.size });
+    setSize(initialSize);
 
     // 状态层通过同一控制器更新配置，不需要了解底层组件库实现。
     runtime = {
       setLocale: setPlatformLocale,
       setTheme: setPlatformTheme,
-      setSize: size => VxeUI.setConfig({ size }),
+      setSize,
     };
   },
 };

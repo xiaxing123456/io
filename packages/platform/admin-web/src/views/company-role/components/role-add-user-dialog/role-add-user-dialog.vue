@@ -3,10 +3,11 @@
     :model-value="modelValue"
     :title="$t('admin-web.company_role.add_user_dialog.title')"
     :before-hide-method="handleClose"
+    width="60%"
     @show="showDialog"
   >
-    <div ref="dialogRef" class="plt-container">
-      <div class="plt-container_left">
+    <div ref="dialogRef" class="plt-dialog-container">
+      <div class="plt-dialog-container_left">
         <div class="plt-grid-wrap">
           <plt-grid
             ref="pltGridRef"
@@ -18,24 +19,29 @@
           v-model:current-page="pagination.page"
           v-model:page-size="pagination.pageSize"
           :page-sizes="pagination.pageSizes"
-          layout="total, sizes, prev, pager, next, jumper"
           :total="pagination.total"
           @page-change="handlePageChange"
         ></plt-pagination>
       </div>
-      <div class="plt-container_right">
-        <div class="plt-container_header">
+      <div class="plt-dialog-container_right">
+        <div class="plt-dialog-container_header">
+          <!-- 已选用户 -->
           <span>{{ $t('admin-web.company_role.add_user_dialog.selected_users') }}</span>
-          <el-button @click="clearSelectedUsers">{{ $t('admin-web.company_role.add_user_dialog.clear_all') }}</el-button>
+          <el-button class="text-button" @click="clearSelectedUsers">
+            <plt-icon icon="icon-plt-delete" color="#fc0606"></plt-icon>
+            {{ $t('admin-web.company_role.add_user_dialog.clear_all') }}
+          </el-button>
         </div>
-        <div class="plt-container_content">
+        <div class="plt-dialog-container_content">
           <plt-tree v-bind="selectedUserTreeOption"></plt-tree>
         </div>
       </div>
     </div>
     <template #footer>
       <el-button @click="handleClose">{{ $t('admin-web.global.cancel_btn') }}</el-button>
-      <el-button type="primary" :loading="loading" @click="confirm">{{ $t('admin-web.global.confirm_btn') }}</el-button>
+      <el-button type="primary" :loading="loading" @click="confirm">
+        {{ $t('admin-web.global.confirm_btn') }}
+      </el-button>
     </template>
   </plt-dialog>
 </template>
@@ -214,9 +220,11 @@ const { loading, fetchResource: confirm } = useApi(async () => {
 </script>
 
 <style lang="scss" scoped>
-.plt-container {
+.plt-dialog-container {
+  display: flex;
+  flex-direction: column;
   flex-direction: row;
-  gap: var(--plt-basic-margin-l);
+  gap: var(--plt-margin-l);
 
   &_left,
   &_right {
@@ -229,10 +237,13 @@ const { loading, fetchResource: confirm } = useApi(async () => {
 
   &_left {
     flex: 2;
+    border-right: 1px solid var(--plt-color-border);
+    padding-right: var(--plt-padding-l);
   }
 
   &_right {
     flex: 1;
+    padding-left: var(--plt-padding-l);
   }
 
   &_header {
@@ -240,7 +251,7 @@ const { loading, fetchResource: confirm } = useApi(async () => {
     align-items: center;
     justify-content: space-between;
     flex-shrink: 0;
-    padding: var(--plt-basic-padding-s) 0;
+    padding: var(--plt-padding-s) 0;
   }
 
   &_content {

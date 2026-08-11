@@ -57,6 +57,6 @@ const {
 
 <style lang="scss" scoped>
 .power-container {
-  padding: var(--plt-basic-padding-common);
+  padding: var(--plt-padding-s);
 }
 </style>

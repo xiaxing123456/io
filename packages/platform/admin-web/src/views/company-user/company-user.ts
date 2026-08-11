@@ -26,6 +26,9 @@ export const companyUser = () => {
       {
         field: 'nickname',
         title: '姓名',
+        slots: {
+          default: 'nickname',
+        },
       },
       {
         field: 'email',

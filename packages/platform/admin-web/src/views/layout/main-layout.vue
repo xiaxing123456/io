@@ -50,7 +50,7 @@ const { layoutMainList, isAccessible } = mainLayout();
     flex: 1;
     width: 100%;
     min-height: 0;
-    padding: var(--plt-basic-padding-common);
+    padding: var(--plt-padding-s);
     background-color: var(--plt-color-bg-page);
   }
 }

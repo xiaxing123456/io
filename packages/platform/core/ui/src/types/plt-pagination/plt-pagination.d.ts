@@ -14,6 +14,8 @@ export interface PltPaginationOwnProps {
   transfer?: VxePagerPropTypes.Transfer;
   /** 每页大小选项列表 默认[100, 200, 500, 1000] */
   pageSizes?: VxePagerPropTypes.PageSizes;
+  /** 分页布局 默认不显示向前/向后跳页按钮 */
+  layouts?: VxePagerPropTypes.Layouts;
 }
 
 /** 分页组件属性 */

@@ -33,7 +33,6 @@
             v-model:current-page="pagination.page"
             v-model:page-size="pagination.pageSize"
             :page-sizes="pagination.pageSizes"
-            layout="total, sizes, prev, pager, next, jumper"
             :total="pagination.total"
             @page-change="handlePageChange"
           ></plt-pagination>
@@ -100,7 +99,7 @@ const {
     overflow: hidden;
   }
   &_header {
-    padding: var(--plt-basic-padding-common) 0;
+    padding: var(--plt-padding-s) 0;
   }
   &_content {
     flex: 1;

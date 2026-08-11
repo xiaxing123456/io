@@ -227,14 +227,14 @@ const handleHoverDropdownConfirm = async (item: PltActionButtonItem, index: numb
 .plt-action-button-area {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--plt-basic-padding-xs, 4px) 0;
+  gap: var(--plt-padding-xs, 4px) 0;
 
   &__item {
     display: inline-flex;
   }
 
   &__svg-icon {
-    margin-right: var(--plt-basic-margin-s, 8px);
+    margin-right: var(--plt-margin-s, 8px);
   }
 
   &__text {
@@ -243,13 +243,13 @@ const handleHoverDropdownConfirm = async (item: PltActionButtonItem, index: numb
 
   &__checkbox-panel {
     min-width: 120px;
-    padding: var(--plt-basic-padding-s, 8px);
+    padding: var(--plt-padding-s, 8px);
   }
 
   &__checkbox-group {
     display: flex;
     flex-direction: column;
-    gap: var(--plt-basic-padding-xs, 4px);
+    gap: var(--plt-padding-xs, 4px);
   }
 
   &__checkbox-item {
@@ -266,9 +266,9 @@ const handleHoverDropdownConfirm = async (item: PltActionButtonItem, index: numb
   &__checkbox-footer {
     display: flex;
     justify-content: center;
-    padding-top: var(--plt-basic-padding-s, 8px);
-    margin-top: var(--plt-basic-padding-s, 8px);
-    border-top: 1px solid var(--plt-basic-border-color-minor, var(--el-border-color-lighter));
+    padding-top: var(--plt-padding-s, 8px);
+    margin-top: var(--plt-padding-s, 8px);
+    border-top: 1px solid var(--plt-color-border-light, var(--el-border-color-lighter));
   }
 
   &__checkbox-confirm {

@@ -5,7 +5,7 @@
     :before-hide-method="handleClose"
     @show="showDialog"
   >
-    <div ref="dialogRef" class="role-dialog-box">
+    <div ref="dialogRef" class="plt-dialog-container">
       <el-tabs v-model="activeName">
         <el-tab-pane label="角色信息" name="info">
           <el-form ref="formRef" label-position="top" :model="formData" :rules="rules">
@@ -94,11 +94,7 @@ const showDialog = () => {
 </script>
 
 <style lang="scss" scoped>
-.role-dialog-box {
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  overflow: hidden;
+.plt-dialog-container {
   .permission-box {
     display: grid;
     grid-template-columns: 220px 1fr;
@@ -126,16 +122,16 @@ const showDialog = () => {
     }
     &_header {
       flex-shrink: 0;
-      padding: var(--plt-basic-padding-common);
-      background-color: var(--plt-basic-color-primary-light-9);
-      border: 1px solid var(--plt-basic-color-primary);
+      padding: var(--plt-padding-s);
+      background-color: var(--plt-color-primary-light-9);
+      border: 1px solid var(--plt-color-primary);
     }
     &_main {
       flex: 1;
       min-height: 0;
       overflow: hidden;
       overflow-x: auto;
-      border: 1px solid var(--plt-basic-color-primary);
+      border: 1px solid var(--plt-color-primary);
       border-top: 0;
     }
   }

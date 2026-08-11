@@ -146,10 +146,10 @@ export default defineComponent({
   width: var(--plt-icon-svg-size);
   height: var(--plt-icon-svg-size);
   vertical-align: baseline !important;
-  margin-right: var(--plt-basic-margin-s);
+  margin-right: var(--plt-margin-s);
 }
 
 .font-svg {
-  margin-right: var(--plt-basic-margin-s);
+  margin-right: var(--plt-margin-s);
 }
 </style>

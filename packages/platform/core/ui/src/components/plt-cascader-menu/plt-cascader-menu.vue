@@ -177,7 +177,7 @@ defineOptions({
   position: relative;
   min-height: var(--plt-form-input-height, 36px);
   color: var(--el-text-color-regular);
-  font-size: var(--plt-basic-font-size-common, 14px);
+  font-size: var(--plt-font-size-xs, 14px);
   line-height: var(--plt-form-input-height, 36px);
   white-space: nowrap;
 }
@@ -186,15 +186,15 @@ defineOptions({
   display: flex;
   min-width: 0;
   align-items: center;
-  padding: 0 var(--plt-basic-margin-m, 12px);
+  padding: 0 var(--plt-margin-m, 12px);
   cursor: pointer;
   transition:
     color 0.15s,
     background-color 0.15s;
 
   &:hover:not(.is-disabled) {
-    color: var(--plt-basic-color-primary-16, var(--el-color-primary));
-    background-color: rgba(var(--plt-basic-color-primary-rgb, 64, 158, 255), 0.1);
+    color: var(--plt-color-primary, var(--el-color-primary));
+    background-color: rgba(var(--plt-color-primary-rgb, 64, 158, 255), 0.1);
   }
 
   &.has-children:not(.is-click) {

@@ -9,13 +9,19 @@
         v-bind="pltGridOption"
         @select-row="handleSelectChange"
         @cell-dblclick="triggerUserDialog(DialogTypeEnum.Edit)"
-      ></plt-grid>
+      >
+        <template #nickname="{ row, column }">
+          <plt-user-avatar
+            v-bind="{ ...row, username: row.nickname, showName: true }"
+          ></plt-user-avatar>
+          <!-- <span>{{ row.nickname }}</span> -->
+        </template>
+      </plt-grid>
     </div>
     <plt-pagination
       v-model:current-page="pagination.page"
       v-model:page-size="pagination.pageSize"
       :page-sizes="pagination.pageSizes"
-      layout="total, sizes, prev, pager, next, jumper"
       :total="pagination.total"
       @page-change="handlePageChange"
     ></plt-pagination>

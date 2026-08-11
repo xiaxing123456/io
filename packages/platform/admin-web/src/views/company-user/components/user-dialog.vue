@@ -5,7 +5,7 @@
     :before-hide-method="handleClose"
     @show="showDialog"
   >
-    <div ref="dialogRef" class="plt-container">
+    <div ref="dialogRef" class="plt-dialog-container">
       <el-form ref="formRef" :model="formData" label-position="top" :rules="rules">
         <el-form-item label="账户" prop="accountName">
           <el-input v-model="formData.accountName" maxlength="20"></el-input>

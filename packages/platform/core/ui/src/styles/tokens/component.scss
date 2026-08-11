@@ -7,17 +7,30 @@
   --plt-btn-margin: 12px;
   --plt-btn-default-background-color: transparent;
   --plt-btn-disabled-opacity: 0.5;
+
+  // 菜单
   --plt-menu-row-height: 42px;
   --plt-menu-font-color: var(--plt-color-text-primary);
   --plt-menu-icon-right-paddding: 10px;
   --plt-menu-background-color: #f2f6ff;
-  --plt-user-avatar-color: var(--plt-basic-color-white);
+
+  // 树
+  --plt-tree-node-height: 30px;
+
+  // 用户头像
+  --plt-user-avatar-color: var(--plt-color-white);
   --plt-user-avatar-background: linear-gradient(#4c99ff, #006eff);
   --plt-user-avatar-name-color: var(--plt-color-text-primary);
   --plt-user-avatar-name-gap: 6px;
+
+  // 移动端容器
   --plt-mobile-container-preview-bg: var(--plt-color-bg-page);
-  --plt-mobile-container-splitter-bg: var(--plt-color-border-light);
-  --plt-mobile-container-splitter-hover-bg: var(--plt-basic-color-primary);
+  --plt-mobile-container-splitter-size: var(--plt-padding-s);
+  --plt-mobile-container-splitter-line-size: calc(var(--plt-padding-xs) / 4);
+  --plt-mobile-container-splitter-active-line-size: calc(var(--plt-padding-xs) / 2);
+  --plt-mobile-container-splitter-bg: var(--plt-color-primary-light-5);
+  --plt-mobile-container-splitter-hover-bg: var(--plt-color-primary);
+  --plt-mobile-container-splitter-hover-track-bg: var(--plt-color-primary-light-9);
 }
 
 [data-plt-theme='dark'] {

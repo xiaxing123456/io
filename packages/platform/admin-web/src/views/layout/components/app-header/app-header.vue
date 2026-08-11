@@ -28,7 +28,7 @@ import UserAvatarButton from '@admin-web/views/layout/components/app-header/comp
     justify-content: space-between;
     width: 100%;
     height: 50px;
-    padding: 0 var(--plt-basic-padding-l);
+    padding: 0 var(--plt-padding-l);
     &-left {
     }
     &-middle {

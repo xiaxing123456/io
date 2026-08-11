@@ -30,7 +30,8 @@ const props = withDefaults(defineProps<PltPaginationOwnProps>(), {
   resetPageNum: 1,
   enableChangeResetPage: true,
   transfer: false,
-  pageSizes: () => [100, 200, 500, 1000],
+  pageSizes: () => [50, 100, 200, 500],
+  layouts: () => ['PrevPage', 'Jump', 'PageCount', 'NextPage', 'Sizes', 'Total'],
 });
 
 const emits = defineEmits<PltPaginationEmits>();
@@ -44,7 +45,7 @@ const pagerAttrs = computed(() => {
     enableChangeResetPage: _enableChangeResetPage,
     ...pagerProps
   } = props;
-
+  console.log('pagerAttrs', pagerProps, props, attrs);
   return {
     ...attrs,
     ...pagerProps,

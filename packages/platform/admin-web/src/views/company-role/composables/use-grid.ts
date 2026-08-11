@@ -21,6 +21,8 @@ export const useGrid = ({ selectNode }: { selectNode: Ref<SysRoleEntity | null> 
   const selectedList = ref<SysUserInfo[]>([]);
   const pltGridOption = ref<PltGridProps>({
     border: true,
+    stripe: true,
+    multipleChoice: false,
     columns: [
       {
         field: 'accountName',
@@ -51,8 +53,8 @@ export const useGrid = ({ selectNode }: { selectNode: Ref<SysRoleEntity | null> 
   const pagination = reactive({
     page: 1,
     total: 0,
-    pageSize: 100,
-    pageSizes: [100, 200, 500],
+    pageSize: 50,
+    pageSizes: [50, 100, 200, 500],
   });
 
   const initGrid = debounce(

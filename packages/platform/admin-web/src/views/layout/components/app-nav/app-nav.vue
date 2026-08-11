@@ -63,7 +63,7 @@ const changeNavigationType = async () => {
       background-color 0.2s ease;
 
     &:hover {
-      color: var(--plt-basic-color-primary);
+      color: var(--plt-color-primary);
       background-color: var(--plt-color-hover);
     }
   }

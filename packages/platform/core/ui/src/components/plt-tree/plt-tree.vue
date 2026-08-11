@@ -33,11 +33,5 @@ defineExpose({
   :deep(.vxe-tree--node-item) {
     cursor: pointer;
   }
-
-  --vxe-ui-tree-node-hover-background-color: var(--plt-color-hover, var(--plt-color-hover));
-  --vxe-ui-tree-node-hover-current-background-color: var(
-    --plt-color-active,
-    var(--plt-color-active)
-  );
 }
 </style>

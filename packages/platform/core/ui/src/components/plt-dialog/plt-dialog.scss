@@ -3,6 +3,13 @@
   .is--visible.is--mask:before {
     background: rgba(0, 0, 0, 0.5);
   }
+  .plt-dialog-container {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    padding: 0 var(--plt-padding-s);
+  }
 }
 
 .plt-dialog.type--modal {
@@ -12,19 +19,19 @@
     border-radius: 0;
     background: linear-gradient(180deg, #e2ebfc, #ffffff 180px);
     border: 0;
-    color: var(--plt-basic-color-text-main);
-    font-size: var(--plt-basic-font-size-common);
+    color: var(--plt-color-text-primary);
+    font-size: var(--plt-font-size-xs);
 
     .vxe-modal--header {
       height: 56px;
       font-weight: normal;
-      padding-left: var(--plt-basic-padding-common);
+      padding-left: var(--plt-padding-s);
       border-bottom: 0;
       flex-shrink: 0;
       background-color: transparent;
 
       .vxe-modal--header-title {
-        font-size: var(--plt-basic-font-size-common);
+        font-size: var(--plt-font-size-xs);
       }
       .vxe-modal--header-title::before {
         content: '\e778';
@@ -32,20 +39,20 @@
 
         display: inline-block;
         background: url('../../assets/images/empty/dialog-title.webp') no-repeat center center;
-        margin-right: var(--plt-basic-margin-s);
-        color: var(--plt-basic-color-primary-16);
-        font-size: var(--plt-basic-font-size-m);
+        margin-right: var(--plt-margin-s);
+        color: var(--plt-color-primary);
+        font-size: var(--plt-font-size-m);
         font-weight: 400;
       }
       .vxe-modal--zoom-btn,
       .vxe-modal--close-btn {
-        font-size: var(--plt-basic-icon-size-common);
+        font-size: var(--plt-icon-size-common);
       }
     }
 
     .vxe-modal--body {
       .vxe-modal--content {
-        padding: 0 var(--plt-basic-padding-common);
+        padding: 0 var(--plt-padding-s);
         overflow: auto;
         overflow-x: hidden;
         display: flex;
@@ -54,11 +61,15 @@
     }
 
     .vxe-modal--footer {
-      padding: var(--plt-basic-padding-common);
+      padding: var(--plt-padding-s);
       text-align: center;
       &:empty {
         display: none;
       }
     }
   }
+}
+
+.plt-dialog.vxe-modal--wrapper.is--padding .vxe-modal--body-default {
+  padding: 0;
 }

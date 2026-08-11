@@ -420,7 +420,7 @@ onBeforeUnmount(() => {
     height: 100%;
     min-height: 0;
     flex-direction: column;
-    padding: var(--plt-basic-padding-l);
+    padding: var(--plt-padding-l);
     box-sizing: border-box;
   }
 
@@ -452,8 +452,8 @@ onBeforeUnmount(() => {
     min-height: 52px;
     align-items: center;
     justify-content: space-between;
-    padding: 0 var(--plt-basic-padding-s);
-    border: 1px solid var(--plt-basic-border-color-main);
+    padding: 0 var(--plt-padding-s);
+    border: 1px solid var(--plt-color-border);
     border-top: 0;
     background-color: var(--plt-color-bg-container);
     box-sizing: border-box;
@@ -462,7 +462,7 @@ onBeforeUnmount(() => {
   &__tools {
     display: flex;
     align-items: center;
-    gap: var(--plt-basic-margin-xs);
+    gap: var(--plt-margin-xs);
   }
 
   &__tool-button {
@@ -473,7 +473,7 @@ onBeforeUnmount(() => {
   &__footer {
     display: flex;
     justify-content: center;
-    gap: var(--plt-basic-margin-s);
+    gap: var(--plt-margin-s);
   }
 
   &__uploader {
@@ -484,14 +484,14 @@ onBeforeUnmount(() => {
       width: 178px;
       height: 178px;
       overflow: hidden;
-      border: 1px dashed var(--plt-basic-border-color-main);
-      border-radius: var(--plt-basic-radius-s);
+      border: 1px dashed var(--plt-color-border);
+      border-radius: var(--plt-radius-s);
       cursor: pointer;
       transition: border-color 0.2s;
     }
 
     :deep(.el-upload:hover) {
-      border-color: var(--plt-basic-color-primary);
+      border-color: var(--plt-color-primary);
     }
   }
 
@@ -509,7 +509,7 @@ onBeforeUnmount(() => {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: var(--plt-basic-margin-s);
+    gap: var(--plt-margin-s);
     color: var(--plt-color-text-secondary);
     background-color: var(--plt-color-bg-container);
     transition:
@@ -518,7 +518,7 @@ onBeforeUnmount(() => {
   }
 
   &__uploader:hover &__placeholder {
-    color: var(--plt-basic-color-primary);
+    color: var(--plt-color-primary);
     background-color: var(--plt-color-hover);
   }
 
@@ -536,13 +536,13 @@ onBeforeUnmount(() => {
   }
 
   :deep(.cropper-view-box) {
-    outline-color: var(--plt-basic-color-primary);
+    outline-color: var(--plt-color-primary);
     outline-width: 2px;
   }
 
   :deep(.cropper-line),
   :deep(.cropper-point) {
-    background-color: var(--plt-basic-color-primary);
+    background-color: var(--plt-color-primary);
   }
 
   :deep(.cropper-point) {

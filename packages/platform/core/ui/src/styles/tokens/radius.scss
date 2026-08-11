@@ -1,14 +1,9 @@
 :root,
 [data-plt-theme='light'],
 [data-plt-theme='dark'] {
-  --plt-basic-radius-xs: 2px;
-  --plt-basic-radius-s: 4px;
-  --plt-basic-radius-m: 8px;
-  --plt-basic-radius-l: 16px;
-  --plt-basic-radius-common: var(--plt-basic-radius-s);
-
-  --plt-radius-sm: var(--plt-basic-radius-xs);
-  --plt-radius-md: var(--plt-basic-radius-s);
-  --plt-radius-lg: var(--plt-basic-radius-m);
-  --plt-radius-xl: var(--plt-basic-radius-l);
+  // 圆角
+  --plt-radius-xs: 2px;
+  --plt-radius-s: 4px;
+  --plt-radius-m: 8px;
+  --plt-radius-l: 16px;
 }

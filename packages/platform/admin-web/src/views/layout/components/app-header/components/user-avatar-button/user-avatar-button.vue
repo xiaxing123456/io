@@ -81,8 +81,8 @@ const openUserInfoDialog = () => {
   &__trigger {
     display: flex;
     align-items: center;
-    padding: var(--plt-basic-padding-s) var(--plt-basic-padding-m);
-    border-radius: var(--plt-basic-radius-s);
+    padding: var(--plt-padding-s) var(--plt-padding-m);
+    border-radius: var(--plt-radius-s);
     cursor: pointer;
     transition: background-color 0.2s ease;
 
@@ -97,7 +97,7 @@ const openUserInfoDialog = () => {
   .user-preference {
     display: flex;
     align-items: center;
-    padding: var(--plt-basic-padding-m);
+    padding: var(--plt-padding-m);
   }
 
   .user-info {
@@ -110,7 +110,7 @@ const openUserInfoDialog = () => {
     }
 
     .user-info-avatar {
-      margin-right: var(--plt-basic-margin-m);
+      margin-right: var(--plt-margin-m);
     }
 
     .user-info-content {
@@ -121,7 +121,7 @@ const openUserInfoDialog = () => {
 
     .user-info-name {
       color: var(--plt-color-text-primary);
-      font-weight: var(--plt-basic-font-weight-medium);
+      font-weight: var(--plt-font-weight-medium);
     }
 
     .user-info-role,
@@ -132,14 +132,14 @@ const openUserInfoDialog = () => {
 
   .user-preference {
     justify-content: space-between;
-    gap: var(--plt-basic-margin-l);
+    gap: var(--plt-margin-l);
 
     &__content {
       display: flex;
       flex: 1;
       min-width: 0;
       flex-direction: column;
-      gap: var(--plt-basic-margin-xs);
+      gap: var(--plt-margin-xs);
     }
 
     &__title {
@@ -148,7 +148,7 @@ const openUserInfoDialog = () => {
 
     &__description {
       color: var(--plt-color-text-secondary);
-      font-size: var(--plt-basic-font-size-xxs);
+      font-size: var(--plt-font-size-xxs);
     }
   }
 }
@@ -156,14 +156,14 @@ const openUserInfoDialog = () => {
 :global(.user-dropdown-menu) {
   width: 300px;
   border-color: var(--plt-color-border-light) !important;
-  border-radius: var(--plt-basic-radius-m) !important;
+  border-radius: var(--plt-radius-m) !important;
   background-color: var(--plt-color-bg-elevated) !important;
   box-shadow: var(--plt-shadow-popup) !important;
 }
 
 :global(.user-dropdown-menu .el-dropdown-menu) {
   padding: 0;
-  border-radius: var(--plt-basic-radius-m);
+  border-radius: var(--plt-radius-m);
   background-color: var(--plt-color-bg-elevated);
 }
 </style>

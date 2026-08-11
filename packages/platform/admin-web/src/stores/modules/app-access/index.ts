@@ -5,6 +5,8 @@ import { PiniaName } from '@admin-web/stores/index.enum';
 import { setLocale, SystemLanguage } from '@io-platform/core-locales/src';
 import {
   getPlatformUIRuntime,
+  PlatformComponentSize,
+  PlatformTheme,
   setPlatformLocale,
   setPlatformTheme,
 } from '@io-platform/core-ui/src';
@@ -14,8 +16,8 @@ export const appAccessStore = defineStore(PiniaName.AppAccess, {
   state: (): AppAccessState => {
     return {
       pageKey: 0,
-      theme: 'light',
-      componentsSize: '',
+      theme: PlatformTheme.Light,
+      componentsSize: PlatformComponentSize.Mini,
       language: SystemLanguage.ZhCn,
     };
   },

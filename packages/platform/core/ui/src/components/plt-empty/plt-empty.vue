@@ -71,16 +71,16 @@ const imageStyle = computed(() => {
 }
 
 .plt-empty .plt-empty__description {
-  margin-top: var(--plt-basic-padding-common);
-  font-size: var(--plt-basic-font-size-common);
+  margin-top: var(--plt-padding-s);
+  font-size: var(--plt-font-size-xs);
   box-sizing: border-box;
 }
 
 .plt-empty .plt-empty__bottom {
-  margin-top: var(--plt-basic-padding-xl);
+  margin-top: var(--plt-padding-xl);
 }
 
 .plt-empty .plt-empty__bottom .el-button + .el-button {
-  margin-left: var(--plt-basic-padding-xxl);
+  margin-left: var(--plt-padding-xxl);
 }
 </style>

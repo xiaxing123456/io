@@ -25,7 +25,7 @@ export const initApp = async (app: App) => {
   app.use(platformUI, {
     locale: SystemLanguage.ZhCn,
     theme: PlatformTheme.Light,
-    size: PlatformComponentSize.Default,
+    size: PlatformComponentSize.Medium,
   });
 
   // 4. 配置 pinia-store

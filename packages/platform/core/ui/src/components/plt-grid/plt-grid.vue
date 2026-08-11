@@ -14,19 +14,32 @@
   </vxe-grid>
 </template>
 <script lang="ts" setup>
+import type { PltGridEmit } from '../../types';
 import { pltGrid } from './plt-grid';
+
 defineOptions({
   name: 'PltGrid',
   inheritAttrs: false,
 });
 
 const props = defineProps({
+  // 多选
   multipleChoice: {
     type: Boolean,
     default: true,
   },
+  // 斑马纹
+  stripe: {
+    type: Boolean,
+    default: true,
+  },
+  // 边框
+  border: {
+    type: Boolean,
+    default: true,
+  },
 });
-const emit = defineEmits(['select-row', 'cell-dblclick']);
+const emit = defineEmits<PltGridEmit>();
 
 const {
   pltGridRef,
@@ -47,4 +60,8 @@ defineExpose({
 .plt-grid {
   user-select: none;
 }
+</style>
+
+<style lang="scss">
+@import './plt-grid.scss';
 </style>
