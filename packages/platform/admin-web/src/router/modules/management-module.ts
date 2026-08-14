@@ -34,4 +34,10 @@ export const managementRouters: RouteRecordRaw[] = [
     component: viewComponent.PowerManagemement,
     meta: { title: '权限控制', [RouteMetaCustomizeOpsKey.Name]: customizeOps },
   },
+  {
+    path: '/file-management',
+    name: 'file-management',
+    component: viewComponent.FileManagement,
+    meta: { title: '文件管理', [RouteMetaCustomizeOpsKey.Name]: customizeOps },
+  },
 ];

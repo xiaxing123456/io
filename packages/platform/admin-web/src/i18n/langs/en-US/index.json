@@ -4,8 +4,23 @@
       "permission_all": "All",
       "add_user_dialog": {
         "title": "Add Users",
-        "selected_users": "Selected Users",
+        "selected": "Selected",
         "clear_all": "Clear All"
+      }
+    },
+    "power_management": {
+      "add_permission_dialog": {
+        "title": "Add Permission",
+        "role_tab": "Roles",
+        "user_tab": "Users",
+        "permission_tab": "Permissions",
+        "selected": "Selected",
+        "selected_roles": "Selected Roles",
+        "selected_users": "Selected Users",
+        "empty_roles": "No selected roles",
+        "empty_users": "No selected users",
+        "select_subject": "Select a role or user",
+        "select_permission": "Select a permission"
       }
     }
   }

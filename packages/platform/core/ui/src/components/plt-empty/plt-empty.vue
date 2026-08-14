@@ -20,6 +20,7 @@
 
 <script lang="ts" setup>
 import { computed } from 'vue';
+import empty from '../../assets/images/empty/table-empty.webp';
 import { translatePlatform } from '../../locale';
 import { PltEmptyProps } from '../../types/plt-empty/plt-empty';
 
@@ -28,12 +29,14 @@ defineOptions({
 });
 
 const props = withDefaults(defineProps<PltEmptyProps>(), {
-  image: '',
+  image: empty,
   width: '',
   height: '',
 });
 
-const emptyDescription = computed(() => props.description || translatePlatform('empty.description'));
+const emptyDescription = computed(
+  () => props.description || translatePlatform('empty.description')
+);
 
 const imageWidth = computed(() => {
   if (typeof props.width === 'number') return `${props.width}px`;

@@ -64,6 +64,10 @@ import RoleDialog from '@admin-web/views/company-role/components/role-dialog/rol
 
 import { companyRole } from '@admin-web/views/company-role/company-role';
 
+defineOptions({
+  name: 'company-role',
+});
+
 const {
   pageRef,
   treeRef,

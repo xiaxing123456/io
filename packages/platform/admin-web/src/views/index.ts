@@ -8,6 +8,7 @@ export const viewComponent = {
   CompanyUser: () => import('@admin-web/views/company-user/company-user.vue'), // 公司用户
   CompanyRole: () => import('@admin-web/views/company-role/company-role.vue'), // 公司角色
   PowerManagemement: () => import('@admin-web/views/power-managemement/power-managemement.vue'), // 权限控制
+  FileManagement: () => import('@admin-web/views/file-management/file-management.vue'), // 文件管理
 
   UserHomepage: () => import('@admin-web/views/user-homepage/user-homepage.vue'), // 用户首页
   Notice: () => import('@admin-web/views/notice/notice.vue'), // 通知

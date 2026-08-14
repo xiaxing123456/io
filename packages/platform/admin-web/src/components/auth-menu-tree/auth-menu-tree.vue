@@ -1,5 +1,8 @@
 <template>
   <div ref="authMenuTreeRef" class="auth-menu-tree">
+    <div class="plt-action-bar">
+      <plt-search-button v-model="searchVal" @search="handleSearch"></plt-search-button>
+    </div>
     <plt-tree
       ref="treeRef"
       v-bind="treeOptions"
@@ -12,8 +15,16 @@
 import { authMenuTree } from '@admin-web/components/auth-menu-tree/auth-menu-tree';
 import { onMounted } from 'vue';
 
-const { authMenuTreeRef, treeRef, treeOptions, selectNode, handleCurrentChange, initTree } =
-  authMenuTree();
+const {
+  authMenuTreeRef,
+  treeRef,
+  treeOptions,
+  selectNode,
+  handleCurrentChange,
+  initTree,
+  searchVal,
+  handleSearch,
+} = authMenuTree();
 
 onMounted(() => {
   initTree();

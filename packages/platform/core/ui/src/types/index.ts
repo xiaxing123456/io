@@ -7,6 +7,7 @@ export type * from './plt-loading/plt-loading';
 export type * from './plt-mobile-container/plt-mobile-container';
 export type * from './plt-pagination/plt-pagination';
 export type * from './plt-select/plt-select';
+export type * from './plt-search-button/plt-search-button';
 export type * from './plt-tooltip/plt-tooltip';
 export type * from './plt-tree/plt-tree';
 export type * from './plt-user-avatar/plt-user-avatar';

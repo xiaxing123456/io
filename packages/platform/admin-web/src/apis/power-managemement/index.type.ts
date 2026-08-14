@@ -51,3 +51,25 @@ export interface UpdateSubjectMenuPermissionDto {
   /** 权限值 */
   permissionValue: number;
 }
+
+/** 新增菜单权限参数 */
+export interface AddMenuPermissionDto {
+  /** 菜单编码 */
+  menuCode: string;
+  /** 权限值 */
+  permissionValue: number;
+  /** 角色ids */
+  roleIds: number[];
+  /** 用户ids */
+  userIds: number[];
+}
+
+/** 删除菜单权限参数 */
+export interface DeleteMenuPermissionDto {
+  /** 菜单编码 */
+  menuCode: string;
+  /** 角色ids */
+  roleIds: number[];
+  /** 用户ids */
+  userIds: number[];
+}

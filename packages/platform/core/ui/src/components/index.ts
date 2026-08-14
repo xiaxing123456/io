@@ -8,6 +8,7 @@ import PltImageCropper from './plt-image-cropper/plt-image-cropper.vue';
 import PltMobileContainer from './plt-mobile-container/plt-mobile-container';
 import PltObserverItem from './plt-observer-item/plt-observer-item';
 import PltPagination from './plt-pagination/plt-pagination.vue';
+import PltSearchButton from './plt-search-button/plt-search-button.vue';
 import PltSelect from './plt-select/plt-select.vue';
 import PltTooltip from './plt-tooltip/plt-tooltip.vue';
 import PltTree from './plt-tree/plt-tree.vue';
@@ -27,6 +28,7 @@ export {
   PltMobileContainer,
   PltObserverItem,
   PltPagination,
+  PltSearchButton,
   PltSelect,
   PltTooltip,
   PltTree,
@@ -42,6 +44,7 @@ export default [
   PltVirtuallyList,
   PltMobileContainer,
   PltPagination,
+  PltSearchButton,
   PltUserAvatar,
   PltEmpty,
   PltSelect,

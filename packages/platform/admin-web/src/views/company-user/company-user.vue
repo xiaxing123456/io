@@ -41,6 +41,10 @@ import UserDialog from '@admin-web/views/company-user/components/user-dialog.vue
 import { DialogTypeEnum } from '@admin-web/enums/global.enum';
 import { companyUser } from '@admin-web/views/company-user/company-user';
 
+defineOptions({
+  name: 'company-user',
+});
+
 const {
   gridWrapRef,
   pltGridRef,

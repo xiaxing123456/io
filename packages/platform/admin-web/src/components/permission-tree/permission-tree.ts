@@ -1,8 +1,10 @@
+import type { RoleMenuPermission } from '@admin-web/apis/company-role/index.type';
 import type {
   MenuPermissionConfigNode,
   PermissionTreeCheckboxChangeParams,
-  RoleDialogProps,
-} from '@admin-web/views/company-role/components/role-dialog/role-dialog.type';
+  PermissionTreeEmit,
+  PermissionTreeProps,
+} from '@admin-web/components/permission-tree/permission-tree.type';
 import type { PltTreeProps } from '@io-platform/core-ui/src';
 
 import { getPermissionConfigByMenuCode } from '@admin-web/apis/power-managemement';
@@ -10,15 +12,14 @@ import { useApi } from '@admin-web/composables/use-api';
 import { t } from '@admin-web/i18n';
 import { hasAllPermissions } from '@io-platform/core-common';
 import { debounce } from 'lodash';
-import { nextTick, ref, shallowRef } from 'vue';
+import { nextTick, ref, shallowRef, watch } from 'vue';
 
 const ALL_PERMISSION_NODE_ID = -1;
 const ALL_PERMISSION_CODE = '$all';
 
-export const usePermissionTree = (props: RoleDialogProps) => {
-  const permissionTreeBoxRef = ref<HTMLElement>(document.body);
+export const permissionTree = (props: PermissionTreeProps, emits: PermissionTreeEmit) => {
+  const permissionTreeContainerRef = ref<HTMLElement>(document.body);
   const permissionTreeRef = ref();
-
   const permissionTreeOptions = shallowRef<PltTreeProps<MenuPermissionConfigNode>>({
     titleField: 'permissionName',
     keyField: 'id',
@@ -34,6 +35,14 @@ export const usePermissionTree = (props: RoleDialogProps) => {
   /** 菜单权限映射 menuCode -> permissionValue */
   const menuPermissionMap = new Map<string, number>();
 
+  /** 同步外部菜单权限数据 */
+  const syncMenuPermissionMap = (menuPermissions: RoleMenuPermission[]) => {
+    menuPermissionMap.clear();
+    menuPermissions.forEach(item => {
+      menuPermissionMap.set(item.menuCode, item.permissionMask);
+    });
+  };
+
   /** 获取权限树配置 */
   const getPermissionTree = async (menuCode: string): Promise<MenuPermissionConfigNode[]> => {
     const cachedPermissionTree = permissionConfigCache.get(menuCode);
@@ -46,7 +55,7 @@ export const usePermissionTree = (props: RoleDialogProps) => {
         parentId: ALL_PERMISSION_NODE_ID,
         children: [],
       }));
-      const rootNode = {
+      const rootNode: MenuPermissionConfigNode = {
         id: ALL_PERMISSION_NODE_ID,
         parentId: null,
         permissionName: t('company_role.permission_all'), // 全部
@@ -58,30 +67,27 @@ export const usePermissionTree = (props: RoleDialogProps) => {
       };
       permissionConfigCache.set(menuCode, [rootNode]);
       return [rootNode];
-    } catch (e) {
-      logger.error(e);
+    } catch (error) {
+      logger.error(error);
       return [];
     }
   };
+
   /** 回显权限树勾选状态 */
   const setPermissionTreeCheckedKeys = async (
     menuCode: string,
     permissionTree: MenuPermissionConfigNode[]
   ) => {
-    // 1. 判断树实例是否存在
     const treeInstance = permissionTreeRef.value?.pltTreeRef;
     if (!treeInstance) return;
 
-    // 2. 清空树实例的勾选状态
     await treeInstance.clearCheckboxNode();
 
-    // 3. 获取当前权限值对应的勾选项
     const permissionMask = menuPermissionMap.get(menuCode) ?? 0;
     const checkedNodeKeys = (permissionTree[0]?.children ?? [])
       .filter(item => hasAllPermissions(permissionMask, item.permissionValue))
       .map(item => item.id);
 
-    // 4. 设置树实例的勾选状态
     if (checkedNodeKeys.length > 0) await treeInstance.setCheckboxByNodeId(checkedNodeKeys, true);
   };
 
@@ -89,19 +95,20 @@ export const usePermissionTree = (props: RoleDialogProps) => {
   const loadPermissionTree = debounce(
     useApi(
       async (menuCode: string) => {
-        // 1. 获取权限树配置
         currentMenuCode = menuCode;
-        permissionTreeOptions.value.data = await getPermissionTree(menuCode);
+        const permissionTree = await getPermissionTree(menuCode);
         if (menuCode !== currentMenuCode) return;
 
+        permissionTreeOptions.value.data = permissionTree;
         await nextTick();
-        // 3. 重新加载树数据
+
         const treeInstance = permissionTreeRef.value?.pltTreeRef;
-        treeInstance.reloadData(permissionTreeOptions.value.data);
-        // 4. 等待树实例加载完毕后重新设置权限树勾选状态
-        await setPermissionTreeCheckedKeys(menuCode, permissionTreeOptions.value.data);
+        if (!treeInstance) return;
+
+        treeInstance.reloadData(permissionTree);
+        await setPermissionTreeCheckedKeys(menuCode, permissionTree);
       },
-      permissionTreeBoxRef,
+      permissionTreeContainerRef,
       {
         showLoading: true,
         debounce: false,
@@ -162,20 +169,40 @@ export const usePermissionTree = (props: RoleDialogProps) => {
     if (!permissionTree) return;
 
     const { node, checked } = params;
-    console.log('权限树勾选变更', node, checked);
-    const permissionMask = getPermissionMask(checked, node, permissionTree[0]?.children || []);
+    const permissionMask = getPermissionMask(checked, node, permissionTree[0]?.children ?? []);
     menuPermissionMap.set(currentMenuCode, permissionMask);
-    console.log('权限掩码', permissionMask);
     await setPermissionTreeCheckedKeys(currentMenuCode, permissionTree);
+    emits(
+      'update:menuPermissions',
+      Array.from(menuPermissionMap, ([menuCode, permissionMask]) => ({
+        menuCode,
+        permissionMask,
+      }))
+    );
   };
 
+  watch(
+    () => props.menuPermissions,
+    menuPermissions => {
+      syncMenuPermissionMap(menuPermissions);
+      const permissionTree = permissionConfigCache.get(currentMenuCode);
+      if (permissionTree) setPermissionTreeCheckedKeys(currentMenuCode, permissionTree);
+    },
+    { deep: true, immediate: true }
+  );
+
+  watch(
+    () => props.menuCode,
+    menuCode => {
+      if (menuCode) loadPermissionTree(menuCode);
+    },
+    { immediate: true }
+  );
+
   return {
-    permissionTreeBoxRef,
+    permissionTreeContainerRef,
     permissionTreeRef,
     permissionTreeOptions,
-    menuPermissionMap,
-
-    loadPermissionTree,
     handlePermissionCheckboxChange,
   };
 };

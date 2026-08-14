@@ -32,8 +32,23 @@
       "permission_all": "全部",
       "add_user_dialog": {
         "title": "添加用户",
-        "selected_users": "已选用户",
+        "selected": "已选择",
         "clear_all": "清除全部"
+      }
+    },
+    "power_management": {
+      "add_permission_dialog": {
+        "title": "添加权限",
+        "role_tab": "角色",
+        "user_tab": "用户",
+        "permission_tab": "权限",
+        "selected": "已选择",
+        "selected_roles": "已选角色",
+        "selected_users": "已选用户",
+        "empty_roles": "暂无已选角色",
+        "empty_users": "暂无已选用户",
+        "select_subject": "请选择角色或用户",
+        "select_permission": "请选择权限"
       }
     }
   }

@@ -2,7 +2,9 @@
   "core-ui": {
     "common": {
       "cancel": "Cancel",
-      "confirm": "Confirm"
+      "confirm": "Confirm",
+      "placeholder": "Please enter",
+      "search": "Search"
     },
     "empty": {
       "description": "No data"

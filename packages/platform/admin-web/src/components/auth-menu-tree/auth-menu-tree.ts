@@ -78,6 +78,8 @@ export const authMenuTree = () => {
     }
   }, authMenuTreeRef).fetchResource;
 
+  const searchVal = ref('');
+  const handleSearch = () => {};
   return {
     authMenuTreeRef,
     treeRef,
@@ -85,5 +87,8 @@ export const authMenuTree = () => {
     selectNode,
     handleCurrentChange,
     initTree,
+
+    searchVal,
+    handleSearch,
   };
 };

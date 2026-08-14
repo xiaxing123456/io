@@ -1,4 +1,8 @@
+import type { SysRoleEntity } from '@admin-web/apis/company-role/index.type';
+import type { SysUserInfo } from '@admin-web/apis/users/index.type';
 import type {
+  AddMenuPermissionDto,
+  DeleteMenuPermissionDto,
   MenuPermissionItemVo,
   MenuPermissionVo,
   UpdateSubjectMenuPermissionDto,
@@ -7,7 +11,7 @@ import type {
 import type { UserMenuVo } from '@admin-web/apis/sys-menu/index.type';
 
 import { envMicrServices } from '@admin-web/utils/env-var';
-import { reqGet, reqPut } from '@admin-web/utils/request';
+import { reqGet, reqPost, reqPut } from '@admin-web/utils/request';
 
 const baseUrl = envMicrServices.managerServer;
 
@@ -38,11 +42,6 @@ export const getPermissionListByMenuCode = (menuCode: string): Vo<MenuPermission
   });
 };
 
-/** 更新菜单权限 */
-export const updateMenuPermission = (params: UpdateSubjectMenuPermissionDto[]): Vo<void> => {
-  return reqPut(`${baseUrl}/sys/permission/updateMenuPermission`, params);
-};
-
 /**
  * 按用户获取查看权限
  * @param menuCode
@@ -52,4 +51,32 @@ export const menuCanAccess = (menuCode: string): Vo<UserMenuCheckPermissionVo> =
   return reqGet(`${baseUrl}/sys/permission/menu/${menuCode}/canAccess`, undefined, {
     pltConfig: { cancelPrevious: true },
   });
+};
+
+/** 根据菜单Code查询没有授权的角色 */
+export const getNoPermissionRoleList = (menuCode: string): Vo<SysRoleEntity[]> => {
+  return reqPost(`${baseUrl}/sys/permission/getNoPermissionRoleList/${menuCode}`);
+};
+
+/** 根据菜单Code查询没有授权的用户 */
+export const getNoPermissionUserList = (
+  menuCode: string,
+  params: QueryRequest
+): Vo<PageResult<SysUserInfo>> => {
+  return reqPost(`${baseUrl}/sys/permission/getNoPermissionUserList/${menuCode}`, params);
+};
+
+/** 添加菜单权限 */
+export const addMenuPermission = (params: AddMenuPermissionDto): Vo => {
+  return reqPost(`${baseUrl}/sys/permission/addMenuPermission`, params);
+};
+
+/** 更新菜单权限 */
+export const updateMenuPermission = (params: UpdateSubjectMenuPermissionDto[]): Vo => {
+  return reqPut(`${baseUrl}/sys/permission/updateMenuPermission`, params);
+};
+
+/** 删除菜单权限 */
+export const deleteMenuPermission = (params: DeleteMenuPermissionDto): Vo => {
+  return reqPost(`${baseUrl}/sys/permission/deleteMenuPermission`, params);
 };

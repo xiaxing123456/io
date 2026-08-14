@@ -26,7 +26,7 @@
     "element-plus": "^2.13.1",
     "vue": "^3.5.26",
     "vue-router": "^4.6.4",
-    "vxe-pc-ui": "4.15.21",
+    "vxe-pc-ui": "4.16.27",
     "vxe-table": "4.19.23",
     "xe-utils": "4.0.10"
   },

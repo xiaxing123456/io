@@ -1,8 +1,8 @@
 @font-face {
   font-family: "iconfont"; /* Project id 5196319 */
-  src: url('iconfont.woff2?t=1786083913655') format('woff2'),
-       url('iconfont.woff?t=1786083913655') format('woff'),
-       url('iconfont.ttf?t=1786083913655') format('truetype');
+  src: url('iconfont.woff2?t=1786702877094') format('woff2'),
+       url('iconfont.woff?t=1786702877094') format('woff'),
+       url('iconfont.ttf?t=1786702877094') format('truetype');
 }
 
 .iconfont {
@@ -11,6 +11,18 @@
   font-style: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-plt-wenjianjia_kai_Light:before {
+  content: "\e684";
+}
+
+.icon-plt-zhongmingming_Light:before {
+  content: "\e70b";
+}
+
+.icon-plt-qingkong_Light:before {
+  content: "\e639";
 }
 
 .icon-plt-yichuyonghu_Light:before {

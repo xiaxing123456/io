@@ -17,12 +17,16 @@ export const appAccessStore = defineStore(PiniaName.AppAccess, {
     return {
       pageKey: 0,
       theme: PlatformTheme.Light,
-      componentsSize: PlatformComponentSize.Mini,
+      componentsSize: PlatformComponentSize.Medium,
       language: SystemLanguage.ZhCn,
     };
   },
   getters: {},
   actions: {
+    /** 重新加载当前页面 */
+    reloadPage() {
+      this.pageKey += 1;
+    },
     /**
      * 设置组件大小
      * @param size

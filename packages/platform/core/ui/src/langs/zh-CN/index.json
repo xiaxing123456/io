@@ -2,7 +2,9 @@
   "core-ui": {
     "common": {
       "cancel": "取消",
-      "confirm": "确定"
+      "confirm": "确定",
+      "placeholder": "请输入",
+      "search": "搜索"
     },
     "empty": {
       "description": "暂无数据"

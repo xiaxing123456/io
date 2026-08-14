@@ -8,6 +8,10 @@
       <plt-icon v-else-if="slotProps.isExpand" icon="icon-plt-uivv_Light" size="12"></plt-icon>
       <plt-icon v-else icon="icon-plt-uirig_Light" size="12"></plt-icon>
     </template>
+    <template #empty="slotProps">
+      <slot v-if="hasEmptySlot" name="empty" v-bind="slotProps || {}"></slot>
+      <plt-empty :width="200" :height="150"></plt-empty>
+    </template>
   </vxe-tree>
 </template>
 
@@ -19,7 +23,7 @@ defineOptions({
   inheritAttrs: false,
 });
 
-const { pltTreeRef, treeOptions, hasIconSlot, passthroughSlotNames } = pltTree();
+const { pltTreeRef, treeOptions, hasIconSlot, hasEmptySlot, passthroughSlotNames } = pltTree();
 
 defineExpose({
   pltTreeRef,
@@ -32,6 +36,9 @@ defineExpose({
   overflow: auto;
   :deep(.vxe-tree--node-item) {
     cursor: pointer;
+    .vxe-tree--node-item-switcher {
+      margin: 0 var(--plt-margin-xs);
+    }
   }
 }
 </style>

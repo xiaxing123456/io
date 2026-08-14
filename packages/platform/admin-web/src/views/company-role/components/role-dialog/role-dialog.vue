@@ -34,13 +34,11 @@
             </div>
             <div class="permission-box_right">
               <div class="permission-box_header">权限</div>
-              <div ref="permissionTreeBoxRef" class="permission-box_main">
-                <plt-tree
-                  ref="permissionTreeRef"
-                  v-bind="permissionTreeOptions"
-                  height="100%"
-                  @checkbox-change="handlePermissionCheckboxChange"
-                ></plt-tree>
+              <div class="permission-box_main">
+                <permission-tree
+                  :menu-code="selectAuthMenuNode?.menuCode"
+                  v-model:menu-permissions="menuPermissions"
+                ></permission-tree>
               </div>
             </div>
           </div>
@@ -55,6 +53,7 @@
 </template>
 <script lang="ts" setup>
 import AuthMenuTree from '@admin-web/components/auth-menu-tree/auth-menu-tree.vue';
+import PermissionTree from '@admin-web/components/permission-tree/permission-tree.vue';
 
 import type {
   RoleDialogEmit,
@@ -78,11 +77,9 @@ const {
   formData,
   rules,
   authMenuTreeRef,
-  permissionTreeBoxRef,
-  permissionTreeRef,
-  permissionTreeOptions,
+  selectAuthMenuNode,
+  menuPermissions,
   initDialog,
-  handlePermissionCheckboxChange,
   handleClose,
   confirmBtnDisabled,
   confirm,

@@ -63,5 +63,5 @@ defineExpose({
 </style>
 
 <style lang="scss">
-@import './plt-grid.scss';
+@use './plt-grid.scss';
 </style>

@@ -21,6 +21,7 @@ export const useGrid = ({ selectNode }: { selectNode: Ref<UserMenuVo | undefined
 
   const powerContainerRef = ref();
   const pltGridRef = ref();
+  const selectedList = ref<SubjectMenuPermissionVo[]>([]);
   const pltGridOption = ref<PltGridProps<SubjectMenuPermissionVo>>({
     border: true,
     columns: [],
@@ -58,10 +59,13 @@ export const useGrid = ({ selectNode }: { selectNode: Ref<UserMenuVo | undefined
     100
   );
 
+  const handleSelectChange = ({ rows }: { rows: SubjectMenuPermissionVo[] }) => {
+    selectedList.value = rows;
+  };
+
   watch(
-    () => selectNode,
+    () => selectNode.value,
     () => {
-      console.log(selectNode);
       if (selectNode?.value && selectNode?.value.menuCode) {
         initTable(selectNode?.value.menuCode);
       }
@@ -170,8 +174,10 @@ export const useGrid = ({ selectNode }: { selectNode: Ref<UserMenuVo | undefined
   return {
     powerContainerRef,
     pltGridRef,
+    selectedList,
     pltGridOption,
     initTable,
+    handleSelectChange,
 
     isColumnTick,
     isAllColumnTick,

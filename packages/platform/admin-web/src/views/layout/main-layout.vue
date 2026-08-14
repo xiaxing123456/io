@@ -8,9 +8,9 @@
         <div class="app-main-content">
           <app-header></app-header>
           <div class="app-body">
-            <router-view v-slot="{ Component, route }">
-              <keep-alive>
-                <component v-show="isAccessible" :is="Component" :key="route.fullPath"></component>
+            <router-view v-slot="{ Component }">
+              <keep-alive :include="cachedViewNames">
+                <component v-show="isAccessible" :is="Component" :key="pageRenderKey"></component>
               </keep-alive>
               <unauthorized v-show="!isAccessible"></unauthorized>
             </router-view>
@@ -27,7 +27,7 @@ import AppNav from '@admin-web/views/layout/components/app-nav/app-nav.vue';
 
 import { mainLayout } from '@admin-web/views/layout/main-layout';
 
-const { layoutMainList, isAccessible } = mainLayout();
+const { layoutMainList, isAccessible, cachedViewNames, pageRenderKey } = mainLayout();
 </script>
 
 <style lang="scss" scoped>

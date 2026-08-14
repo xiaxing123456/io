@@ -12,8 +12,7 @@ import type {
 import { addRole, getRoleByRoleId, roleCodeRepeat, updateRole } from '@admin-web/apis/company-role';
 import { useApi } from '@admin-web/composables/use-api';
 import { DialogTypeEnum } from '@admin-web/enums/global.enum';
-import { usePermissionTree } from '@admin-web/views/company-role/components/role-dialog/composables/use-permission-tree';
-import { computed, reactive, ref, watch } from 'vue';
+import { computed, reactive, ref } from 'vue';
 
 export const roleDialog = (props: RoleDialogProps, emits: RoleDialogEmit) => {
   const dialogRef = ref();
@@ -59,18 +58,11 @@ export const roleDialog = (props: RoleDialogProps, emits: RoleDialogEmit) => {
 
   const authMenuTreeRef = ref();
   const selectAuthMenuNode = computed(() => authMenuTreeRef.value?.selectNode);
-  const {
-    permissionTreeBoxRef,
-    permissionTreeRef,
-    permissionTreeOptions,
-    menuPermissionMap,
-    loadPermissionTree,
-    handlePermissionCheckboxChange,
-  } = usePermissionTree(props);
+  const menuPermissions = ref<RoleMenuPermission[]>([]);
   const initialMenuPermissionMap = new Map<string, number>();
 
   const initDialog = async () => {
-    menuPermissionMap.clear();
+    menuPermissions.value = [];
     initialMenuPermissionMap.clear();
     initDialogComplete.value = false;
 
@@ -84,8 +76,8 @@ export const roleDialog = (props: RoleDialogProps, emits: RoleDialogEmit) => {
       formData.value.description = data.description;
 
       // 初始化权限数据
+      menuPermissions.value = data.menuPermissions;
       data.menuPermissions.forEach(item => {
-        menuPermissionMap.set(item.menuCode, item.permissionMask);
         initialMenuPermissionMap.set(item.menuCode, item.permissionMask);
       });
     } catch (error) {
@@ -94,15 +86,6 @@ export const roleDialog = (props: RoleDialogProps, emits: RoleDialogEmit) => {
       initDialogComplete.value = true;
     }
   };
-
-  watch(
-    () => selectAuthMenuNode.value?.menuCode,
-    menuCode => {
-      if (menuCode) {
-        loadPermissionTree(menuCode);
-      }
-    }
-  );
 
   /** 关闭弹窗 */
   const handleClose = () => {
@@ -114,10 +97,6 @@ export const roleDialog = (props: RoleDialogProps, emits: RoleDialogEmit) => {
     try {
       await formRef.value.validate();
 
-      const menuPermissions = Array.from(menuPermissionMap, ([menuCode, permissionMask]) => ({
-        menuCode,
-        permissionMask,
-      }));
       const baseParams = {
         roleName: formData.value.roleName,
         roleCode: formData.value.roleCode,
@@ -127,23 +106,26 @@ export const roleDialog = (props: RoleDialogProps, emits: RoleDialogEmit) => {
       if (props.type === DialogTypeEnum.Add) {
         const params: AddRoleDto = {
           ...baseParams,
-          menuPermissions,
+          menuPermissions: menuPermissions.value,
         };
         await addRole(params);
       } else if (props.res) {
+        const currentMenuPermissionMap = new Map(
+          menuPermissions.value.map(item => [item.menuCode, item.permissionMask])
+        );
         const changedMenuCodes = new Set([
           ...initialMenuPermissionMap.keys(),
-          ...menuPermissionMap.keys(),
+          ...currentMenuPermissionMap.keys(),
         ]);
         const changedMenuPermissions: RoleMenuPermission[] = Array.from(changedMenuCodes)
           .filter(
             menuCode =>
-              (menuPermissionMap.get(menuCode) ?? 0) !==
+              (currentMenuPermissionMap.get(menuCode) ?? 0) !==
               (initialMenuPermissionMap.get(menuCode) ?? 0)
           )
           .map(menuCode => ({
             menuCode,
-            permissionMask: menuPermissionMap.get(menuCode) ?? 0,
+            permissionMask: currentMenuPermissionMap.get(menuCode) ?? 0,
           }));
         const params: UpdateRoleDto = {
           ...baseParams,
@@ -168,12 +150,9 @@ export const roleDialog = (props: RoleDialogProps, emits: RoleDialogEmit) => {
     formData,
     rules,
     authMenuTreeRef,
-    permissionTreeBoxRef,
-    permissionTreeRef,
-    permissionTreeOptions,
-    menuPermissionMap,
+    selectAuthMenuNode,
+    menuPermissions,
     initDialog,
-    handlePermissionCheckboxChange,
     handleClose,
     confirmBtnDisabled,
     confirm,

@@ -8,8 +8,21 @@
     v-bind="attrs"
   />
   <!-- 因为菜单中对span做了隐藏处理，这里暂时用div -->
-  <div v-else-if="svgUse" ref="svgEl" :style="style" class="svg-box inline-block" v-html="svgUse" />
-  <i v-else :class="icon" class="iconfont inline-block text-center" :style="style"></i>
+  <span
+    v-else-if="svgUse"
+    ref="svgEl"
+    :style="style"
+    class="svg-box inline-block"
+    v-bind="attrs"
+    v-html="svgUse"
+  />
+  <i
+    v-else
+    :class="icon"
+    class="iconfont inline-block text-center"
+    :style="style"
+    v-bind="attrs"
+  ></i>
 </template>
 
 <script lang="ts">
@@ -20,6 +33,7 @@ import { fontToSvgMap } from './font-mapping-icon';
 
 export default defineComponent({
   name: 'PltIcon',
+  inheritAttrs: false,
   props: {
     size: {
       type: [Number, String],

@@ -2,8 +2,8 @@
   <plt-dialog
     :model-value="modelValue"
     :title="$t('admin-web.company_role.add_user_dialog.title')"
-    :before-hide-method="handleClose"
     width="60%"
+    :before-hide-method="handleClose"
     @show="showDialog"
   >
     <div ref="dialogRef" class="plt-dialog-container">
@@ -25,8 +25,8 @@
       </div>
       <div class="plt-dialog-container_right">
         <div class="plt-dialog-container_header">
-          <!-- 已选用户 -->
-          <span>{{ $t('admin-web.company_role.add_user_dialog.selected_users') }}</span>
+          <!-- 已选择 -->
+          <span>{{ $t('admin-web.company_role.add_user_dialog.selected') }}</span>
           <el-button class="text-button" @click="clearSelectedUsers">
             <plt-icon icon="icon-plt-delete" color="#fc0606"></plt-icon>
             {{ $t('admin-web.company_role.add_user_dialog.clear_all') }}
