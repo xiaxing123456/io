@@ -66,12 +66,16 @@ const showDialog = () => {};
 </script>
 
 <style lang="scss" scoped>
-.suffix-icon {
-  margin-right: 0;
-}
 .input-picker {
   :deep(.el-input__wrapper) {
     padding-right: 0;
+  }
+
+  button.el-button {
+    height: var(--el-input-inner-height);
+    .suffix-icon {
+      margin-right: 0;
+    }
   }
 }
 </style>
