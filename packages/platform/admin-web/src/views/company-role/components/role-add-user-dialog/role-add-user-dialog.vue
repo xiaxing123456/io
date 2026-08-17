@@ -8,7 +8,7 @@
   >
     <div ref="dialogRef" class="plt-dialog-container">
       <div class="plt-dialog-container_left">
-        <div class="plt-grid-wrap">
+        <div class="plt-main">
           <plt-grid
             ref="pltGridRef"
             v-bind="pltGridOption"

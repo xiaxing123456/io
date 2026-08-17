@@ -56,7 +56,12 @@
         </el-col>
       </el-row>
 
-      <el-button type="primary" style="width: 100%; margin-bottom: 30px" @click="handleLogin">
+      <el-button
+        type="primary"
+        :loading="loginLoading"
+        style="width: 100%; margin-bottom: 30px"
+        @click="handleLogin"
+      >
         {{ t('login_page.login') }}
       </el-button>
     </el-form>
@@ -106,10 +111,10 @@ const getCaptcha = useApi(
     }
   },
   undefined,
-  { showLoading: false }
+  { showLoading: true }
 ).fetchResource;
 
-const handleLogin = async () => {
+const { loading: loginLoading, fetchResource: handleLogin } = useApi(async () => {
   try {
     await formRef.value.validate();
 
@@ -125,7 +130,7 @@ const handleLogin = async () => {
   } catch (error) {
     logger.error(error);
   }
-};
+}, undefined);
 
 onMounted(async () => {
   await getCaptcha();

@@ -20,6 +20,8 @@ import { platformElementLocale, setPlatformLocale, setupPlatformLocales } from '
 import { PlatformTheme, setPlatformTheme } from './theme';
 
 export enum PlatformComponentSize {
+  /** 尺寸：超大 */
+  XLarge = 'xlarge',
   /** 尺寸：大 */
   Large = 'large',
   /** 尺寸：默认 */
@@ -61,6 +63,7 @@ let runtime: PlatformUIRuntime | undefined;
 const normalizeElementSize = (size: VxeComponentSizeType): ComponentSize => {
   if (size === PlatformComponentSize.Medium) return 'default';
   if (size === PlatformComponentSize.Mini) return 'small';
+  if (size === PlatformComponentSize.XLarge) return 'large';
   return size || PlatformComponentSize.Default;
 };
 

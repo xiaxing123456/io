@@ -19,7 +19,7 @@ export const useGrid = ({ selectNode }: { selectNode: Ref<SysRoleEntity | null> 
   const gridWrapRef = ref();
   const pltGridRef = ref();
   const selectedList = ref<SysUserInfo[]>([]);
-  const pltGridOption = ref<PltGridProps>({
+  const pltGridOption = ref<PltGridProps<SysUserInfo>>({
     border: true,
     stripe: true,
     multipleChoice: false,

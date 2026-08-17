@@ -1,9 +1,9 @@
 <template>
   <div class="plt-container">
-    <div class="plt-action-bar">
+    <div class="plt-header">
       <plt-action-button-area :actionButtonList="actionButtonList"></plt-action-button-area>
     </div>
-    <div ref="gridWrapRef" class="plt-grid-wrap">
+    <div ref="gridWrapRef" class="plt-main">
       <plt-grid
         ref="pltGridRef"
         v-bind="pltGridOption"

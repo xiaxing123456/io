@@ -4,11 +4,14 @@
       <template ref="treeRef" #tree>
         <folder-tree></folder-tree>
       </template>
-      <template #content></template>
+      <template #content>
+        <file-table></file-table>
+      </template>
     </plt-mobile-container>
   </div>
 </template>
 <script lang="ts" setup>
+import FileTable from '@admin-web/views/file-management/components/file-table/file-table.vue';
 import FolderTree from '@admin-web/views/file-management/components/folder-tree/folder-tree.vue';
 
 import { fileManagement } from '@admin-web/views/file-management/file-management';

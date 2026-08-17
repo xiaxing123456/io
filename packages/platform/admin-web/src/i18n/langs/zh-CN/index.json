@@ -50,6 +50,19 @@
         "select_subject": "请选择角色或用户",
         "select_permission": "请选择权限"
       }
+    },
+    "file_management": {
+      "folder_tree": {
+        "create": "新建",
+        "move": "移动",
+        "rename": "重命名",
+        "delete": "删除",
+        "delete_confirm": "确定删除文件夹？",
+        "confirm_btn": "确定",
+        "cancel_btn": "取消",
+        "folder_name_required": "请输入文件夹名称",
+        "folder_name_duplicated": "文件夹名称已存在"
+      }
     }
   }
 }

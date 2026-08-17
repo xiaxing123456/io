@@ -27,7 +27,7 @@
             name="user"
           >
             <div class="tab-panel">
-              <div class="plt-grid-wrap">
+              <div class="plt-main">
                 <plt-grid
                   ref="pltGridRef"
                   v-bind="pltGridOptions"

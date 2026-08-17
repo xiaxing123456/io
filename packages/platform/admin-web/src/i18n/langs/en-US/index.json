@@ -22,6 +22,19 @@
         "select_subject": "Select a role or user",
         "select_permission": "Select a permission"
       }
+    },
+    "file_management": {
+      "folder_tree": {
+        "create": "New Folder",
+        "move": "Move",
+        "rename": "Rename",
+        "delete": "Delete",
+        "delete_confirm": "Are you sure you want to delete this folder?",
+        "confirm_btn": "Confirm",
+        "cancel_btn": "Cancel",
+        "folder_name_required": "Enter a folder name",
+        "folder_name_duplicated": "The folder name already exists"
+      }
     }
   }
 }

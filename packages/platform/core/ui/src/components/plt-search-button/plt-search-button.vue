@@ -1,5 +1,5 @@
 <template>
-  <div class="plt-search-button">
+  <div class="plt-search-button" :style="visible ? { width: inputWidth } : undefined">
     <el-button v-show="!visible" class="text-button" :disabled="disabled" @click="triggerVisible">
       <plt-icon
         icon="icon-plt-uiserach"
@@ -141,11 +141,14 @@ defineExpose({ closeSearch, clearSearchValue, searchValue });
       justify-content: flex-end;
     }
 
-    :deep(.el-input__suffix-inner) {
-      display: flex;
-      width: 100%;
-      align-items: center;
-      justify-content: flex-end;
+    :deep(.el-input__suffix-inner > .el-input__clear) {
+      order: 1;
+      margin: 0 var(--plt-margin-s) 0 0;
+    }
+
+    :deep(.el-input__suffix-inner > .el-button) {
+      order: 2;
+      margin-left: 0;
     }
   }
 

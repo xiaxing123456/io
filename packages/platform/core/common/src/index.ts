@@ -24,6 +24,7 @@ import * as styleUtils from './utils/style';
 import * as subscriberUtils from './utils/subscriber';
 import * as timeUtils from './utils/time';
 import * as treeUtils from './utils/tree';
+import * as flattenTreeUtils from './utils/tree/flatten-tree';
 import * as uuidUtils from './utils/uuid';
 
 // const logger = PltLogger.generateCustomizeLogger({ useLogger: true });
@@ -66,6 +67,7 @@ export {
     domUtils,
     equalUtils,
     fileUtils,
+    flattenTreeUtils,
     keyConverterUtils,
     listUtils,
     mathFormatUtils,

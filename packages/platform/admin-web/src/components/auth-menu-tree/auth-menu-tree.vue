@@ -1,6 +1,6 @@
 <template>
   <div ref="authMenuTreeRef" class="auth-menu-tree">
-    <div class="plt-action-bar">
+    <div class="plt-header">
       <plt-search-button v-model="searchVal" @search="handleSearch"></plt-search-button>
     </div>
     <plt-tree

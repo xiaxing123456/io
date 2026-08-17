@@ -13,7 +13,10 @@ export const routers: RouteRecordRaw[] = [
     component: viewComponent.Login,
     meta: {
       title: '登录',
-      [RouteMetaCustomizeOpsKey.Name]: {},
+      [RouteMetaCustomizeOpsKey.Name]: {
+        isIgnoreAuth: true,
+        isIgnoreLogin: true,
+      },
     },
   },
   {
@@ -22,6 +25,10 @@ export const routers: RouteRecordRaw[] = [
     component: viewComponent.PageError403,
     meta: {
       title: '403 无权限访问',
+      [RouteMetaCustomizeOpsKey.Name]: {
+        isIgnoreAuth: true,
+        isIgnoreLogin: true,
+      },
     },
   },
 

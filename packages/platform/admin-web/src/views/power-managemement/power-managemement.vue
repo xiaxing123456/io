@@ -6,10 +6,10 @@
       </template>
       <template #content>
         <div ref="powerContainerRef" class="plt-container power-container">
-          <div class="plt-action-bar">
+          <div class="plt-header">
             <plt-action-button-area :actionButtonList="actionButtonList"> </plt-action-button-area>
           </div>
-          <div class="plt-grid-wrap">
+          <div class="plt-main">
             <plt-grid ref="pltGridRef" v-bind="pltGridOption" @select-row="handleSelectChange">
               <template #header-checkbox="{ column }">
                 <el-checkbox

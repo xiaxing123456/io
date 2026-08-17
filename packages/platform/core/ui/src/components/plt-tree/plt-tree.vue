@@ -36,6 +36,7 @@ defineExpose({
   overflow: auto;
   :deep(.vxe-tree--node-item) {
     cursor: pointer;
+    align-items: center;
     .vxe-tree--node-item-switcher {
       margin: 0 var(--plt-margin-xs);
     }
