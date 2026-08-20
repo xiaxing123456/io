@@ -86,7 +86,7 @@ export { hasAllPermissions, hasAnyPermission, hasPltAuth } from './utils/auth';
 export { compose } from './utils/compose';
 export { appendElement, createElment, getActiveDialogSubBox } from './utils/dom';
 export { isEqual, isEqualTrim } from './utils/equal';
-export { getFileType } from './utils/file';
+export { formatFileSize, getFileName, getFileType } from './utils/file';
 export { dealWithChildren, MoveTypeEnum, objRowMove } from './utils/list';
 export {
     formatFloat,

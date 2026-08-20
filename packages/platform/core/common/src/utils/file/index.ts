@@ -1,1 +1,1 @@
-export { getFileType } from './get-file-type';
+export { formatFileSize, getFileName, getFileType } from './get-file-type';

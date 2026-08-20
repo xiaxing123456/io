@@ -35,6 +35,35 @@
         "folder_name_required": "Enter a folder name",
         "folder_name_duplicated": "The folder name already exists"
       }
+    },
+    "file_upload": {
+      "title": "File upload",
+      "select_files": "Select files",
+      "clear_finished": "Clear finished",
+      "file_name": "File name",
+      "file_size": "File size",
+      "progress": "Progress",
+      "status": "Status",
+      "operation": "Operation",
+      "retry": "Retry",
+      "cancel": "Cancel",
+      "pending": "Waiting",
+      "hashing": "Calculating checksum",
+      "uploading": "Uploading",
+      "completing": "Verifying",
+      "binding": "Saving file",
+      "success": "Uploaded",
+      "error": "Upload failed",
+      "cancelled": "Cancelled",
+      "close_confirm": "Files are still uploading. Close anyway?",
+      "upload_failed": "File upload failed",
+      "select_file_required": "Please select files",
+      "task_not_found": "Upload task not found",
+      "target_not_found": "Please select a target folder",
+      "session_missing": "Upload session information is missing",
+      "hash_failed": "File checksum failed",
+      "transport": "Transfer files",
+      "folder": "Target folder"
     }
   }
 }

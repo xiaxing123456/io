@@ -8,6 +8,6 @@ const proxyVariables = {
     /** webscoket代理前缀 */
     socketUrl: '/socketApi',
     /** 是否打印日志 */
-    loggerTrigger: 'off',
+    loggerTrigger: 'on',
 };
 window.DMS_PIMC_PROXY = proxyVariables;

@@ -7,8 +7,16 @@
       <plt-grid ref="pltGridRef" v-bind="pltGridOption"> </plt-grid>
     </div>
   </div>
+
+  <multiple-upload
+    v-if="multipleUploadDialogInfo.show"
+    v-model="multipleUploadDialogInfo.show"
+    :folder="multipleUploadDialogInfo.folder"
+  ></multiple-upload>
 </template>
 <script lang="ts" setup>
+import MultipleUpload from '@admin-web/views/file-management/components/file-table/components/multiple-upload/multiple-upload.vue';
+
 import { fileTable } from '@admin-web/views/file-management/components/file-table/file-table';
 
 const {
@@ -17,6 +25,7 @@ const {
   pltGridOption,
 
   actionButtonList,
+  multipleUploadDialogInfo,
 } = fileTable();
 </script>
 

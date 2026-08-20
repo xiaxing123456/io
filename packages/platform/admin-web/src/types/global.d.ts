@@ -39,6 +39,17 @@ declare global {
     orders: { name: string; order: 'desc' | 'asc' }[];
   }
 
+  // ========================= 文件开始 ====================================
+  /** 文件信息 */
+  interface FileItem {
+    name: string;
+    uid: number;
+    size: number;
+    raw: File;
+  }
+
+  // ========================= 文件结束 ====================================
+
   const logger: {
     log: (...args: any[]) => void;
     info: (...args: any[]) => void;
@@ -57,6 +68,4 @@ declare global {
     GC: typeof GC;
   }
 }
-export {};
-
 export {};

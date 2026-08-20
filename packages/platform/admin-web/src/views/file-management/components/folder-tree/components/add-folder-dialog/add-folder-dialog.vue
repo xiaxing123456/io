@@ -42,8 +42,9 @@
 <script lang="ts" setup>
 import FolderTreeDialog from '@admin-web/views/file-management/components/folder-tree/components/folder-tree-dialog/folder-tree-dialog.vue';
 
-import { checkFileFolderName, createFileFolder } from '@admin-web/apis/file-management';
 import type { FileFolderNodeVo } from '@admin-web/apis/file-management/index.type';
+
+import { checkFileFolderName, createFileFolder } from '@admin-web/apis/file-management';
 import { useApi } from '@admin-web/composables/use-api';
 import { reactive, ref } from 'vue';
 

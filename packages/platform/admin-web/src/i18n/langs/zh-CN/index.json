@@ -63,6 +63,35 @@
         "folder_name_required": "请输入文件夹名称",
         "folder_name_duplicated": "文件夹名称已存在"
       }
+    },
+    "file_upload": {
+      "title": "文件上传",
+      "select_files": "选择文件",
+      "clear_finished": "清除已完成",
+      "file_name": "文件名称",
+      "file_size": "文件大小",
+      "progress": "上传进度",
+      "status": "状态",
+      "operation": "操作",
+      "retry": "重试",
+      "cancel": "取消",
+      "pending": "等待上传",
+      "hashing": "计算文件校验值",
+      "uploading": "上传中",
+      "completing": "完成文件校验",
+      "binding": "保存文件信息",
+      "success": "上传成功",
+      "error": "上传失败",
+      "cancelled": "已取消",
+      "close_confirm": "仍有文件正在上传，确定关闭吗？",
+      "upload_failed": "文件上传失败",
+      "select_file_required": "请选择文件",
+      "task_not_found": "上传任务不存在",
+      "target_not_found": "请选择目标文件夹",
+      "session_missing": "上传检查响应缺少会话参数",
+      "hash_failed": "文件校验失败",
+      "transport": "传输文件",
+      "folder": "目标文件夹"
     }
   }
 }
