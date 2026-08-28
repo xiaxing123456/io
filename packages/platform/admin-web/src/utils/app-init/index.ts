@@ -2,6 +2,7 @@ import type { App } from 'vue';
 
 import { setupI18n } from '@admin-web/i18n';
 import { initRouter } from '@admin-web/router';
+import { uploadTaskStore } from '@admin-web/stores/modules/upload-task';
 import { initStores } from '@admin-web/stores';
 import { appAccessStore } from '@admin-web/stores/modules/app-access';
 import { userAccessStore } from '@admin-web/stores/modules/user-access';
@@ -31,12 +32,15 @@ export const initApp = async (app: App) => {
   // 4. 配置 pinia-store
   await initStores(app, { namespace });
 
-  // 5. 初始化用户和菜单
-  await userAccessStore().initServer();
-  // 6. 初始化主题和组件样式
-  appAccessStore().initializeAppearance();
+  // 5. 清理页面刷新前未完成的上传任务
+  uploadTaskStore().clearUnfinishedTasks();
 
-  // 7. 配置路由
+  // 6. 配置路由，确保请求钩子执行时路由实例已初始化
   await initRouter(app);
+
+  // 7. 初始化用户和菜单
+  await userAccessStore().initServer();
+  // 8. 初始化主题和组件样式
+  appAccessStore().initializeAppearance();
   return app;
 };

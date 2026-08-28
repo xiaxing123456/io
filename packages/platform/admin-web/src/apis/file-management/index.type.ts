@@ -28,20 +28,8 @@ export interface FileFolderNodeVo {
   folderType: FileFolderType;
   /** 是否系统文件夹 */
   system: boolean;
-  /** 是否可重命名 */
-  canRename: boolean;
   /** 排序值 */
   sortValue: number;
-}
-
-/** 文件管理器文件 */
-export interface FileEntryVo {
-  /** 文件 ID */
-  id: number;
-  /** 文件夹ID */
-  folderId: number;
-  /** 文件名称 */
-  fileName: string;
 }
 
 /** 检查文件夹名称参数 */
@@ -92,3 +80,40 @@ export interface UpdateFileFolderDto {
 export interface MoveFileFolderDto {}
 
 export interface SortFileFolderDto {}
+
+// ======================== 文件实体 ========================
+export interface FileEntryVo {
+  /** 文件ID */
+  id: number;
+  /** 文件夹ID */
+  folderId: number;
+  /** 文件资源ID */
+  fileResourceId: number;
+  /** 文件名称 */
+  fileName: string;
+  /** 文件类型 */
+  fileType: string;
+  /** 文件大小 */
+  fileSize: number;
+  /** 来源类型 */
+  originType: string;
+  /** 文件状态 */
+  entryStatus: string;
+  /** 当前版本ID */
+  currentVersionId: number;
+  /** 当前版本号 */
+  currentVersionNo: number;
+  /** 文件所有者用户ID */
+  ownerUserId: number;
+}
+
+export interface AddFileEntryDto {
+  /** 文件夹ID */
+  folderId: number;
+  /** 文件资源ID */
+  fileResourceId: number;
+  /** 文件名称 */
+  fileName: string;
+  /** 文件类型 */
+  fileType: string;
+}

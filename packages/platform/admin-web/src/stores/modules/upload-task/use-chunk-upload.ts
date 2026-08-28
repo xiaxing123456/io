@@ -1,3 +1,5 @@
+import type { FileUploadProgressResponseVo } from '@admin-web/apis/file-upload/index.type';
+
 import {
   cancelFileUpload,
   checkFileUpload,
@@ -9,19 +11,22 @@ import {
 import { FileUploadCheckResultType } from '@admin-web/apis/file-upload/index.type';
 import { generateUUID } from '@io-platform/core-common';
 import CryptoJS from 'crypto-js';
-import { onBeforeUnmount, ref } from 'vue';
-import {
+import { shallowRef } from 'vue';
+import type {
+  ChunkUploadCompleteHandler,
   ChunkUploadResult,
-  ChunkUploadStatus,
   ChunkUploadTask,
   UploadSession,
-} from './use-chunk-upload.type';
+} from './index.type';
+import { ChunkUploadStatus } from './index.type';
 
-/** 最大并发数 */
+/** 单个文件的最大分片并发数 */
 const MAX_CONCURRENCY = 4;
+/** 同时上传的最大文件数 */
+const MAX_ACTIVE_UPLOADS = 3;
 /** 块大小 */
 const HASH_CHUNK_SIZE = 8 * 1024 * 1024;
-/** 重试间隔时间 */
+/** 重试次数 */
 const MAX_RETRY_COUNT = 3;
 /** 等待 */
 const RETRY_DELAY_MS = 1000;
@@ -63,6 +68,11 @@ const createTransferKey = (sha256: string, fileSize: number, fileName: string) =
   return `${sha256}:${fileSize}:${(nameHash >>> 0).toString(16)}`;
 };
 
+const isReadyProgress = (
+  progress: FileUploadProgressResponseVo
+): progress is FileUploadProgressResponseVo & { resourceId: number } =>
+  progress.status === 'READY' && progress.resourceId !== null;
+
 /** 计算文件 SHA256 */
 const calculateSha256 = async (file: File, signal: AbortSignal): Promise<string> => {
   const hasher = CryptoJS.algo.SHA256.create();
@@ -87,18 +97,30 @@ const calculateSha256 = async (file: File, signal: AbortSignal): Promise<string>
 
 export const useChunkUpload = () => {
   /** 上传任务 */
-  const tasks = ref<Map<string, ChunkUploadTask>>(new Map());
+  const tasks = shallowRef<ChunkUploadTask[]>([]);
   /** 上传任务密钥 */
   const transferKeys = new Map<string, string>();
   /** 上传文件会话 ID */
   const sessionIds = new Map<string, string>();
   const controllers = new Map<string, AbortController>();
+  const queuedTasks: string[] = [];
+  const taskPromises = new Map<
+    string,
+    {
+      resolve: (result: ChunkUploadResult) => void;
+      reject: (error: unknown) => void;
+    }
+  >();
+  let activeUploadCount = 0;
 
   /** 更新任务信息 */
   const updateTask = (id: string, patch: Partial<ChunkUploadTask>) => {
-    const task = tasks.value.get(id);
-    if (!task) return;
-    tasks.value.set(id, { ...task, ...patch });
+    tasks.value = tasks.value.map(task => (task.id === id ? { ...task, ...patch } : task));
+  };
+
+  /** 删除上传任务 */
+  const removeTask = (id: string) => {
+    tasks.value = tasks.value.filter(task => task.id !== id);
   };
 
   /** 上传重试部分 */
@@ -137,7 +159,7 @@ export const useChunkUpload = () => {
     signal: AbortSignal
   ) => {
     let cursor = 0;
-    let uploadedCount = tasks.value.get(task.id)!.uploadedParts;
+    let uploadedCount = tasks.value.find(item => item.id === task.id)!.uploadedParts;
     const worker = async () => {
       while (cursor < partNumbers.length) {
         if (signal.aborted) return;
@@ -185,15 +207,23 @@ export const useChunkUpload = () => {
   ) => {
     for (;;) {
       if (signal.aborted) throw createAbortError();
-      updateTask(task.id, { status: ChunkUploadStatus.Completing, progress: 99 });
+      updateTask(task.id, { status: ChunkUploadStatus.Uploading, progress: 99 });
       try {
         const resource = await completeFileUpload(session.sessionId);
-        return { id: resource.data.id };
+        return {
+          resourceId: resource.data.id,
+          originalName: resource.data.originalName,
+          fileSize: resource.data.fileSize,
+        };
       } catch (error) {
         const progressResult = await getUploadProgress(session.sessionId);
         const progress = progressResult.data;
-        if (progress.status === 'READY' && progress.resourceId !== undefined)
-          return { id: progress.resourceId };
+        if (isReadyProgress(progress))
+          return {
+            resourceId: progress.resourceId,
+            originalName: progress.originalName,
+            fileSize: progress.fileSize,
+          };
         if (progress.status === 'FAILED') throw error;
         await recoverAndUpload(task, session, progress.uploadedParts, signal);
       }
@@ -202,7 +232,7 @@ export const useChunkUpload = () => {
 
   /** 运行任务 */
   const runTask = async (id: string): Promise<ChunkUploadResult> => {
-    const task = tasks.value.get(id)!;
+    const task = tasks.value.find(item => item.id === id)!;
     const existingTransferKey = transferKeys.get(id);
     let transferKey = existingTransferKey || '';
 
@@ -223,46 +253,54 @@ export const useChunkUpload = () => {
         sha256,
         transferKey,
       });
+
       const { sessionId, chunkSize, totalParts } = checked;
-      let resourceId: number;
       // 3. 检查文件是否已经存储在后台
       if (checked.resultType === FileUploadCheckResultType.INSTANT && checked.resourceId !== null) {
-        resourceId = checked.resourceId;
-        return { resourceId };
+        updateTask(id, { status: ChunkUploadStatus.Success, progress: 100 });
+        return {
+          resourceId: checked.resourceId,
+          originalName: checked.originalName,
+          fileSize: checked.fileSize,
+        };
       }
+
+      // 4. 小文件直接上传
       if (checked.resultType === FileUploadCheckResultType.DIRECT_UPLOAD) {
         updateTask(task.id, { status: ChunkUploadStatus.Uploading, progress: 0 });
         const uploaded = await uploadFile(task.file.raw);
-        resourceId = uploaded.data.id;
         updateTask(task.id, { progress: 100 });
         updateTask(task.id, { status: ChunkUploadStatus.Success, progress: 100 });
         sessionIds.delete(id);
         transferKeys.delete(id);
-        return { resourceId };
+        return {
+          resourceId: uploaded.data.id,
+          originalName: uploaded.data.originalName,
+          fileSize: uploaded.data.fileSize,
+        };
       }
 
-      // 4. 创建上传会话
+      // 5. 创建上传会话
       const session: UploadSession = {
         sessionId: checked.sessionId!,
         chunkSize: checked.chunkSize!,
         totalParts: checked.totalParts!,
       };
       sessionIds.set(id, session.sessionId);
-      // 5. 恢复并上传
+      // 6. 恢复并上传
       await recoverAndUpload(task, session, checked.uploadedParts, controller.signal);
 
-      // 6. 完成上传
+      // 7. 完成上传
       const resource = await completeWithRecovery(task, session, controller.signal);
-      resourceId = resource.id!;
       updateTask(id, { status: ChunkUploadStatus.Success, progress: 100 });
       sessionIds.delete(id);
       transferKeys.delete(id);
-      return { resourceId };
-    } catch (e) {
+      return resource;
+    } catch (e: any) {
       if (controller.signal.aborted) {
         updateTask(id, { status: ChunkUploadStatus.Cancelled, errorMessage: '' });
       } else {
-        updateTask(id, { status: ChunkUploadStatus.Error, errorMessage: toErrorMessage(e) });
+        updateTask(id, { status: ChunkUploadStatus.Error, errorMessage: toErrorMessage(e?.data) });
       }
       throw e;
     } finally {
@@ -270,9 +308,50 @@ export const useChunkUpload = () => {
     }
   };
 
+  /** 调度等待中的上传任务 */
+  const processQueue = () => {
+    while (activeUploadCount < MAX_ACTIVE_UPLOADS && queuedTasks.length > 0) {
+      const id = queuedTasks.shift();
+      if (!id) continue;
+      const task = tasks.value.find(item => item.id === id);
+      const promise = taskPromises.get(id);
+      if (!task || !promise || task.status === ChunkUploadStatus.Cancelled) {
+        taskPromises.delete(id);
+        continue;
+      }
+
+      activeUploadCount += 1;
+      void (async () => {
+        try {
+          const result = await runTask(id);
+          promise.resolve(result);
+        } catch (error) {
+          promise.reject(error);
+        } finally {
+          activeUploadCount -= 1;
+          taskPromises.delete(id);
+          processQueue();
+        }
+      })();
+    }
+  };
+
+  /** 将任务加入上传队列 */
+  const enqueueTask = (id: string): Promise<ChunkUploadResult> => {
+    queuedTasks.push(id);
+    const promise = new Promise<ChunkUploadResult>((resolve, reject) => {
+      taskPromises.set(id, { resolve, reject });
+    });
+    processQueue();
+    return promise;
+  };
+
   /** 开始上传一个文件 */
-  const startUpload = async (file: FileItem): Promise<ChunkUploadResult> => {
-    const task = {
+  const startUpload = async (
+    file: FileItem,
+    onComplete?: ChunkUploadCompleteHandler
+  ): Promise<ChunkUploadResult> => {
+    const task: ChunkUploadTask = {
       id: generateUUID(),
       file,
       status: ChunkUploadStatus.Pending,
@@ -281,12 +360,35 @@ export const useChunkUpload = () => {
       totalParts: 0,
       errorMessage: '',
     };
-    tasks.value.set(task.id, task);
-    return runTask(task.id);
+    tasks.value = [...tasks.value, task];
+    const result = await enqueueTask(task.id);
+    console.log('上传完成', result);
+    onComplete?.(result);
+    return result;
   };
 
   /** 取消上传任务 */
   const cancelUpload = async (id: string) => {
+    const task = tasks.value.find(item => item.id === id);
+    if (
+      !task ||
+      [ChunkUploadStatus.Success, ChunkUploadStatus.Error, ChunkUploadStatus.Cancelled].includes(
+        task.status
+      )
+    ) {
+      return;
+    }
+
+    const isQueued = task.status === ChunkUploadStatus.Pending;
+    if (isQueued) {
+      const promise = taskPromises.get(id);
+      taskPromises.delete(id);
+      removeTask(id);
+      promise?.reject(new DOMException('上传取消', '中止错误'));
+      processQueue();
+      return;
+    }
+
     const sessionId = sessionIds.get(id);
     controllers.get(id)?.abort();
     if (sessionId) {
@@ -296,35 +398,39 @@ export const useChunkUpload = () => {
         logger.error(error);
       }
     }
-    updateTask(id, { status: ChunkUploadStatus.Cancelled });
+    removeTask(id);
   };
 
   /** 重试失败任务，复用原 transferKey 实现断点恢复 */
-  const retryUpload = async (id: string) => {
-    const task = tasks.value.get(id);
+  const retryUpload = (id: string) => {
+    const task = tasks.value.find(item => item.id === id);
     if (!task) return;
     updateTask(id, { status: ChunkUploadStatus.Pending, progress: 0, errorMessage: '' });
-    return runTask(task.id);
+    return enqueueTask(task.id);
   };
 
-  /** 清除已完成任务 */
-  const clearFinishedTasks = () => {
-    tasks.value.forEach(task => {
-      if ([ChunkUploadStatus.Success, ChunkUploadStatus.Cancelled].includes(task.status)) {
-        tasks.value.delete(task.id);
-      }
-    });
+  /** 清除指定状态的上传任务 */
+  const clearTasksByStatus = (status: ChunkUploadStatus) => {
+    tasks.value = tasks.value.filter(task => task.status !== status);
   };
 
-  onBeforeUnmount(() => {
-    controllers.forEach(controller => controller.abort());
-  });
+  /** 清除页面刷新前未完成的上传任务 */
+  const clearUnfinishedTasks = () => {
+    const unfinishedStatuses = [
+      ChunkUploadStatus.Pending,
+      ChunkUploadStatus.Hashing,
+      ChunkUploadStatus.Uploading,
+    ];
+    tasks.value = tasks.value.filter(task => !unfinishedStatuses.includes(task.status));
+  };
 
   return {
     tasks,
     startUpload,
     cancelUpload,
     retryUpload,
-    clearFinishedTasks,
+    removeTask,
+    clearTasksByStatus,
+    clearUnfinishedTasks,
   };
 };

@@ -13,7 +13,12 @@
           <el-input v-model="formData.folderName"> </el-input>
         </el-form-item>
         <el-form-item label="父节点">
-          <el-input :model-value="formData.paraentFolder?.folderName" class="input-picker" readonly>
+          <el-input
+            :model-value="formData.paraentFolder?.folderName"
+            class="input-picker"
+            readonly
+            clearable
+          >
             <template #suffix>
               <el-button class="text-button" @click="triggerFolderTreeDialog">
                 <plt-icon
@@ -70,7 +75,7 @@ const formData = ref({
   paraentFolder: null as FileFolderNodeVo | null,
 });
 
-const validateFolderName = async (rule: any, value: string, callback: any) => {
+const validateFolderName = async (_rule: unknown, value: string, callback: any) => {
   try {
     const params = {
       folderName: value,
@@ -89,7 +94,9 @@ const rules = reactive({
   ],
 });
 
-const showDialog = () => {};
+const showDialog = () => {
+  formData.value.paraentFolder = props.folder;
+};
 
 const folderTreeDialogInfo = ref({
   show: false,

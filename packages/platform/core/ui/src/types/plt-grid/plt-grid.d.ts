@@ -19,10 +19,6 @@ export type PltGridAttrs = VxeGridProps<unknown> &
 export type PltGridProps<T = AnyObj> = Omit<VxeGridProps<T>, 'columns'> & {
   /** 是否多选。默认 true；true 显示复选列，false 使用当前行高亮进行单选 */
   multipleChoice?: boolean;
-  /** 斑马纹。默认为true */
-  stripe?: boolean;
-  /** 边框。 默认为true */
-  border?: boolean;
   /** 表格列 */
   columns: PltColumn[];
   data: T[];

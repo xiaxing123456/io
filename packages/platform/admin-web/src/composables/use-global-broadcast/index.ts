@@ -1,4 +1,5 @@
 import type {
+  BroadcastEnvelope,
   BroadcastInfo,
   BroadcastParams,
 } from '@admin-web/composables/use-global-broadcast/index.type';
@@ -9,15 +10,6 @@ import {
 } from '@admin-web/composables/use-global-broadcast/index.type';
 import { useSupported } from '@vueuse/core';
 import { onBeforeUnmount, ref } from 'vue';
-
-/** 广播消息外壳 */
-export interface BroadcastEnvelope {
-  windowId: string;
-  msgType: string;
-  msgData: BroadcastInfo;
-  origin: string;
-}
-
 const isBroadcastEnvelope = (value: unknown): value is BroadcastEnvelope => {
   if (!value || typeof value !== 'object') return false;
   const envelope = value as Record<string, unknown>;

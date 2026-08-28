@@ -1,5 +1,15 @@
 {
   "admin-web": {
+    "global": {
+      "cancel_btn": "Cancel",
+      "all_cancel_btn": "Cancel all",
+      "confirm_btn": "Confirm",
+      "field_status": "Status",
+      "field_file_name": "File name",
+      "field_file_size": "File size",
+      "field_progress": "Progress",
+      "field_operation": "Operation"
+    },
     "company_role": {
       "permission_all": "All",
       "add_user_dialog": {
@@ -38,6 +48,11 @@
     },
     "file_upload": {
       "title": "File upload",
+      "uploading_tab": "Uploading",
+      "completed_tab": "Completed",
+      "failed_tab": "Upload failed",
+      "cancel_all": "Cancel all",
+      "clear_all": "Clear all",
       "select_files": "Select files",
       "clear_finished": "Clear finished",
       "file_name": "File name",

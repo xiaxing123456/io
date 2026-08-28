@@ -49,5 +49,13 @@ export interface BroadcastInfo {
   payload?: unknown;
 }
 
+/** 广播消息外壳 */
+export interface BroadcastEnvelope {
+  windowId: string;
+  msgType: string;
+  msgData: BroadcastInfo;
+  origin: string;
+}
+
 /** 触发来源类型 */
 export type BroadcastSourceType = 'plugin' | 'platform';

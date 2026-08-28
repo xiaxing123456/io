@@ -11,22 +11,20 @@ export const getFileType = (filePath: string) => {
 };
 
 /** 换算文件大小单位 */
-export const formatFileSize = (filesize: number) => {
-    if (!filesize || filesize <= 1024) {
-        return '1.0 KB';
-    }
-    let size: string | number = String(filesize / 1024)?.replace(/([0-9]+.[0-9]{1})[0-9]*/, '$1'); // 直接截断，不四舍五入
-    size = Number(size);
-    // 必须保留一位小数
-    if (!String(size).includes('.')) {
-        size = size.toFixed(1);
-    }
-    return `${size.toLocaleString('en-US')} KB`;
+export const formatFileSize = (size: number) => {
+    if (size < 1024) return `${size} B`;
+    if (size < 1024 * 1024) return `${(size / 1024).toFixed(1)} KB`;
+    if (size < 1024 * 1024 * 1024) return `${(size / 1024 / 1024).toFixed(1)} MB`;
+    return `${(size / 1024 / 1024 / 1024).toFixed(1)} GB`;
 };
 
 /** 获取文件名 */
-export const getFileName = (filePath: string) => {
-    const startIndex = filePath.lastIndexOf('/');
-    if (startIndex !== -1) return filePath.substring(startIndex + 1, filePath.length);
-    return '';
+export const getFileName = (fullName: string) => {
+    if (!fullName) return '';
+    const lastDotIndex = fullName.lastIndexOf('.');
+    // 若有点且不是首位（避免隐藏文件被误切），则返回点前部分；否则返回整个名称
+    if (lastDotIndex > 0) {
+        return fullName.substring(0, lastDotIndex);
+    }
+    return fullName;
 };

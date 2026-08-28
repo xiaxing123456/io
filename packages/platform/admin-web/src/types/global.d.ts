@@ -36,7 +36,7 @@ declare global {
     keyword?: string;
     andList?: string[];
     orList?: string[];
-    orders: { name: string; order: 'desc' | 'asc' }[];
+    orders?: { name: string; order: 'desc' | 'asc' }[];
   }
 
   // ========================= 文件开始 ====================================

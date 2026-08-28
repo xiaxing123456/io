@@ -1,15 +1,46 @@
+import type { FileFolderNodeVo } from '@admin-web/apis/file-management/index.type';
+import type { FileTableProps } from '@admin-web/views/file-management/components/file-table/file-table.type';
+
 import { useBtn } from '@admin-web/views/file-management/components/file-table/composables/use-btn';
 import { useGrid } from '@admin-web/views/file-management/components/file-table/composables/use-grid';
+import { cloneDeep } from 'lodash';
+import { ref, watch } from 'vue';
 
-export const fileTable = () => {
-  const { pltGridRef, selectedList, pltGridOption } = useGrid();
-  const { actionButtonList, multipleUploadDialogInfo } = useBtn();
+export const fileTable = ({ props }: { props: FileTableProps }) => {
+  const pltMainRef = ref();
+  const folderNode = ref<FileFolderNodeVo>();
+
+  const { pltGridRef, selectedList, pltGridOption, pagination, initGrid, handlePageChange } =
+    useGrid({ pltMainRef, folderNode });
+  const { actionButtonList, multipleUploadDialogInfo, handleMultipleUploadDialogClose } = useBtn({
+    props,
+    folderNode,
+    initGrid,
+  });
+
+  watch(
+    () => props.folderNode,
+    () => {
+      if (props.folderNode && props.folderNode.id && folderNode.value?.id !== props.folderNode.id) {
+        folderNode.value = cloneDeep(props.folderNode);
+        initGrid(folderNode.value.id);
+      }
+    },
+    {
+      deep: true,
+      immediate: true,
+    }
+  );
   return {
+    pltMainRef,
     pltGridRef,
     selectedList,
     pltGridOption,
+    pagination,
+    handlePageChange,
 
     actionButtonList,
     multipleUploadDialogInfo,
+    handleMultipleUploadDialogClose,
   };
 };

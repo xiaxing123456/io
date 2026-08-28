@@ -1,5 +1,8 @@
 import type { FileFolderNodeVo } from '@admin-web/apis/file-management/index.type';
-import type { VxeTreeEvents } from 'vxe-pc-ui';
+import type {
+  PltTreeMenuClickEventParams,
+  PltTreeMenuConfig,
+} from '@io-platform/core-ui/src';
 
 import { PltIcon } from '@io-platform/core-ui/src';
 
@@ -18,19 +21,7 @@ export const useMenuBtn = (
   startRename: (node: FileFolderNodeVo) => void,
   operations: FolderTreeOperations
 ) => {
-  const renameMenuItem = {
-    code: ButtonType.Rename,
-    name: t('file_management.folder_tree.rename'), // 重命名
-    prefixConfig: {
-      icon: () =>
-        h(PltIcon, {
-          icon: 'icon-plt-pen',
-          color: '#ff9946',
-        }),
-    },
-    disabled: false,
-  };
-  const menuConfig = ref({
+  const menuConfig = ref<PltTreeMenuConfig<FileFolderNodeVo>>({
     enabled: true,
     options: [
       [
@@ -45,7 +36,17 @@ export const useMenuBtn = (
               }),
           },
         },
-        renameMenuItem,
+        {
+          code: ButtonType.Rename,
+          name: t('file_management.folder_tree.rename'), // 重命名
+          prefixConfig: {
+            icon: () =>
+              h(PltIcon, {
+                icon: 'icon-plt-pen',
+                color: '#ff9946',
+              }),
+          },
+        },
         {
           code: ButtonType.Delete,
           name: t('file_management.folder_tree.delete'),
@@ -59,8 +60,8 @@ export const useMenuBtn = (
         },
       ],
     ],
-    visibleMethod: ({ node }: { node: FileFolderNodeVo }) => {
-      renameMenuItem.disabled = !node.canRename;
+    visibleMethod: ({ node }) => {
+      if (node?.system) return false;
       return true;
     },
   });
@@ -92,17 +93,20 @@ export const useMenuBtn = (
     }
   };
 
-  const triggerMenuClick: VxeTreeEvents.MenuClick<FileFolderNodeVo> = ({ node, menu }) => {
+  const triggerMenuClick = ({
+    node,
+    menu,
+  }: PltTreeMenuClickEventParams<FileFolderNodeVo>) => {
     switch (menu.code) {
       case ButtonType.Add:
         addFolderDialogInfo.value.show = true;
         addFolderDialogInfo.value.folder = node;
         break;
       case ButtonType.Rename:
-        startRename(node);
+        if (node) startRename(node);
         break;
       case ButtonType.Delete:
-        void triggerDelete(node);
+        if (node) void triggerDelete(node);
         break;
       default:
         break;

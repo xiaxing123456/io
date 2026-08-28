@@ -1,30 +1,37 @@
 import type {
-  BindFileResourceRequest,
-  FileEntryResponse,
-  FileResourceResponse,
-  FileUploadCheckRequest,
+  FileResourceResponseVo,
+  FileUploadCheckRequestDto,
   FileUploadCheckResponseVo,
   FileUploadCompleteRequest,
-  FileUploadPartResponse,
-  FileUploadProgressResponse,
+  FileUploadPartResponseVo,
+  FileUploadProgressResponseVo,
 } from '@admin-web/apis/file-upload/index.type';
 
 import { envMicrServices } from '@admin-web/utils/env-var';
 import { reqDelete, reqGet, reqPost } from '@admin-web/utils/request';
 
 const fileServerUrl = envMicrServices.fileServer;
-const managerServerUrl = envMicrServices.managerServer;
 
 /** 检查文件是否可以秒传或恢复上传 */
-export const checkFileUpload = (params: FileUploadCheckRequest): Vo<FileUploadCheckResponseVo> => {
-  return reqPost(`${fileServerUrl}/file-resources/upload/check`, params);
+export const checkFileUpload = (
+  params: FileUploadCheckRequestDto
+): Vo<FileUploadCheckResponseVo> => {
+  return reqPost(`${fileServerUrl}/file-resources/upload/check`, params, {
+    pltConfig: {
+      hideToast: true,
+    },
+  });
 };
 
 /** 直接上传一个小文件 */
-export const uploadFile = (file: File): Vo<FileResourceResponse> => {
+export const uploadFile = (file: File): Vo<FileResourceResponseVo> => {
   const formData = new FormData();
   formData.append('file', file);
-  return reqPost(`${fileServerUrl}/file-resources/upload`, formData, {});
+  return reqPost(`${fileServerUrl}/file-resources/upload`, formData, {
+    pltConfig: {
+      hideToast: true,
+    },
+  });
 };
 
 /** 上传一个文件分片 */
@@ -33,7 +40,7 @@ export const uploadFileChunk = (
   partNumber: number,
   partSize: number,
   file: Blob
-): Vo<FileUploadPartResponse> => {
+): Vo<FileUploadPartResponseVo> => {
   const formData = new FormData();
   formData.append('partNumber', String(partNumber));
   formData.append('partSize', String(partSize));
@@ -41,43 +48,34 @@ export const uploadFileChunk = (
   return reqPost(
     `${fileServerUrl}/file-resources/upload/${encodeURIComponent(sessionId)}/chunks`,
     formData,
-    {}
+    {
+      pltConfig: {
+        hideToast: true,
+      },
+    }
   );
 };
 
 /** 查询文件上传进度 */
-export const getUploadProgress = (sessionId: string): Vo<FileUploadProgressResponse> => {
+export const getUploadProgress = (sessionId: string): Vo<FileUploadProgressResponseVo> => {
   return reqGet(`${fileServerUrl}/file-resources/upload/${encodeURIComponent(sessionId)}/progress`);
 };
 
 /** 完成文件分片上传 */
-export const completeFileUpload = (sessionId: string): Vo<FileResourceResponse> => {
+export const completeFileUpload = (sessionId: string): Vo<FileResourceResponseVo> => {
   const params: FileUploadCompleteRequest = { parts: [] };
   return reqPost(
     `${fileServerUrl}/file-resources/upload/${encodeURIComponent(sessionId)}/complete`,
-    params
+    params,
+    {
+      pltConfig: {
+        hideToast: true,
+      },
+    }
   );
 };
 
 /** 取消文件上传 */
 export const cancelFileUpload = (sessionId: string): Vo => {
   return reqDelete(`${fileServerUrl}/file-resources/upload/${encodeURIComponent(sessionId)}`);
-};
-
-/** 将物理资源绑定为逻辑文件 */
-export const bindResourceToEntry = async (
-  params: BindFileResourceRequest
-): Vo<FileEntryResponse> => {
-  return {
-    success: true,
-    data: {
-      id: 1,
-      folderId: 1,
-      fileName: '1',
-      currentVersionId: 1,
-      fileResourceId: 1,
-    },
-    message: '',
-  };
-  // return reqPost(`${managerServerUrl}/file-manager/entries/from-resource`, params);
 };

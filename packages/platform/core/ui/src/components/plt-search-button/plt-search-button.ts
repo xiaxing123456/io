@@ -1,8 +1,8 @@
+import type { Ref } from 'vue';
 import type {
   PltSearchButtonEmits,
   PltSearchButtonProps,
 } from '../../types/plt-search-button/plt-search-button';
-import type { Ref } from 'vue';
 
 import { generateUUID } from '@io-platform/core-common';
 import { debounce } from 'lodash-es';

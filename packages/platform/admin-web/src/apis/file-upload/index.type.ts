@@ -1,5 +1,37 @@
+/** 文件上传检查响应类型 */
+export enum FileUploadCheckResultType {
+  /** 不需要上传，直接绑定 (急速妙传) */
+  INSTANT = 'INSTANT',
+  /** 小文件直接上传 */
+  DIRECT_UPLOAD = 'DIRECT_UPLOAD',
+  /** 需要分片上传 */
+  UPLOAD_REQUIRED = 'UPLOAD_REQUIRED',
+}
+
+/** 文件上传会话状态 */
+export enum FileUploadStatus {
+  /** 初始化状态 */
+  INIT = 'INIT',
+  /** 上传中状态 */
+  UPLOADING = 'UPLOADING',
+  /** 合并中状态 */
+  COMPLETING = 'COMPLETING',
+  /** 已完成状态 */
+  READY = 'READY',
+  /** 中止状态 */
+  ABORTING = 'ABORTING',
+  /** 已中止状态 */
+  ABORTED = 'ABORTED',
+  /** 已过期状态 */
+  EXPIRED = 'EXPIRED',
+  /** 已失败状态 */
+  FAILED = 'FAILED',
+  /** 重启状态 */
+  RESTARTING = 'RESTARTING',
+}
+
 /** 文件上传检查请求 */
-export interface FileUploadCheckRequest {
+export interface FileUploadCheckRequestDto {
   /** 原始文件名 */
   originalName: string;
   /** MIME 类型 */
@@ -12,57 +44,91 @@ export interface FileUploadCheckRequest {
   transferKey: string;
 }
 
-/** 文件上传检查响应类型 */
-export enum FileUploadCheckResultType {
-  /** 不需要上传，直接绑定 (急速妙传) */
-  INSTANT = 'INSTANT',
-  /** 小文件直接上传 */
-  DIRECT_UPLOAD = 'DIRECT_UPLOAD',
-  /** 需要分片上传 */
-  UPLOAD_REQUIRED = 'UPLOAD_REQUIRED',
-}
-
 /** 文件上传检查响应 */
 export interface FileUploadCheckResponseVo {
   /** 检查结果类型 */
   resultType: FileUploadCheckResultType;
-  /** 资源id */
+  /** 文件上传会话ID */
+  sessionId: string | null;
+  /** 文件资源ID */
   resourceId: number | null;
-  sessionId?: string;
-  status: string;
+  /** 文件上传状态 */
+  status: FileUploadStatus;
+  /** 原始文件名 */
   originalName: string;
+  /** MIME 类型 */
   contentType: string;
+  /** 文件大小，单位字节 */
   fileSize: number;
+  /** 文件SHA256 */
   sha256: string;
+  /** 分片大小，单位字节 */
   chunkSize?: number;
+  /** 分片数量 */
   totalParts?: number;
+  /** 已上传分片序号列表 */
   uploadedParts: number[];
+  /** 过期时间 */
   expiresAt?: string;
 }
 
+/** 已完成的物理文件资源 */
+export interface FileResourceResponseVo {
+  /** 文件资源ID */
+  id: number;
+  /** 原始文件名 */
+  originalName: string;
+  /** MIME 类型 */
+  contentType: string;
+  /** 文件大小，单位字节 */
+  fileSize: number;
+  /** 上传用户 ID */
+  uploaderId: number;
+  /** 创建时间 */
+  createTime: string;
+}
+
 /** 文件分片上传响应 */
-export interface FileUploadPartResponse {
+export interface FileUploadPartResponseVo {
+  /** 上传会话ID */
   sessionId: string;
+  /** 分片序号 */
   partNumber: number;
+  /** 分片状态 */
   partStatus: string;
+  /** 分片大小 */
   partSize: number;
+  /** 分片ETag */
   etag?: string;
 }
 
 /** 文件上传进度响应 */
-export interface FileUploadProgressResponse {
+export interface FileUploadProgressResponseVo {
   /** 上传会话 ID */
   sessionId: string;
-  status: string;
+  /** 文件上传状态 */
+  status: FileUploadStatus;
+  /** 文件大小，单位字节 */
   fileSize: number;
+  /** 分片大小，单位字节 */
   chunkSize: number;
+  /** 分片数量 */
   totalParts: number;
+  /** 已上传分片序号列表 */
   uploadedSize: number;
+  /** 上传进度 */
   progress: number;
+  /** 已上传分片数量 */
   uploadedParts: number[];
+  /** 缺失分片序号列表 */
   missingParts: number[];
-  parts: FileUploadPartResponse[];
+  /** 已上传分片列表 */
+  parts: FileUploadPartResponseVo[];
+  /** 文件资源ID */
   resourceId: number | null;
+  /** 原始文件名 */
+  originalName: string;
+  /** 过期时间 */
   expiresAt?: string;
 }
 
@@ -70,42 +136,3 @@ export interface FileUploadProgressResponse {
 export interface FileUploadCompleteRequest {
   parts: never[];
 }
-
-/** 已完成的物理文件资源 */
-export interface FileResourceResponse {
-  id: number;
-  originalName: string;
-  contentType: string;
-  fileSize: number;
-  checksumAlgorithm: string;
-  checksum: string;
-  uploaderId: number;
-  resourceStatus: string;
-  createTime: string;
-}
-
-/** Manager 文件上传模式 */
-export type FileUploadMode = 'NEW_ENTRY' | 'NEW_VERSION';
-
-/** 将物理资源绑定到逻辑文件 */
-export interface BindFileResourceRequest {
-  fileResourceId: number;
-  uploadMode: FileUploadMode;
-  folderId?: number;
-  fileEntryId?: number;
-  fileName: string;
-  description?: string;
-  bindRequestId: string;
-}
-
-/** 文件绑定结果 */
-export interface FileEntryResponse {
-  id: number;
-  folderId: number;
-  fileName: string;
-  currentVersionId: number;
-  fileResourceId: number;
-}
-
-/** 分片上传进度回调 */
-export type FileChunkProgressHandler = (progress: number) => void;

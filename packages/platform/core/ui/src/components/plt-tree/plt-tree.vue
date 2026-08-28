@@ -1,5 +1,10 @@
 <template>
-  <vxe-tree ref="pltTreeRef" class="plt-tree" v-bind="treeOptions">
+  <vxe-tree
+    ref="pltTreeRef"
+    class="plt-tree"
+    v-bind="treeOptions"
+    @contextmenu="handleContextmenu"
+  >
     <template v-for="slotName in passthroughSlotNames" :key="slotName" #[slotName]="slotProps">
       <slot :name="slotName" v-bind="slotProps || {}"></slot>
     </template>
@@ -23,7 +28,14 @@ defineOptions({
   inheritAttrs: false,
 });
 
-const { pltTreeRef, treeOptions, hasIconSlot, hasEmptySlot, passthroughSlotNames } = pltTree();
+const {
+  pltTreeRef,
+  treeOptions,
+  handleContextmenu,
+  hasIconSlot,
+  hasEmptySlot,
+  passthroughSlotNames,
+} = pltTree();
 
 defineExpose({
   pltTreeRef,

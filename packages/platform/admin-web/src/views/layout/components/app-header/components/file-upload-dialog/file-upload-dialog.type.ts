@@ -1,4 +1,13 @@
-import type { ChunkUploadTask } from '@admin-web/composables/use-chunk-upload/use-chunk-upload';
+import type { ChunkUploadTask } from '@admin-web/stores/modules/upload-task/index.type';
+
+export enum FileUploadTabsName {
+  /** 正在上传 */
+  Uploading = 'Uploading',
+  /** 已完成 */
+  Completed = 'Completed',
+  /** 上传失败 */
+  Failed = 'Failed',
+}
 
 /** 文件上传弹窗属性 */
 export interface FileUploadDialogProps {

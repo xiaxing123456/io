@@ -4,7 +4,7 @@
       <div class="app-header-container-left"></div>
       <div class="app-header-container-middle"></div>
       <div class="app-header-container-right">
-        <plt-tooltip :content="uploadTooltip" placement="bottom" :always-show="true">
+        <plt-tooltip :content="uploadTooltip" placement="bottom" always-show>
           <el-button class="text-button" @click="openFileUploadDialog">
             <plt-icon class="icon" :svg="UploadSvg"></plt-icon>
           </el-button>
@@ -14,6 +14,7 @@
     </div>
     <app-header-tabs></app-header-tabs>
   </div>
+
   <file-upload-dialog v-model="fileUploadDialogVisible"></file-upload-dialog>
 </template>
 
@@ -22,8 +23,8 @@ import AppHeaderTabs from '@admin-web/views/layout/components/app-header/compone
 import FileUploadDialog from '@admin-web/views/layout/components/app-header/components/file-upload-dialog/file-upload-dialog.vue';
 import UserAvatarButton from '@admin-web/views/layout/components/app-header/components/user-avatar-button/user-avatar-button.vue';
 
-import { appHeader } from '@admin-web/views/layout/components/app-header/app-header';
 import UploadSvg from '@admin-web/assets/images/header/upload.svg?raw';
+import { appHeader } from '@admin-web/views/layout/components/app-header/app-header';
 
 const { fileUploadDialogVisible, uploadTooltip, openFileUploadDialog } = appHeader();
 </script>

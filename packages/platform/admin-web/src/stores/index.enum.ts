@@ -6,4 +6,6 @@ export enum PiniaName {
   UserAccess = 'user-access',
   /** 系统模块权限模块 */
   AppAccess = 'app-access',
+  /** 上传任务模块 */
+  UploadTask = 'upload-task',
 }

@@ -6,10 +6,6 @@ export enum ChunkUploadStatus {
   Hashing = 'hashing',
   /** 上传文件分片 */
   Uploading = 'uploading',
-  /** 完成上传 */
-  Completing = 'completing',
-  /** 绑定文件 */
-  Binding = 'binding',
   /** 上传成功 */
   Success = 'success',
   /** 上传失败 */
@@ -20,8 +16,16 @@ export enum ChunkUploadStatus {
 
 /** 上传任务结果 */
 export interface ChunkUploadResult {
+  /** 文件资源 ID */
   resourceId: number;
+  /** 原始文件名 */
+  originalName: string;
+  /** 文件大小，单位字节 */
+  fileSize: number;
 }
+
+/** 文件上传完成回调 */
+export type ChunkUploadCompleteHandler = (result: ChunkUploadResult) => void;
 
 /** 分片上传任务 */
 export interface ChunkUploadTask {
@@ -45,10 +49,24 @@ export interface ChunkUploadTask {
 
 /** 分片上传会话 */
 export interface UploadSession {
-  /** 分片上传会话 ID */
+  /** 上传会话 ID */
   sessionId: string;
   /** 分片大小 */
   chunkSize: number;
   /** 分片总数 */
   totalParts: number;
+}
+
+/** 上传任务模块 */
+export interface UploadTaskState {
+  /** 最大并发数量 */
+  maxConcurrency: number;
+  /** 计算 hash 时的块大小 */
+  hashChunkSize: number;
+  /** 最大重试次数 */
+  maxRetryCount: number;
+  /** 重试等待时间（毫秒） */
+  retryDelayMs: number;
+  /** 上传任务列表 */
+  tasks: ChunkUploadTask[];
 }

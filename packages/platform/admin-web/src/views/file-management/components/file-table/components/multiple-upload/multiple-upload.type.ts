@@ -1,5 +1,4 @@
 import type { FileFolderNodeVo } from '@admin-web/apis/file-management/index.type';
-import type { ChunkUploadTask } from '@admin-web/composables/use-chunk-upload/use-chunk-upload';
 
 /** 批量上传组件属性 */
 export interface MultipleUploadProps {
@@ -15,10 +14,9 @@ export interface MultipleUploadEmits {
   (event: 'callback'): void;
 }
 
-/** 批量上传任务 */
-export type MultipleUploadTask = ChunkUploadTask;
-
 export interface FileInfo {
+  /** 文件id */
+  id: string;
   /** 文件名 */
   fileName: string;
   /** 文件类型 */
@@ -27,4 +25,6 @@ export interface FileInfo {
   fileSize: string;
   /** 文件字节 */
   length: number;
+  /** 文件 */
+  file: File;
 }

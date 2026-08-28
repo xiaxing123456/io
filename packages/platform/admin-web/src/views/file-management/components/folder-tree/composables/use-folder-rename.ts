@@ -78,7 +78,7 @@ export const useFolderRename = () => {
 
   /** 启动文件夹重命名 */
   const startRename = (node: FileFolderNodeVo) => {
-    if (!node.canRename || renameSubmitting.value) return;
+    if (node.system || renameSubmitting.value) return;
 
     validateNameOnInput.cancel();
     renameSession += 1;

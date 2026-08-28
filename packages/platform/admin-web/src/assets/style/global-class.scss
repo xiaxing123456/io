@@ -14,7 +14,7 @@
   height: 100%;
   min-height: 0;
   overflow: hidden;
-  padding: 0 var(--plt-padding-s);
+  padding: 0 var(--plt-padding-s) var(--plt-padding-s);
 }
 
 .plt-header {

@@ -70,6 +70,7 @@ import { folderTree } from '@admin-web/views/file-management/components/folder-t
 
 const {
   treeRef,
+  selectNode,
   treeOptions,
   handleCurrentChange,
   handleNodeDragend,
@@ -88,6 +89,10 @@ const {
   handleRenameInput,
   submitRename,
 } = folderTree();
+
+defineExpose({
+  selectNode,
+});
 </script>
 
 <style lang="scss" scoped>

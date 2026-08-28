@@ -1,7 +1,9 @@
 import type {
+  AddFileEntryDto,
   CheckFileFolderNameDto,
   CreateFileFolderDto,
   DragFileFolderDto,
+  FileEntryVo,
   FileFolderNodeVo,
   RenameFileFolderDto,
   UpdateFileFolderDto,
@@ -45,4 +47,25 @@ export const updateFileFolder = (params: UpdateFileFolderDto): Vo => {
 /** 删除文件夹 */
 export const deleteFileFolder = (folderId: number): Vo => {
   return reqGet(`${baseUrl}/file-manager/folders/deleteFileFolder?folderId=${folderId}`);
+};
+
+// ======================== 文件实体 ========================
+
+/** 查询文件实体列表 */
+export const queryFileEntryList = (params: {
+  folderId: number;
+  param: QueryRequest;
+}): Vo<PageResult<FileEntryVo[]>> => {
+  return reqPost(
+    `${baseUrl}/file-manager/entries/query?folderId=${params.folderId}`,
+    params.param,
+    {
+      pltConfig: { cancelPrevious: true },
+    }
+  );
+};
+
+/** 添加文件实体 */
+export const addFileEntry = (params: AddFileEntryDto): Vo<FileEntryVo> => {
+  return reqPost(`${baseUrl}/file-manager/entries/addFileEntry`, params);
 };

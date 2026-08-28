@@ -11,6 +11,10 @@
     <template v-for="slotName in slotNames" :key="slotName" #[slotName]="slotProps">
       <slot :name="slotName" v-bind="slotProps || {}"></slot>
     </template>
+    <template #empty="slotProps">
+      <slot v-if="hasEmptySlot" name="empty" v-bind="slotProps || {}"></slot>
+      <plt-empty :width="200" :height="150"></plt-empty>
+    </template>
   </vxe-grid>
 </template>
 <script lang="ts" setup>
@@ -28,16 +32,6 @@ const props = defineProps({
     type: Boolean,
     default: true,
   },
-  // 斑马纹
-  stripe: {
-    type: Boolean,
-    default: true,
-  },
-  // 边框
-  border: {
-    type: Boolean,
-    default: true,
-  },
 });
 const emit = defineEmits<PltGridEmit>();
 
@@ -45,6 +39,7 @@ const {
   pltGridRef,
   getAttrs,
   slotNames,
+  hasEmptySlot,
   onCellClick,
   onCellDblclick,
   onCheckboxChange,

@@ -6,7 +6,7 @@
     @show="showDialog"
   >
     <div ref="dialogRef" class="plt-dialog-container">
-      <el-tabs v-model="activeName">
+      <el-tabs class="tabs-cover" v-model="activeName">
         <el-tab-pane label="角色信息" name="info">
           <el-form ref="formRef" label-position="top" :model="formData" :rules="rules">
             <el-form-item label="角色名称" prop="roleName">

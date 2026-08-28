@@ -8,7 +8,11 @@
   >
     <div ref="dialogRef" class="plt-dialog-container">
       <div class="plt-dialog-container_left">
-        <el-tabs v-model="activeName" class="permission-tabs" @tab-change="handleTabChange">
+        <el-tabs
+          class="tabs-cover permission-tabs"
+          v-model="activeName"
+          @tab-change="handleTabChange"
+        >
           <el-tab-pane
             :label="$t('admin-web.power_management.add_permission_dialog.role_tab')"
             name="role"

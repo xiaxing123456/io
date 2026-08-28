@@ -4,30 +4,31 @@
     title="文件上传"
     width="60%"
     :before-hide-method="handleClose"
-    @show="showDialog"
   >
     <div class="plt-dialog-container">
       <div class="plt-header">
         <!-- 上传文件 -->
         <el-upload
+          ref="uploadRef"
           action=""
           class="model-upload-dialog__upload"
           :multiple="true"
           :show-file-list="false"
           :auto-upload="false"
           :on-change="handleFileChange"
-        >
-          <el-button class="text-button" type="default">
-            <plt-icon class="icon-plt-icon-upload" color="#409eff" />
-            {{ $t('pimc-pcm.modelUpload.uploadFile') }}
-          </el-button>
-        </el-upload>
+        ></el-upload>
         <plt-action-button-area :actionButtonList="actionButtonList"> </plt-action-button-area>
       </div>
       <div class="plt-main">
         <plt-grid ref="pltGridRef" v-bind="pltGridOption"></plt-grid>
       </div>
     </div>
+    <template #footer>
+      <span class="dialog-footer flex-center">
+        <el-button @click="handleClose">取消</el-button>
+        <el-button type="primary" @click="handleSave">确定</el-button>
+      </span>
+    </template>
   </plt-dialog>
 </template>
 <script lang="ts" setup>
@@ -44,13 +45,15 @@ const props = withDefaults(defineProps<MultipleUploadProps>(), {
 
 const emits = defineEmits<MultipleUploadEmits>();
 
-const { pltGridRef, pltGridOption, handleClose, handleFileChange, actionButtonList } =
-  multipleUpload({
-    props,
-    emits,
-  });
-
-const showDialog = () => {};
+const {
+  uploadRef,
+  pltGridRef,
+  pltGridOption,
+  handleClose,
+  handleSave,
+  handleFileChange,
+  actionButtonList,
+} = multipleUpload({ props, emits });
 </script>
 
 <style lang="scss" scoped></style>

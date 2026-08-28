@@ -6,19 +6,29 @@ import type { PltGridAttrs, PltGridEmit, PltGridProps } from '../../types';
 import { useEvents } from './composables/use-events';
 
 export const pltGrid = (
-  props: Required<Pick<PltGridProps<unknown>, 'multipleChoice' | 'stripe' | 'border'>>,
+  props: Required<Pick<PltGridProps<unknown>, 'multipleChoice'>>,
   emit: PltGridEmit
 ) => {
   const attrs: PltGridAttrs = useAttrs();
   const slots = useSlots();
 
   const pltGridRef = ref<VxeTableMethods>();
-  const slotNames = computed(() => Object.keys(slots));
+  const slotNames = computed(() => Object.keys(slots).filter(slotName => slotName !== 'empty'));
   const events = useEvents(props, attrs, emit);
 
-  const defaultConfig = {
+  const defaultConfig: VxeGridProps = {
     showOverflow: true, // 默认溢出隐藏
+    height: '100%',
+    border: 'full',
+    stripe: true,
   };
+
+  /**
+   * 是否有空数据插槽
+   */
+  const hasEmptySlot = computed(() => {
+    return Boolean(slots.empty);
+  });
 
   const getAttrs = computed(() => {
     // 这些事件由 useEvents 统一接管，移除后再通过模板绑定，避免同一监听器触发两次。
@@ -34,11 +44,9 @@ export const pltGrid = (
       columns.unshift({ type: 'checkbox', title: '', width: 60, align: 'center' });
     }
 
-    const options: VxeGridProps<unknown> & Record<string, unknown> = {
+    const options: VxeGridProps = {
       ...defaultConfig,
       ...gridAttrs,
-      stripe: props.stripe,
-      border: props.border,
       columns,
       rowConfig: {
         isCurrent: true,
@@ -67,6 +75,7 @@ export const pltGrid = (
     pltGridRef,
     getAttrs,
     slotNames,
+    hasEmptySlot,
     ...events,
   };
 };

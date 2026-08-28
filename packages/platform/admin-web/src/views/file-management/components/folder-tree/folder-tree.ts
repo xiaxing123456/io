@@ -5,6 +5,7 @@ import { onMounted } from 'vue';
 export const folderTree = () => {
   const {
     treeRef,
+    selectNode,
     treeOptions,
     initTree,
     addFolderNode,
@@ -12,6 +13,7 @@ export const folderTree = () => {
     handleCurrentChange,
     handleNodeDragend,
   } = useTree();
+
   const {
     renameInputRef,
     editingNodeId,
@@ -31,8 +33,10 @@ export const folderTree = () => {
   onMounted(async () => {
     await initTree();
   });
+
   return {
     treeRef,
+    selectNode,
     treeOptions,
     handleCurrentChange,
     handleNodeDragend,

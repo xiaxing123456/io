@@ -1,4 +1,4 @@
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 
 export const fileManagement = () => {
   /** 主页面布局 */
@@ -7,7 +7,12 @@ export const fileManagement = () => {
     { key: 'content', slot: 'content' },
   ]);
 
+  const treeRef = ref();
+  const folderNode = computed(() => treeRef.value?.selectNode || null);
+
   return {
     layoutMainList,
+    treeRef,
+    folderNode,
   };
 };

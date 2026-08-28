@@ -4,7 +4,7 @@ import type { VxeTreeEvents, VxeTreeInstance } from 'vxe-pc-ui';
 
 import { dragFileFolder, getFileFolderList } from '@admin-web/apis/file-management';
 import { FolderDropType } from '@admin-web/apis/file-management/index.type';
-import { nextTick, ref, shallowRef } from 'vue';
+import { nextTick, ref } from 'vue';
 
 type FolderTreeExpose = {
   pltTreeRef: VxeTreeInstance<FileFolderNodeVo>;
@@ -13,7 +13,7 @@ type FolderTreeExpose = {
 export const useTree = () => {
   const treeRef = ref<FolderTreeExpose>();
   const selectNode = ref<FileFolderNodeVo | null>(null);
-  const treeOptions = shallowRef<PltTreeProps<FileFolderNodeVo>>({
+  const treeOptions = ref<PltTreeProps<FileFolderNodeVo>>({
     titleField: 'folderName',
     keyField: 'id',
     parentField: 'parentId',
@@ -91,7 +91,7 @@ export const useTree = () => {
     const currentNodeId = treeInstance.getCurrentNodeId();
     const parentNode = node.parentId
       ? treeInstance.getNodeById(String(node.parentId))
-      : treeInstance.getFullData().find(item => item.id !== node.id) ?? null;
+      : (treeInstance.getFullData().find(item => item.id !== node.id) ?? null);
     await treeInstance.remove(node);
     if (currentNodeId !== node.id && currentNodeId !== String(node.id)) return;
 
@@ -101,6 +101,7 @@ export const useTree = () => {
 
   /** 选中节点 */
   const handleCurrentChange = ({ node }: { node: FileFolderNodeVo }) => {
+    if (selectNode.value?.id === node.id) return;
     selectNode.value = node;
   };
 
@@ -111,6 +112,7 @@ export const useTree = () => {
 
   return {
     treeRef,
+    selectNode,
     treeOptions,
     initTree,
     addFolderNode,
