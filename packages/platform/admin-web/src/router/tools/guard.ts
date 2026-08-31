@@ -63,7 +63,6 @@ export const useRouteGuard = (router: Router, options?: UseRouteGuardOptions): R
 
   const checkAuth = async (to: RouteLocationNormalized) => {
     const userAccess = userAccessStore();
-    console.log('checkAuth', userAccess.menuNameMaps, to);
     if (to.name)
       try {
         const { data } = await menuCanAccess(to.name as string);
@@ -135,7 +134,14 @@ export const useRouteGuard = (router: Router, options?: UseRouteGuardOptions): R
 
   // 默认解析守卫
   const $_beforeResolve: NavigationGuardWithThis<undefined> = async to => {
-    if (isExamineIgnorePath(to)) return true;
+    console.log('$_beforeResolve', to);
+    if (isExamineIgnorePath(to)) {
+      const userAccess = userAccessStore();
+      userAccess.setMenuPermissionStatus({
+        accessible: true,
+      });
+      return true;
+    }
 
     // 检测权限
     checkAuth(to);
