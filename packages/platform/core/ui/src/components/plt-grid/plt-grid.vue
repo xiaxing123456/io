@@ -47,7 +47,7 @@ const {
 } = pltGrid(props, emit);
 
 defineExpose({
-  pltGridRef,
+  $plt: pltGridRef,
 });
 </script>
 

@@ -84,13 +84,19 @@
   <el-upload
     ref="uploadRef"
     class="plt-image-cropper__uploader"
+    :style="{ '--plt-image-cropper-size': `${safeSize}px` }"
     action="#"
     :show-file-list="false"
     :auto-upload="false"
     :accept="imgTypes.join(',')"
     :on-change="handleInitialFileChange"
   >
-    <img v-if="previewUrl" class="plt-image-cropper__preview" :src="previewUrl" :alt="t('previewAlt')" />
+    <img
+      v-if="previewUrl"
+      class="plt-image-cropper__preview"
+      :src="previewUrl"
+      :alt="t('previewAlt')"
+    />
     <div v-else class="plt-image-cropper__placeholder">
       <el-icon class="plt-image-cropper__upload-icon"><Plus /></el-icon>
       <span>{{ t('select') }}</span>
@@ -99,11 +105,11 @@
 </template>
 
 <script lang="ts" setup>
+import type { UploadFile, UploadInstance } from 'element-plus';
 import type {
   PltImageCropperProps,
   PltImageCropperResult,
 } from '../../types/plt-image-cropper/plt-image-cropper';
-import type { UploadFile, UploadInstance } from 'element-plus';
 
 import { Plus, RefreshRight, ZoomIn, ZoomOut } from '@element-plus/icons-vue';
 import Cropper from 'cropperjs';
@@ -120,12 +126,14 @@ defineOptions({
  * 对外属性：
  * - modelValue：当前图片地址，确认裁剪后组件会将其更新为 data URL；
  * - imgTypes：文件选择器和运行时校验共同使用的 MIME 类型白名单；
- * - aspectRatio：裁剪框宽高比，头像默认使用 1:1。
+ * - aspectRatio：裁剪框宽高比，头像默认使用 1:1；
+ * - size：页面上传预览区域的边长，单位为像素。
  */
 const props = withDefaults(defineProps<PltImageCropperProps>(), {
   modelValue: '',
   imgTypes: () => ['image/jpeg', 'image/png'],
   aspectRatio: 1,
+  size: 178,
 });
 
 const t = (key: string, params: Record<string, unknown> = {}) =>
@@ -163,6 +171,12 @@ const cropping = ref(false);
 const safeAspectRatio = computed(() =>
   Number.isFinite(props.aspectRatio) && props.aspectRatio > 0 ? props.aspectRatio : 1
 );
+
+/** 防御无效尺寸：非有限数值或非正数回退为默认预览边长。 */
+const safeSize = computed(() => {
+  console.log(props.size);
+  return Number.isFinite(props.size) && props.size > 0 ? props.size : 178;
+});
 
 /** 当前 Cropper 实例。弹窗每次打开创建、关闭销毁。 */
 let cropper: Cropper | undefined;
@@ -347,11 +361,7 @@ const getOutputFileName = (file: File, outputType: string) => {
  */
 const canvasToBlob = (canvas: HTMLCanvasElement, type: string) =>
   new Promise<Blob>((resolve, reject) => {
-    canvas.toBlob(
-      blob => (blob ? resolve(blob) : reject(new Error(t('cropFailed')))),
-      type,
-      0.92
-    );
+    canvas.toBlob(blob => (blob ? resolve(blob) : reject(new Error(t('cropFailed')))), type, 0.92);
   });
 
 /**
@@ -481,8 +491,8 @@ onBeforeUnmount(() => {
 
     :deep(.el-upload) {
       position: relative;
-      width: 178px;
-      height: 178px;
+      width: var(--plt-image-cropper-size);
+      height: var(--plt-image-cropper-size);
       overflow: hidden;
       border: 1px dashed var(--plt-color-border);
       border-radius: var(--plt-radius-s);

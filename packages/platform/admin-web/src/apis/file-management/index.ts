@@ -2,6 +2,7 @@ import type {
   AddFileEntryDto,
   CheckFileFolderNameDto,
   CreateFileFolderDto,
+  DeleteFileEntryDto,
   DragFileFolderDto,
   FileEntryVo,
   FileFolderNodeVo,
@@ -68,4 +69,9 @@ export const queryFileEntryList = (params: {
 /** 添加文件实体 */
 export const addFileEntry = (params: AddFileEntryDto): Vo<FileEntryVo> => {
   return reqPost(`${baseUrl}/file-manager/entries/addFileEntry`, params);
+};
+
+/** 删除文件实体 */
+export const deleteFileEntry = (params: DeleteFileEntryDto): Vo<FileEntryVo> => {
+  return reqPost(`${baseUrl}/file-manager/entries/deleteFileEntry`, params);
 };

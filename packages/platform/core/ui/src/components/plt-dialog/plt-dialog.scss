@@ -46,8 +46,7 @@
     .vxe-modal--body {
       .vxe-modal--content {
         padding: 0 var(--plt-padding-s);
-        overflow: auto;
-        overflow-x: hidden;
+        overflow: hidden;
         display: flex;
         flex-direction: column;
       }

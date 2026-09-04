@@ -10,11 +10,19 @@ export const fileTable = ({ props }: { props: FileTableProps }) => {
   const pltMainRef = ref();
   const folderNode = ref<FileFolderNodeVo>();
 
-  const { pltGridRef, selectedList, pltGridOption, pagination, initGrid, handlePageChange } =
-    useGrid({ pltMainRef, folderNode });
+  const {
+    pltGridRef,
+    selectedList,
+    pltGridOption,
+    pagination,
+    initGrid,
+    handleSelectChange,
+    handlePageChange,
+  } = useGrid({ pltMainRef, folderNode });
   const { actionButtonList, multipleUploadDialogInfo, handleMultipleUploadDialogClose } = useBtn({
     props,
     folderNode,
+    selectedList,
     initGrid,
   });
 
@@ -37,6 +45,7 @@ export const fileTable = ({ props }: { props: FileTableProps }) => {
     selectedList,
     pltGridOption,
     pagination,
+    handleSelectChange,
     handlePageChange,
 
     actionButtonList,

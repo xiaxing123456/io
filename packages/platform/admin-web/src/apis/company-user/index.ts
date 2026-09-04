@@ -23,12 +23,20 @@ export const getUserInfoByUserId = (id: number): Vo<SysUserDetailsVo> => {
 
 /** 查询账户是否已注册 */
 export const accountNameRepeat = (params: { accountName: string; userId?: number }) => {
-  return reqGet(`${baseUrl}/sys/user/accountNameRepeat`, params);
+  return reqGet(`${baseUrl}/sys/user/accountNameRepeat`, params, {
+    pltConfig: {
+      hideToast: true,
+    },
+  });
 };
 
 /** 查询用户邮箱是否已注册 */
-export const emailRepeat = (params: { email: string; userId?: number }) => {
-  return reqGet(`${baseUrl}/sys/user/emailRepeat`, params);
+export const emailRepeat = (params: { email: string; userId?: number }): Vo => {
+  return reqGet(`${baseUrl}/sys/user/emailRepeat`, params, {
+    pltConfig: {
+      hideToast: true,
+    },
+  });
 };
 
 /** 新增系统用户 */

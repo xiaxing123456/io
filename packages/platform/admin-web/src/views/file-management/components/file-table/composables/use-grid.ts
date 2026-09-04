@@ -52,6 +52,8 @@ export const useGrid = ({
     useApi(
       async (folderId: number) => {
         try {
+          selectedList.value = [];
+          pltGridRef.value.$plt.clearCurrentRow();
           const params = {
             folderId,
             param: {
@@ -72,6 +74,10 @@ export const useGrid = ({
     100
   );
 
+  const handleSelectChange = ({ rows }: { rows: FileEntryVo[] }) => {
+    selectedList.value = rows;
+  };
+
   const handlePageChange = ({ currentPage, pageSize }: VxePagerDefines.PageChangeEventParams) => {
     pagination.page = currentPage;
     pagination.pageSize = pageSize;
@@ -84,6 +90,7 @@ export const useGrid = ({
     pltGridOption,
     pagination,
     initGrid,
+    handleSelectChange,
     handlePageChange,
   };
 };

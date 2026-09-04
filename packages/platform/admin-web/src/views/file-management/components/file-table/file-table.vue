@@ -4,7 +4,7 @@
       <plt-action-button-area :actionButtonList="actionButtonList"> </plt-action-button-area>
     </div>
     <div class="plt-main" ref="pltMainRef">
-      <plt-grid ref="pltGridRef" v-bind="pltGridOption">
+      <plt-grid ref="pltGridRef" v-bind="pltGridOption" @select-row="handleSelectChange">
         <template #fullName="{ row }">
           <span class="file-name">
             <plt-icon :svg="getFileSvgIcon(row.fileType)"></plt-icon>
@@ -50,6 +50,7 @@ const {
   pagination,
   selectedList,
   pltGridOption,
+  handleSelectChange,
   handlePageChange,
 
   actionButtonList,

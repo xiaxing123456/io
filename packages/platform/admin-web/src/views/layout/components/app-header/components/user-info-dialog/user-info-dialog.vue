@@ -6,18 +6,18 @@
     :before-hide-method="handleClose"
     @show="showDialog"
   >
-    <div ref="dialogRef" class="plt-container">
-      <el-form ref="formRef" :model="formData" label-position="top">
+    <div ref="dialogRef" class="plt-dialog-container">
+      <el-form ref="formRef" :model="formData" label-position="top" :rules="rules">
         <el-form-item label="用户头像">
-          <plt-image-cropper @crop="callbackAvatarUpload"></plt-image-cropper>
+          <plt-image-cropper :size="100" @crop="callbackAvatarUpload"></plt-image-cropper>
         </el-form-item>
-        <el-form-item label="账户">
+        <el-form-item label="账户" prop="accountName">
           <el-input v-model="formData.accountName" maxlength="22"></el-input>
         </el-form-item>
-        <el-form-item label="姓名">
-          <el-input v-model="formData.username" maxlength="50"></el-input>
+        <el-form-item label="姓名" prop="nickname">
+          <el-input v-model="formData.nickname" maxlength="50"></el-input>
         </el-form-item>
-        <el-form-item label="邮箱">
+        <el-form-item label="邮箱" prop="email">
           <el-input v-model="formData.email" maxlength="50"></el-input>
         </el-form-item>
         <el-form-item label="电话">
@@ -43,6 +43,7 @@
 <script lang="ts" setup>
 import type { PltImageCropperResult } from '@io-platform/core-ui/src';
 
+import { accountNameRepeat, emailRepeat } from '@admin-web/apis/company-user';
 import { updateProfileInfo } from '@admin-web/apis/users';
 import { useApi } from '@admin-web/composables/use-api';
 import { t } from '@admin-web/i18n';
@@ -61,16 +62,57 @@ const dialogRef = ref();
 const formRef = ref();
 const formData = reactive({
   accountName: '',
-  username: '',
+  nickname: '',
   phone: '',
   description: '',
   email: '',
 });
+
+/** 验证账户名称 */
+const validateName = async (_rule: any, value: string, callback: any) => {
+  try {
+    const params: { accountName: string; userId?: number } = {
+      accountName: value.trim(),
+      userId: props.userId,
+    };
+    const { data } = await accountNameRepeat(params);
+    callback(data ? new Error('账户名称已存在') : undefined);
+  } catch (error: any) {
+    callback(new Error(error?.data?.message || '账户名称已存在'));
+  }
+};
+
+/** 验证邮箱重复名称 */
+const validateEmailRepeat = async (_rule: any, value: string, callback: any) => {
+  try {
+    const params: { email: string; userId?: number } = {
+      email: value.trim(),
+      userId: props.userId,
+    };
+    const { data } = await emailRepeat(params);
+    callback(data ? new Error('邮箱已存在') : undefined);
+  } catch (error: any) {
+    callback(new Error(error?.data?.message || '邮箱已存在'));
+  }
+};
+
+const rules = reactive({
+  accountName: [
+    { required: true, message: '请输入账户名称', trigger: 'blur' },
+    { asyncValidator: validateName, trigger: 'blur' },
+  ],
+  nickname: [{ required: true, message: '请输入姓名', trigger: 'blur' }],
+  email: [
+    { required: true, message: '请输入邮箱', trigger: 'blur' },
+    { asyncValidator: validateEmailRepeat, trigger: 'blur' },
+  ],
+});
+
 const avatarFile = ref();
 const initDialog = useApi(async () => {
   try {
     if (!userAccess.userInfo) return;
-    formData.username = userAccess.userInfo?.nickname;
+    formData.nickname = userAccess.userInfo?.nickname;
     formData.accountName = userAccess.userInfo?.accountName;
     formData.phone = userAccess.userInfo?.phone;
     formData.description = userAccess.userInfo?.description;
@@ -90,9 +132,11 @@ const handleClose = () => {
 
 const handleSubmit = useApi(async () => {
   try {
+    await formRef.value.validate();
     const params = {
       accountName: formData.accountName,
-      nickname: formData.username,
+      nickname: formData.nickname,
+      email: formData.email,
       phone: formData.phone,
       description: formData.description,
     };

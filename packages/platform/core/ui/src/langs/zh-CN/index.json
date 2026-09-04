@@ -6,6 +6,10 @@
       "placeholder": "请输入",
       "search": "搜索"
     },
+    "mobileContainer": {
+      "collapse": "收起",
+      "expand": "展开"
+    },
     "empty": {
       "description": "暂无数据"
     },
@@ -25,6 +29,37 @@
       "typeUnsupported": "仅支持 {types} 格式的图片",
       "cropFailed": "图片裁剪失败，请重试",
       "selectFirst": "请先选择需要裁剪的图片"
+    },
+    "markdownEditor": {
+      "editor": "编辑",
+      "preview": "预览",
+      "placeholder": "请输入 Markdown 内容",
+      "empty": "暂无预览内容",
+      "insert": {
+        "heading": "标题",
+        "bold": "粗体文本",
+        "italic": "斜体文本",
+        "strike": "删除线文本",
+        "blockquote": "引用内容",
+        "listItem": "列表项",
+        "code": "代码",
+        "link": "链接文本"
+      },
+      "toolbar": {
+        "heading1": "一级标题",
+        "heading2": "二级标题",
+        "heading3": "三级标题",
+        "bold": "粗体",
+        "italic": "斜体",
+        "strike": "删除线",
+        "blockquote": "引用",
+        "unorderedList": "无序列表",
+        "orderedList": "有序列表",
+        "inlineCode": "行内代码",
+        "codeBlock": "代码块",
+        "link": "链接",
+        "horizontalRule": "分隔线"
+      }
     }
   }
 }

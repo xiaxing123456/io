@@ -40,4 +40,10 @@ export const managementRouters: RouteRecordRaw[] = [
     component: viewComponent.FileManagement,
     meta: { title: '文件管理', [RouteMetaCustomizeOpsKey.Name]: customizeOps },
   },
+  {
+    path: '/release-resources',
+    name: 'release-resources',
+    component: viewComponent.ReleaseResources,
+    meta: { title: '发布的资源', [RouteMetaCustomizeOpsKey.Name]: customizeOps },
+  },
 ];

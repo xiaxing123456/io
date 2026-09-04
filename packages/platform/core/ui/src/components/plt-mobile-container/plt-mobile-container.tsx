@@ -1,3 +1,11 @@
+import type {
+  PaneData,
+  SplitpanesReadyPayload,
+  SplitpanesResizePayload,
+  SplitpanesResizedPayload,
+} from 'splitpanes';
+import { Pane, Splitpanes } from 'splitpanes';
+import 'splitpanes/dist/splitpanes.css';
 import {
   computed,
   defineComponent,
@@ -9,13 +17,6 @@ import {
   watch,
   type PropType,
 } from 'vue';
-import { Pane, Splitpanes } from 'splitpanes';
-import type {
-  PaneData,
-  SplitpanesReadyPayload,
-  SplitpanesResizePayload,
-  SplitpanesResizedPayload,
-} from 'splitpanes';
 import type {
   PltMobileContainerOrientation,
   PltMobileContainerPaneConfig,
@@ -26,7 +27,6 @@ import type {
   PltMobileContainerSize,
   PltMobileContainerSlotScope,
 } from '../../types/plt-mobile-container/plt-mobile-container';
-import 'splitpanes/dist/splitpanes.css';
 import './plt-mobile-container.scss';
 
 const DEFAULT_LEFT_SIZE_PERCENT = 30;
@@ -128,9 +128,7 @@ const distributePercent = (
       if (flex <= 0) return;
 
       const capacity =
-        direction === 'grow'
-          ? config.maxSize - sizes[index]
-          : sizes[index] - config.minSize;
+        direction === 'grow' ? config.maxSize - sizes[index] : sizes[index] - config.minSize;
 
       if (capacity <= PERCENT_PRECISION) return;
 
@@ -488,7 +486,9 @@ export default defineComponent({
       }
 
       const paneSlot = pane.config.slot ? this.$slots[pane.config.slot] : undefined;
-      return paneSlot?.(scope) ?? this.$slots[`pane-${index}`]?.(scope) ?? this.$slots.default?.(scope);
+      return (
+        paneSlot?.(scope) ?? this.$slots[`pane-${index}`]?.(scope) ?? this.$slots.default?.(scope)
+      );
     };
 
     const panes = this.resolvedPanes.map((pane, index) => {

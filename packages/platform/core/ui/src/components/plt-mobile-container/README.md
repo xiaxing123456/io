@@ -8,11 +8,7 @@
 
 ```vue
 <template>
-  <plt-mobile-container
-    :data="panes"
-    orientation="row"
-    @size-change="handleSizeChange"
-  >
+  <plt-mobile-container :data="panes" orientation="row" @size-change="handleSizeChange">
     <template #config>
       <div class="panel">配置区</div>
     </template>
@@ -114,35 +110,35 @@ const panes = [
 
 ## Props
 
-| 属性 | 说明 | 类型 | 默认值 |
-| --- | --- | --- | --- |
-| `data` | 面板配置数组；传入后按数组渲染任意数量面板 | `PltMobileContainerPaneConfig[]` | `undefined` |
-| `orientation` | 布局方向，`row` 为左右分栏，`column` 为上下分栏 | `'row' \| 'column'` | 根据 `horizontal` 兼容推导 |
-| `splitpanesClass` | 透传给 `Splitpanes` 的类名 | `string \| object \| array` | `undefined` |
-| `splitpanesStyle` | 透传给 `Splitpanes` 的样式 | `string \| object \| array` | `undefined` |
-| `rtl` | 是否使用 RTL 方向 | `boolean` | `false` |
-| `firstSplitter` | 是否展示首个分割条 | `boolean` | `false` |
-| `horizontal` | 兼容旧 API；`true` 等价于 `orientation="column"` | `boolean` | `false` |
-| `pushOtherPanes` | 是否在拖拽时推动其他面板 | `boolean` | `false` |
-| `dblClickSplitter` | 是否允许双击分割条最大化面板 | `boolean` | `false` |
-| `leftDefaultWidth` | 兼容两栏模式：左侧默认宽度 | `number` | `400` |
-| `leftMinWidth` | 兼容两栏模式：左侧最小宽度 | `number` | `80` |
-| `rightMinWidth` | 兼容两栏模式：右侧最小宽度 | `number` | `320` |
+| 属性               | 说明                                             | 类型                             | 默认值                     |
+| ------------------ | ------------------------------------------------ | -------------------------------- | -------------------------- |
+| `data`             | 面板配置数组；传入后按数组渲染任意数量面板       | `PltMobileContainerPaneConfig[]` | `undefined`                |
+| `orientation`      | 布局方向，`row` 为左右分栏，`column` 为上下分栏  | `'row' \| 'column'`              | 根据 `horizontal` 兼容推导 |
+| `splitpanesClass`  | 透传给 `Splitpanes` 的类名                       | `string \| object \| array`      | `undefined`                |
+| `splitpanesStyle`  | 透传给 `Splitpanes` 的样式                       | `string \| object \| array`      | `undefined`                |
+| `rtl`              | 是否使用 RTL 方向                                | `boolean`                        | `false`                    |
+| `firstSplitter`    | 是否展示首个分割条                               | `boolean`                        | `false`                    |
+| `horizontal`       | 兼容旧 API；`true` 等价于 `orientation="column"` | `boolean`                        | `false`                    |
+| `pushOtherPanes`   | 是否在拖拽时推动其他面板                         | `boolean`                        | `false`                    |
+| `dblClickSplitter` | 是否允许双击分割条最大化面板                     | `boolean`                        | `false`                    |
+| `leftDefaultWidth` | 兼容两栏模式：左侧默认宽度                       | `number`                         | `400`                      |
+| `leftMinWidth`     | 兼容两栏模式：左侧最小宽度                       | `number`                         | `80`                       |
+| `rightMinWidth`    | 兼容两栏模式：右侧最小宽度                       | `number`                         | `320`                      |
 
 ## Pane Data
 
-| 字段 | 说明 | 类型 |
-| --- | --- | --- |
-| `key` | 面板唯一标识 | `string \| number` |
-| `slot` | 面板对应的命名插槽 | `string` |
-| `width` | 主轴默认尺寸；`row` 中表示宽度，`column` 中表示高度 | `number \| string` |
-| `minWidth` | 主轴最小尺寸 | `number \| string` |
-| `maxWidth` | 主轴最大尺寸 | `number \| string` |
-| `flex` | 剩余空间分配权重，优先级低于 `width` | `number` |
-| `class` | 面板类名 | `unknown` |
-| `style` | 面板样式 | `unknown` |
-| `attrs` | 透传到 `Pane` 的属性 | `Record<string, unknown>` |
-| `data` | 用户自定义数据，会传给作用域插槽和事件 | `unknown` |
+| 字段       | 说明                                                | 类型                      |
+| ---------- | --------------------------------------------------- | ------------------------- |
+| `key`      | 面板唯一标识                                        | `string \| number`        |
+| `slot`     | 面板对应的命名插槽                                  | `string`                  |
+| `width`    | 主轴默认尺寸；`row` 中表示宽度，`column` 中表示高度 | `number \| string`        |
+| `minWidth` | 主轴最小尺寸                                        | `number \| string`        |
+| `maxWidth` | 主轴最大尺寸                                        | `number \| string`        |
+| `flex`     | 剩余空间分配权重，优先级低于 `width`                | `number`                  |
+| `class`    | 面板类名                                            | `unknown`                 |
+| `style`    | 面板样式                                            | `unknown`                 |
+| `attrs`    | 透传到 `Pane` 的属性                                | `Record<string, unknown>` |
+| `data`     | 用户自定义数据，会传给作用域插槽和事件              | `unknown`                 |
 
 尺寸规则：
 
@@ -155,21 +151,21 @@ const panes = [
 
 ## Slots
 
-| 插槽 | 说明 |
-| --- | --- |
-| `pane.slot` | `data` 中配置的命名插槽 |
-| `pane-${index}` | 未配置 `slot` 时可按索引提供插槽，如 `pane-0` |
-| `default` | 作用域默认插槽，参数为 `{ pane, index, size, data }` |
-| `left` | 兼容两栏模式：左侧区域 |
-| `preview` | 兼容两栏模式：右侧预览区域 |
-| `right` | 兼容两栏模式：`preview` 的兜底 |
+| 插槽            | 说明                                                 |
+| --------------- | ---------------------------------------------------- |
+| `pane.slot`     | `data` 中配置的命名插槽                              |
+| `pane-${index}` | 未配置 `slot` 时可按索引提供插槽，如 `pane-0`        |
+| `default`       | 作用域默认插槽，参数为 `{ pane, index, size, data }` |
+| `left`          | 兼容两栏模式：左侧区域                               |
+| `preview`       | 兼容两栏模式：右侧预览区域                           |
+| `right`         | 兼容两栏模式：`preview` 的兜底                       |
 
 ## Events
 
-| 事件 | 说明 |
-| --- | --- |
-| `resize` | 分割条拖拽过程中触发 |
-| `resized` | 分割条拖拽结束后触发 |
+| 事件          | 说明                                     |
+| ------------- | ---------------------------------------- |
+| `resize`      | 分割条拖拽过程中触发                     |
+| `resized`     | 分割条拖拽结束后触发                     |
 | `size-change` | `resized` 的语义化别名，适合保存最终尺寸 |
 
 事件会保留 `splitpanes` 原始字段，并额外包含：

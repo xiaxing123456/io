@@ -6,6 +6,10 @@
       "placeholder": "Please enter",
       "search": "Search"
     },
+    "mobileContainer": {
+      "collapse": "Collapse",
+      "expand": "Expand"
+    },
     "empty": {
       "description": "No data"
     },
@@ -25,6 +29,37 @@
       "typeUnsupported": "Only {types} image formats are supported",
       "cropFailed": "The image could not be cropped. Please try again.",
       "selectFirst": "Please select an image to crop first"
+    },
+    "markdownEditor": {
+      "editor": "Editor",
+      "preview": "Preview",
+      "placeholder": "Enter Markdown content",
+      "empty": "No preview content",
+      "insert": {
+        "heading": "Heading",
+        "bold": "bold text",
+        "italic": "italic text",
+        "strike": "strikethrough text",
+        "blockquote": "Quote",
+        "listItem": "List item",
+        "code": "code",
+        "link": "link text"
+      },
+      "toolbar": {
+        "heading1": "Heading 1",
+        "heading2": "Heading 2",
+        "heading3": "Heading 3",
+        "bold": "Bold",
+        "italic": "Italic",
+        "strike": "Strikethrough",
+        "blockquote": "Blockquote",
+        "unorderedList": "Unordered list",
+        "orderedList": "Ordered list",
+        "inlineCode": "Inline code",
+        "codeBlock": "Code block",
+        "link": "Link",
+        "horizontalRule": "Horizontal rule"
+      }
     }
   }
 }

@@ -107,8 +107,8 @@ const validateName = async (_rule: any, value: string, callback: any) => {
     props.type === DialogTypeEnum.Edit && (params.userId = props.res?.id);
     const { data } = await accountNameRepeat(params);
     callback(data ? new Error('账户名称已存在') : undefined);
-  } catch (error) {
-    callback(new Error('账户名称已存在'));
+  } catch (error: any) {
+    callback(new Error(error?.data?.message || '账户名称已存在'));
   }
 };
 
@@ -121,8 +121,8 @@ const validateEmailRepeat = async (_rule: any, value: string, callback: any) => 
     props.type === DialogTypeEnum.Edit && (params.userId = props.res?.id);
     const { data } = await emailRepeat(params);
     callback(data ? new Error('邮箱已存在') : undefined);
-  } catch (error) {
-    callback(new Error('邮箱已存在'));
+  } catch (error: any) {
+    callback(new Error(error?.data?.message || '邮箱已存在'));
   }
 };
 

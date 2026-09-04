@@ -117,3 +117,8 @@ export interface AddFileEntryDto {
   /** 文件类型 */
   fileType: string;
 }
+
+/** 删除文件参数 */
+export interface DeleteFileEntryDto {
+  ids: number[];
+}

@@ -28,6 +28,7 @@
               </div>
               <plt-icon class="icon-plt-rig_Light"></plt-icon>
             </div>
+            <!-- 用户偏好 -->
             <div class="user-preference" @click.stop>
               <div class="user-preference__content">
                 <span class="user-preference__title">深色模式</span>
@@ -35,6 +36,10 @@
               </div>
               <el-switch v-model="isDarkTheme" aria-label="切换深色模式"></el-switch>
             </div>
+          </div>
+          <!-- 平台 服务工具 -->
+          <div class="admin-service-tools">
+            <div class="admin-service-tools__item logout" @click="triggerLogout">退出登录</div>
           </div>
         </el-dropdown-menu>
       </template>
@@ -53,6 +58,9 @@ import UserInfoDialog from '@admin-web/views/layout/components/app-header/compon
 import { appAccessStore } from '@admin-web/stores/modules/app-access';
 import { userAccessStore } from '@admin-web/stores/modules/user-access';
 import { computed, ref } from 'vue';
+import { useRouter } from 'vue-router';
+
+const router = useRouter();
 
 const appAccess = appAccessStore();
 const userAccess = userAccessStore();
@@ -73,6 +81,12 @@ const userInfoDialog = ref({
 /** 打开用户信息弹窗 */
 const openUserInfoDialog = () => {
   userInfoDialog.value.isShow = true;
+};
+
+const triggerLogout = async () => {
+  console.log('logout');
+  await userAccess.logoutServer();
+  router.push('/login');
 };
 </script>
 
@@ -132,6 +146,7 @@ const openUserInfoDialog = () => {
 
   .user-preference {
     justify-content: space-between;
+    border-bottom: 1px solid var(--plt-color-border-light);
     gap: var(--plt-margin-l);
 
     &__content {
@@ -150,6 +165,22 @@ const openUserInfoDialog = () => {
       color: var(--plt-color-text-secondary);
       font-size: var(--plt-font-size-xxs);
     }
+  }
+}
+
+.admin-service-tools {
+  border-bottom: 1px solid var(--plt-color-border-light);
+  .admin-service-tools__item {
+    height: 42px;
+    font-size: var(--plt-font-size-xs);
+    display: flex;
+    align-items: center;
+    padding: var(--plt-padding-m);
+    cursor: pointer;
+  }
+  .admin-service-tools__item:hover {
+    color: var(--plt-color-primary);
+    background-color: var(--plt-color-hover);
   }
 }
 

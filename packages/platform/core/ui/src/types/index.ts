@@ -5,6 +5,7 @@ export type * from './plt-grid/plt-grid';
 export type * from './plt-image-cropper/plt-image-cropper';
 export type * from './plt-loading/plt-loading';
 export type * from './plt-mobile-container/plt-mobile-container';
+export type * from './plt-markdown-editor/plt-markdown-editor';
 export type * from './plt-pagination/plt-pagination';
 export type * from './plt-select/plt-select';
 export type * from './plt-search-button/plt-search-button';

@@ -18,6 +18,11 @@ export const login = async (params: LoginDto): Vo<LoginVo> => {
   });
 };
 
+/** 退出登录 */
+export const logout = () => {
+  return reqPost(`${baseUrl}/user/logout`);
+};
+
 /** 更新用户信息资料 */
 export const getProfileInfo = (): Vo<SysUserInfo> => {
   return reqGet(`${baseUrl}/user/getProfileInfo`);

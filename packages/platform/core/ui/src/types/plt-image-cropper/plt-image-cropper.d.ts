@@ -5,6 +5,8 @@ export interface PltImageCropperProps {
   imgTypes?: string[];
   /** 裁剪区域宽高比，默认 1 */
   aspectRatio?: number;
+  /** 上传预览区域的边长，单位为像素，默认 178 */
+  size?: number;
 }
 
 export interface PltImageCropperResult {

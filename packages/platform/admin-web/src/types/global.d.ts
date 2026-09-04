@@ -29,6 +29,10 @@ declare global {
     limit: number;
   }
 
+  interface ErrorResult {
+    data: AnyObj;
+  }
+
   /** 查询参数 */
   interface QueryRequest {
     start: number;

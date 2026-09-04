@@ -1,8 +1,4 @@
-import type {
-  PaneData,
-  SplitpanesResizePayload,
-  SplitpanesResizedPayload,
-} from 'splitpanes';
+import type { PaneData, SplitpanesResizePayload, SplitpanesResizedPayload } from 'splitpanes';
 
 export type PltMobileContainerOrientation = 'row' | 'column';
 export type PltMobileContainerSize = number | string;

@@ -8,7 +8,7 @@ import {
 
 import { generateImageFileUrl } from '@admin-web/apis/file';
 import { currentUserMenu } from '@admin-web/apis/sys-menu';
-import { getProfileInfo, login } from '@admin-web/apis/users';
+import { getProfileInfo, login, logout } from '@admin-web/apis/users';
 import { MenuStatus } from '@admin-web/enums/global.enum';
 import { PiniaName } from '@admin-web/stores/index.enum';
 import { updateTreeNodeForTree } from '@io-platform/core-common';
@@ -76,6 +76,16 @@ export const userAccessStore = defineStore(PiniaName.UserAccess, {
         this.setToken({ accessToken: data.token });
         await this.updateUserInfo();
         await this.updateUserMenu();
+      } catch (error) {
+        logger.log(error);
+      }
+    },
+    /** 登出服务 */
+    async logoutServer() {
+      try {
+        await logout();
+        this.clearToken();
+        this.clearInfo();
       } catch (error) {
         logger.log(error);
       }

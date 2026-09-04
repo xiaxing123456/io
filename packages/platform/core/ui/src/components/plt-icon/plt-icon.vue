@@ -157,8 +157,8 @@ export default defineComponent({
 :deep(svg),
 .font-svg {
   display: inline-block;
-  width: var(--plt-icon-svg-size);
-  height: var(--plt-icon-svg-size);
+  width: var(--plt-icon-svg-size, 1em);
+  height: var(--plt-icon-svg-size, 1em);
   vertical-align: baseline !important;
   margin-right: var(--plt-margin-s);
 }

@@ -5,6 +5,7 @@ import PltEmpty from './plt-empty/plt-empty.vue';
 import PltGrid from './plt-grid/plt-grid.vue';
 import PltIcon from './plt-icon/plt-icon.vue';
 import PltImageCropper from './plt-image-cropper/plt-image-cropper.vue';
+import PltMarkdownEditor from './plt-markdown-editor/plt-markdown-editor.vue';
 import PltMobileContainer from './plt-mobile-container/plt-mobile-container';
 import PltObserverItem from './plt-observer-item/plt-observer-item';
 import PltPagination from './plt-pagination/plt-pagination.vue';
@@ -25,6 +26,7 @@ export {
   PltGrid,
   PltIcon,
   PltImageCropper,
+  PltMarkdownEditor,
   PltMobileContainer,
   PltObserverItem,
   PltPagination,
@@ -53,4 +55,5 @@ export default [
   PltDialog,
   PltGrid,
   PltImageCropper,
+  PltMarkdownEditor,
 ];
