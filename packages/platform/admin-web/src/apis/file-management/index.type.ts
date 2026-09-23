@@ -88,7 +88,7 @@ export interface FileEntryVo {
   /** 文件夹ID */
   folderId: number;
   /** 文件资源ID */
-  fileResourceId: number;
+  sha256: number;
   /** 文件名称 */
   fileName: string;
   /** 文件类型 */
@@ -111,7 +111,7 @@ export interface AddFileEntryDto {
   /** 文件夹ID */
   folderId: number;
   /** 文件资源ID */
-  fileResourceId: number;
+  sha256: string;
   /** 文件名称 */
   fileName: string;
   /** 文件类型 */

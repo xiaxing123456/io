@@ -10,20 +10,20 @@
   </div>
 
   <Teleport to="body">
-    <Transition :name="props.isAlongUp ? 'el-zoom-in-bottom' : 'el-zoom-in-top'">
+    <Transition :name="isMenuAlongUp ? 'el-zoom-in-bottom' : 'el-zoom-in-top'">
       <div
         v-show="cascaderShow"
         ref="cascaderRef"
-        :class="[
-          'plt-cascader-menu-list-wrap',
-          { 'along-up': props.isAlongUp },
-          props.popperClass,
-        ]"
+        :class="['plt-cascader-menu-list-wrap', { 'along-up': isMenuAlongUp }, props.popperClass]"
         @mouseenter="cascaderToggle(true)"
         @mouseleave="checkMouseLeave"
       >
         <div ref="menuRootRef" class="plt-cascader-menu-root">
-          <div class="plt-cascader-menu-list plt-cascader-menu-list--root" :style="rootMenuStyle">
+          <div
+            ref="rootMenuListRef"
+            class="plt-cascader-menu-list plt-cascader-menu-list--root"
+            :style="rootMenuStyle"
+          >
             <div
               v-for="(option, index) in visibleOptions"
               :key="getOptionKey(option, index)"
@@ -118,6 +118,7 @@ const {
   cascaderShow,
   cascaderToggle,
   checkMouseLeave,
+  isMenuAlongUp,
   getOptionKey,
   handleOptionClick,
   handleOptionMouseEnter,

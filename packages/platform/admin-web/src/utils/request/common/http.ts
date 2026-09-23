@@ -90,7 +90,19 @@ export class CreatePlatformHttp {
         }
         return response;
       },
-      onHttpError: async (error: AxiosError, instance: AxiosInstance) => {},
+      onHttpError: async (error: AxiosError, instance: AxiosInstance) => {
+        const userAccess = userAccessStore();
+        logger.error(error);
+        const data = error.response?.data as Result<AnyObj>;
+        if (data?.code === BusinessStatusCode.S208) {
+          ElMessage.error('登录状态已失效');
+          // 1.清空登录状态
+          userAccess.clearInfo();
+          // 2.跳转登录页
+          router.push('/login');
+          return Promise.reject(new Error('登录状态已失效'));
+        }
+      },
     };
   }
 }

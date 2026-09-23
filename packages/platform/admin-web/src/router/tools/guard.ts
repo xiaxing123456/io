@@ -119,6 +119,7 @@ export const useRouteGuard = (router: Router, options?: UseRouteGuardOptions): R
   // 默认后置钩子
   const $_afterEach: NavigationHookAfter = to => {
     const userAccess = userAccessStore();
+    console.log('$_afterEach', to);
     // 更新页签
     if (userAccess.loginStatus) {
       userAccess.addUserTab({

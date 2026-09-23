@@ -16,7 +16,7 @@ const fileServerUrl = envMicrServices.fileServer;
 export const checkFileUpload = (
   params: FileUploadCheckRequestDto
 ): Vo<FileUploadCheckResponseVo> => {
-  return reqPost(`${fileServerUrl}/file-resources/upload/check`, params, {
+  return reqPost(`${fileServerUrl}/file-upload/check`, params, {
     pltConfig: {
       hideToast: true,
     },
@@ -27,7 +27,7 @@ export const checkFileUpload = (
 export const uploadFile = (file: File): Vo<FileResourceResponseVo> => {
   const formData = new FormData();
   formData.append('file', file);
-  return reqPost(`${fileServerUrl}/file-resources/upload`, formData, {
+  return reqPost(`${fileServerUrl}/file-upload`, formData, {
     pltConfig: {
       hideToast: true,
     },
@@ -45,37 +45,29 @@ export const uploadFileChunk = (
   formData.append('partNumber', String(partNumber));
   formData.append('partSize', String(partSize));
   formData.append('file', file);
-  return reqPost(
-    `${fileServerUrl}/file-resources/upload/${encodeURIComponent(sessionId)}/chunks`,
-    formData,
-    {
-      pltConfig: {
-        hideToast: true,
-      },
-    }
-  );
+  return reqPost(`${fileServerUrl}/file-upload/${encodeURIComponent(sessionId)}/chunks`, formData, {
+    pltConfig: {
+      hideToast: true,
+    },
+  });
 };
 
 /** 查询文件上传进度 */
 export const getUploadProgress = (sessionId: string): Vo<FileUploadProgressResponseVo> => {
-  return reqGet(`${fileServerUrl}/file-resources/upload/${encodeURIComponent(sessionId)}/progress`);
+  return reqGet(`${fileServerUrl}/file-upload/${encodeURIComponent(sessionId)}/progress`);
 };
 
 /** 完成文件分片上传 */
 export const completeFileUpload = (sessionId: string): Vo<FileResourceResponseVo> => {
   const params: FileUploadCompleteRequest = { parts: [] };
-  return reqPost(
-    `${fileServerUrl}/file-resources/upload/${encodeURIComponent(sessionId)}/complete`,
-    params,
-    {
-      pltConfig: {
-        hideToast: true,
-      },
-    }
-  );
+  return reqPost(`${fileServerUrl}/file-upload/${encodeURIComponent(sessionId)}/complete`, params, {
+    pltConfig: {
+      hideToast: true,
+    },
+  });
 };
 
 /** 取消文件上传 */
 export const cancelFileUpload = (sessionId: string): Vo => {
-  return reqDelete(`${fileServerUrl}/file-resources/upload/${encodeURIComponent(sessionId)}`);
+  return reqDelete(`${fileServerUrl}/file-upload/${encodeURIComponent(sessionId)}`);
 };

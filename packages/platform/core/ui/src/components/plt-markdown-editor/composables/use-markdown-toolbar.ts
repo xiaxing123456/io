@@ -3,92 +3,158 @@ import type { MarkdownSelectionAction } from './use-markdown-selection';
 import { computed, type ComputedRef, type Ref } from 'vue';
 import { PltMarkdownEditorToolbarEnum } from '../../../enums/plt-markdown-editor/plt-markdown-editor.enum';
 
+export type MarkdownToolbarAction =
+  | MarkdownSelectionAction
+  | { mode: 'image-link' | 'image-upload' };
+
 export interface MarkdownToolbarItem {
   key: PltMarkdownEditorToolbarEnum;
   icon: string;
   label: string;
-  action: MarkdownSelectionAction;
+  action: MarkdownToolbarAction;
 }
 
+export interface MarkdownToolbarGroup {
+  key: MarkdownToolbarGroupKey;
+  icon: string;
+  label: string;
+  items: MarkdownToolbarItem[];
+}
+
+export type MarkdownToolbarGroupKey = 'heading' | 'list' | 'code' | 'image';
+
+export type MarkdownToolbarEntry = MarkdownToolbarItem | MarkdownToolbarGroup;
+
 export interface MarkdownToolbarReturn {
-  toolbarItems: ComputedRef<MarkdownToolbarItem[]>;
+  toolbarItems: ComputedRef<MarkdownToolbarEntry[]>;
   executeToolbarAction: (item: MarkdownToolbarItem) => void;
 }
 
 type Translate = (key: string) => string;
 
-type MarkdownToolbarDefinition = Omit<MarkdownToolbarItem, 'label'> & {
+type MarkdownToolbarItemDefinition = Omit<MarkdownToolbarItem, 'label'> & {
+  labelKey: string;
   placeholderKey?: string;
 };
 
-const toolbarDefinitions: Record<PltMarkdownEditorToolbarEnum, MarkdownToolbarDefinition> = {
-  [PltMarkdownEditorToolbarEnum.Heading1]: {
-    key: PltMarkdownEditorToolbarEnum.Heading1,
+type MarkdownToolbarDefinition =
+  | (MarkdownToolbarItemDefinition & { type: 'item' })
+  | {
+      type: 'group';
+      key: MarkdownToolbarGroupKey;
+      icon: string;
+      labelKey: string;
+      items: MarkdownToolbarItemDefinition[];
+    };
+
+const toolbarDefinitions: MarkdownToolbarDefinition[] = [
+  {
+    type: 'group',
+    key: 'heading',
     icon: 'Document',
-    action: { mode: 'line-prefix', prefix: '# ' },
-    placeholderKey: 'heading',
+    labelKey: 'heading',
+    items: [
+      {
+        key: PltMarkdownEditorToolbarEnum.Heading1,
+        icon: 'Document',
+        action: { mode: 'line-prefix', prefix: '# ' },
+        labelKey: 'heading1',
+        placeholderKey: 'heading',
+      },
+      {
+        key: PltMarkdownEditorToolbarEnum.Heading2,
+        icon: 'Document',
+        action: { mode: 'line-prefix', prefix: '## ' },
+        labelKey: 'heading2',
+        placeholderKey: 'heading',
+      },
+      {
+        key: PltMarkdownEditorToolbarEnum.Heading3,
+        icon: 'Document',
+        action: { mode: 'line-prefix', prefix: '### ' },
+        labelKey: 'heading3',
+        placeholderKey: 'heading',
+      },
+    ],
   },
-  [PltMarkdownEditorToolbarEnum.Heading2]: {
-    key: PltMarkdownEditorToolbarEnum.Heading2,
-    icon: 'Document',
-    action: { mode: 'line-prefix', prefix: '## ' },
-    placeholderKey: 'heading',
-  },
-  [PltMarkdownEditorToolbarEnum.Heading3]: {
-    key: PltMarkdownEditorToolbarEnum.Heading3,
-    icon: 'Document',
-    action: { mode: 'line-prefix', prefix: '### ' },
-    placeholderKey: 'heading',
-  },
-  [PltMarkdownEditorToolbarEnum.Bold]: {
+  {
+    type: 'item',
     key: PltMarkdownEditorToolbarEnum.Bold,
     icon: 'EditPen',
     action: { mode: 'wrap', prefix: '**', suffix: '**' },
+    labelKey: 'bold',
     placeholderKey: 'bold',
   },
-  [PltMarkdownEditorToolbarEnum.Italic]: {
+  {
+    type: 'item',
     key: PltMarkdownEditorToolbarEnum.Italic,
     icon: 'EditPen',
     action: { mode: 'wrap', prefix: '*', suffix: '*' },
+    labelKey: 'italic',
     placeholderKey: 'italic',
   },
-  [PltMarkdownEditorToolbarEnum.Strike]: {
+  {
+    type: 'item',
     key: PltMarkdownEditorToolbarEnum.Strike,
     icon: 'Tickets',
     action: { mode: 'wrap', prefix: '~~', suffix: '~~' },
+    labelKey: 'strike',
     placeholderKey: 'strike',
   },
-  [PltMarkdownEditorToolbarEnum.Blockquote]: {
+  {
+    type: 'item',
     key: PltMarkdownEditorToolbarEnum.Blockquote,
     icon: 'ChatLineSquare',
     action: { mode: 'line-prefix', prefix: '> ' },
+    labelKey: 'blockquote',
     placeholderKey: 'blockquote',
   },
-  [PltMarkdownEditorToolbarEnum.UnorderedList]: {
-    key: PltMarkdownEditorToolbarEnum.UnorderedList,
+  {
+    type: 'group',
+    key: 'list',
     icon: 'List',
-    action: { mode: 'line-prefix', prefix: '- ' },
-    placeholderKey: 'listItem',
+    labelKey: 'list',
+    items: [
+      {
+        key: PltMarkdownEditorToolbarEnum.UnorderedList,
+        icon: 'List',
+        action: { mode: 'line-prefix', prefix: '- ' },
+        labelKey: 'unorderedList',
+        placeholderKey: 'listItem',
+      },
+      {
+        key: PltMarkdownEditorToolbarEnum.OrderedList,
+        icon: 'List',
+        action: { mode: 'line-prefix', prefix: '1. ' },
+        labelKey: 'orderedList',
+        placeholderKey: 'listItem',
+      },
+    ],
   },
-  [PltMarkdownEditorToolbarEnum.OrderedList]: {
-    key: PltMarkdownEditorToolbarEnum.OrderedList,
-    icon: 'List',
-    action: { mode: 'line-prefix', prefix: '1. ' },
-    placeholderKey: 'listItem',
-  },
-  [PltMarkdownEditorToolbarEnum.InlineCode]: {
-    key: PltMarkdownEditorToolbarEnum.InlineCode,
+  {
+    type: 'group',
+    key: 'code',
     icon: 'SetUp',
-    action: { mode: 'wrap', prefix: '`', suffix: '`' },
-    placeholderKey: 'code',
+    labelKey: 'code',
+    items: [
+      {
+        key: PltMarkdownEditorToolbarEnum.InlineCode,
+        icon: 'SetUp',
+        action: { mode: 'wrap', prefix: '`', suffix: '`' },
+        labelKey: 'inlineCode',
+        placeholderKey: 'code',
+      },
+      {
+        key: PltMarkdownEditorToolbarEnum.CodeBlock,
+        icon: 'DocumentCopy',
+        action: { mode: 'insert', prefix: '```\n', suffix: '\n```' },
+        labelKey: 'codeBlock',
+        placeholderKey: 'code',
+      },
+    ],
   },
-  [PltMarkdownEditorToolbarEnum.CodeBlock]: {
-    key: PltMarkdownEditorToolbarEnum.CodeBlock,
-    icon: 'DocumentCopy',
-    action: { mode: 'insert', prefix: '```\n', suffix: '\n```' },
-    placeholderKey: 'code',
-  },
-  [PltMarkdownEditorToolbarEnum.Link]: {
+  {
+    type: 'item',
     key: PltMarkdownEditorToolbarEnum.Link,
     icon: 'Link',
     action: {
@@ -96,63 +162,113 @@ const toolbarDefinitions: Record<PltMarkdownEditorToolbarEnum, MarkdownToolbarDe
       prefix: '[',
       suffix: '](https://example.com)',
     },
+    labelKey: 'link',
     placeholderKey: 'link',
   },
-  [PltMarkdownEditorToolbarEnum.HorizontalRule]: {
+  {
+    type: 'group',
+    key: 'image',
+    icon: 'Picture',
+    labelKey: 'image',
+    items: [
+      {
+        key: PltMarkdownEditorToolbarEnum.ImageLink,
+        icon: 'Picture',
+        action: { mode: 'image-link' },
+        labelKey: 'imageLink',
+      },
+      {
+        key: PltMarkdownEditorToolbarEnum.ImageUpload,
+        icon: 'Upload',
+        action: { mode: 'image-upload' },
+        labelKey: 'imageUpload',
+      },
+    ],
+  },
+  {
+    type: 'item',
     key: PltMarkdownEditorToolbarEnum.HorizontalRule,
     icon: 'Minus',
     action: { mode: 'insert', prefix: '\n---\n' },
+    labelKey: 'horizontalRule',
   },
+];
+
+const groupDefinitions = toolbarDefinitions.filter(
+  (definition): definition is Extract<MarkdownToolbarDefinition, { type: 'group' }> =>
+    definition.type === 'group'
+);
+const leafDefinitions = toolbarDefinitions.flatMap(definition =>
+  definition.type === 'group' ? definition.items : [definition]
+);
+const leafDefinitionMap = new Map(
+  leafDefinitions.map(definition => [definition.key, definition] as const)
+);
+const defaultToolbar = leafDefinitions.map(definition => definition.key);
+
+const createToolbarItem = (definition: MarkdownToolbarItemDefinition, translate: Translate) => {
+  const action = definition.placeholderKey
+    ? {
+        ...definition.action,
+        placeholder: translate(`insert.${definition.placeholderKey}`),
+      }
+    : definition.action;
+
+  return {
+    key: definition.key,
+    icon: definition.icon,
+    action,
+    label: translate(`toolbar.${definition.labelKey}`),
+  };
 };
 
-const labelKeys: Record<PltMarkdownEditorToolbarEnum, string> = {
-  [PltMarkdownEditorToolbarEnum.Heading1]: 'heading1',
-  [PltMarkdownEditorToolbarEnum.Heading2]: 'heading2',
-  [PltMarkdownEditorToolbarEnum.Heading3]: 'heading3',
-  [PltMarkdownEditorToolbarEnum.Bold]: 'bold',
-  [PltMarkdownEditorToolbarEnum.Italic]: 'italic',
-  [PltMarkdownEditorToolbarEnum.Strike]: 'strike',
-  [PltMarkdownEditorToolbarEnum.Blockquote]: 'blockquote',
-  [PltMarkdownEditorToolbarEnum.UnorderedList]: 'unorderedList',
-  [PltMarkdownEditorToolbarEnum.OrderedList]: 'orderedList',
-  [PltMarkdownEditorToolbarEnum.InlineCode]: 'inlineCode',
-  [PltMarkdownEditorToolbarEnum.CodeBlock]: 'codeBlock',
-  [PltMarkdownEditorToolbarEnum.Link]: 'link',
-  [PltMarkdownEditorToolbarEnum.HorizontalRule]: 'horizontalRule',
-};
-
-const defaultToolbar = Object.values(toolbarDefinitions).map(item => item.key);
+const isSelectionAction = (action: MarkdownToolbarAction): action is MarkdownSelectionAction =>
+  action.mode === 'wrap' || action.mode === 'line-prefix' || action.mode === 'insert';
 
 export const useMarkdownToolbar = (
   toolbar: Ref<PltMarkdownEditorToolbarEnum[] | undefined>,
   applyAction: (action: MarkdownSelectionAction) => void,
   translate: Translate
 ): MarkdownToolbarReturn => {
-  const toolbarItems = computed(() => {
-    const selectedToolbar = toolbar.value || defaultToolbar;
-    return selectedToolbar.flatMap(key => {
-      const definition = toolbarDefinitions[key];
-      if (!definition) return [];
+  const toolbarItems = computed<MarkdownToolbarEntry[]>(() => {
+    const selectedToolbar = toolbar.value ?? defaultToolbar;
+    const entries: MarkdownToolbarEntry[] = [];
+    const groupedEntries = new Map<MarkdownToolbarGroupKey, MarkdownToolbarGroup>();
 
-      const { placeholderKey, ...toolbarItem } = definition;
-      const action = placeholderKey
-        ? {
-            ...toolbarItem.action,
-            placeholder: translate(`insert.${placeholderKey}`),
-          }
-        : toolbarItem.action;
+    selectedToolbar.forEach(key => {
+      const itemDefinition = leafDefinitionMap.get(key);
+      if (!itemDefinition) return;
 
-      return [
-        {
-          ...toolbarItem,
-          action,
-          label: translate(`toolbar.${labelKeys[key]}`),
-        },
-      ];
+      const item = createToolbarItem(itemDefinition, translate);
+      const groupDefinition = groupDefinitions.find(group =>
+        group.items.some(groupItem => groupItem.key === key)
+      );
+      if (!groupDefinition) {
+        entries.push(item);
+        return;
+      }
+
+      const existingGroup = groupedEntries.get(groupDefinition.key);
+      if (existingGroup) {
+        existingGroup.items.push(item);
+        return;
+      }
+
+      const group: MarkdownToolbarGroup = {
+        key: groupDefinition.key,
+        icon: groupDefinition.icon,
+        label: translate(`toolbarGroups.${groupDefinition.labelKey}`),
+        items: [item],
+      };
+      groupedEntries.set(group.key, group);
+      entries.push(group);
     });
+
+    return entries;
   });
 
   const executeToolbarAction = (item: MarkdownToolbarItem) => {
+    if (!isSelectionAction(item.action)) return;
     applyAction(item.action);
   };
 

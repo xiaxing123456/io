@@ -29,6 +29,8 @@
   --plt-color-bg-textarea: #ffffff;
   --plt-color-fill: #f2f3f5;
   --plt-color-fill-light: #f5f7fa;
+  --plt-color-bg-disabled: #f5f5f5;
+  --plt-color-bg-dialog: linear-gradient(180deg, #e2ebfc, #ffffff 180px); // 弹框背景色
 
   // 文本色
   --plt-color-text-primary: #1a1a1a;
@@ -68,6 +70,13 @@
   --plt-color-bg-textarea: #1d1e1f;
   --plt-color-fill: #303030;
   --plt-color-fill-light: #262727;
+  --plt-color-bg-disabled: #00000033;
+  --plt-color-bg-dialog: linear-gradient(
+    180deg,
+    #363366,
+    #3c3966 100px,
+    #2b303d 180px
+  ); // 弹框背景色
 
   // 文本色
   --plt-color-text-primary: #e5eaf3;

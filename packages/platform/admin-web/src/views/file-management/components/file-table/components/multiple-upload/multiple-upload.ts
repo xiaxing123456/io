@@ -133,11 +133,10 @@ export const multipleUpload = ({
     try {
       const params = {
         folderId: props.folder.id,
-        fileResourceId: res.resourceId,
+        sha256: res.sha256,
         fileName: getFileName(res.originalName),
         fileType: getFileType(res.originalName),
       };
-      logger.log(params);
       await addFileEntry(params);
     } catch (e) {
       logger.log(e);

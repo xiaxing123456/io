@@ -14,12 +14,22 @@ declare global {
     isDeleted: number;
   }
 
+  interface GeneralEntity {
+    /** 唯一标识 */
+    id: number;
+    /** 创建时间 */
+    createTime: string;
+    /** 更新时间 */
+    updateTime: string;
+  }
+
   type Vo<T = null> = Promise<Result<T>>;
 
   interface Result<T> {
     success: boolean;
     message: string;
     data: T;
+    code: BusinessStatusCode;
   }
 
   interface PageResult<T> {
@@ -33,13 +43,19 @@ declare global {
     data: AnyObj;
   }
 
+  interface QueryCondition {
+    key: string;
+    operator: string;
+    value: string[] | string;
+  }
+
   /** 查询参数 */
   interface QueryRequest {
     start: number;
     limit: number;
     keyword?: string;
-    andList?: string[];
-    orList?: string[];
+    andList?: QueryCondition[];
+    orList?: QueryCondition[];
     orders?: { name: string; order: 'desc' | 'asc' }[];
   }
 
@@ -47,7 +63,7 @@ declare global {
   /** 文件信息 */
   interface FileItem {
     name: string;
-    uid: number;
+    uid?: number;
     size: number;
     raw: File;
   }

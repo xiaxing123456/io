@@ -18,4 +18,13 @@ export const dialogRouters: RouteRecordRaw[] = [
       [RouteMetaCustomizeOpsKey.Name]: customizeOps,
     },
   },
+  {
+    path: '/resources-reviews-preview',
+    name: 'resources-reviews-preview',
+    component: viewComponent.ResourcesReviewsPreview,
+    meta: {
+      title: '资源审批预览',
+      [RouteMetaCustomizeOpsKey.Name]: customizeOps,
+    },
+  },
 ];

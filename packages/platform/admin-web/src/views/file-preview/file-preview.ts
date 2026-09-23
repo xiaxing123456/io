@@ -1,32 +1,33 @@
-import { useFilePreview } from '@admin-web/views/file-preview/composables/use-file-preview';
-import { usePreviewFullscreen } from '@admin-web/views/file-preview/composables/use-preview-fullscreen';
+import { createPreviewSession, fileArchiveFina } from '@admin-web/apis/file';
 import { computed, onMounted, ref } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
+import { useRoute } from 'vue-router';
 
 export const filePreview = () => {
   const route = useRoute();
-  const router = useRouter();
   const previewContainerRef = ref<HTMLElement>();
-  const fileEntryId = Number(route.query.fileEntryId);
-  const fileName = computed(() => String(route.query.fileName || ''));
-
-  const preview = useFilePreview(fileEntryId);
-  const { fullscreen, toggleFullscreen } = usePreviewFullscreen(previewContainerRef);
-
-  const goBack = () => router.back();
-
-  onMounted(() => {
-    if (Number.isInteger(fileEntryId) && fileEntryId > 0) {
-      void preview.prepare();
-    }
+  const sha256 = computed(() => {
+    return route.query.sha256 as string;
   });
 
-  return {
-    ...preview,
-    previewContainerRef,
-    fileName,
-    fullscreen,
-    toggleFullscreen,
-    goBack,
+  const previewUrl = ref('');
+
+  const initPage = async () => {
+    try {
+      const { data } = await fileArchiveFina(sha256.value);
+
+      const { data: data2 } = await createPreviewSession({
+        activeObjectPrefix: data.activeObjectPrefix,
+        sourceRootPath: data.sourceRootPath,
+        entryPath: 'index.html',
+      });
+      previewUrl.value = `/api${data2.previewPath}`;
+    } catch (e) {
+      logger.error(e);
+    }
   };
+  onMounted(async () => {
+    await initPage();
+  });
+
+  return { previewUrl };
 };

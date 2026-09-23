@@ -45,6 +45,27 @@
         "code": "code",
         "link": "link text"
       },
+      "imageLinkDialog": {
+        "title": "Add image link",
+        "description": "Image description",
+        "descriptionPlaceholder": "Enter an image description",
+        "url": "Image link",
+        "urlPlaceholder": "Enter an image link",
+        "descriptionRequired": "Enter an image description",
+        "urlRequired": "Enter an image link",
+        "urlInvalid": "Enter a valid image link"
+      },
+      "imageUpload": {
+        "typeUnsupported": "Only PNG, JPEG, WebP, or GIF images are supported",
+        "urlMissing": "Image upload returned no link",
+        "failed": "Image upload failed. Please try again."
+      },
+      "toolbarGroups": {
+        "heading": "Heading",
+        "list": "List",
+        "code": "Code",
+        "image": "Image"
+      },
       "toolbar": {
         "heading1": "Heading 1",
         "heading2": "Heading 2",
@@ -58,6 +79,8 @@
         "inlineCode": "Inline code",
         "codeBlock": "Code block",
         "link": "Link",
+        "imageLink": "Add image link",
+        "imageUpload": "Upload image",
         "horizontalRule": "Horizontal rule"
       }
     }

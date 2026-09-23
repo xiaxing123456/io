@@ -45,6 +45,27 @@
         "code": "代码",
         "link": "链接文本"
       },
+      "imageLinkDialog": {
+        "title": "添加图片连接",
+        "description": "图片描述",
+        "descriptionPlaceholder": "请输入图片描述",
+        "url": "图片连接",
+        "urlPlaceholder": "请输入图片连接",
+        "descriptionRequired": "请输入图片描述",
+        "urlRequired": "请输入图片连接",
+        "urlInvalid": "请输入有效的图片连接"
+      },
+      "imageUpload": {
+        "typeUnsupported": "仅支持 PNG、JPEG、WebP 或 GIF 格式的图片",
+        "urlMissing": "图片上传未返回连接",
+        "failed": "图片上传失败，请重试"
+      },
+      "toolbarGroups": {
+        "heading": "标题",
+        "list": "列表",
+        "code": "代码",
+        "image": "图片"
+      },
       "toolbar": {
         "heading1": "一级标题",
         "heading2": "二级标题",
@@ -58,6 +79,8 @@
         "inlineCode": "行内代码",
         "codeBlock": "代码块",
         "link": "链接",
+        "imageLink": "添加图片连接",
+        "imageUpload": "上传图片",
         "horizontalRule": "分隔线"
       }
     }

@@ -39,9 +39,11 @@ export const pltCascaderMenu = (
   const cascaderShow = ref(false);
   const cascaderRef = ref<HTMLElement>();
   const menuRootRef = ref<HTMLElement>();
+  const rootMenuListRef = ref<HTMLElement>();
   const triggerRef = ref<HTMLElement>();
   const cascadeTop = ref(0);
   const space = ref(0);
+  const isMenuAlongUp = ref(Boolean(props.isAlongUp));
   const cascaderItemHeight = ref(37);
   const hoveredPath = ref<CascaderMenuOption[]>([]);
   const submenuPositions = ref<Map<number, SubmenuPosition>>(new Map());
@@ -73,6 +75,30 @@ export const pltCascaderMenu = (
     overflowY: 'auto',
   }));
 
+  const getRootMenuHeight = () => {
+    const estimatedHeight = visibleOptions.value.length * cascaderItemHeight.value;
+    return Math.max(rootMenuListRef.value?.scrollHeight || 0, estimatedHeight);
+  };
+
+  const getRootMenuPosition = (targetElement: HTMLElement) => {
+    const { top, bottom } = targetElement.getBoundingClientRect();
+    const availableAbove = Math.max(top, 0);
+    const availableBelow = Math.max(window.innerHeight - bottom, 0);
+    const menuHeight = getRootMenuHeight();
+    const availableMenuSpaceAbove = Math.max(availableAbove - VIEWPORT_MARGIN, 0);
+    const availableMenuSpaceBelow = Math.max(availableBelow - VIEWPORT_MARGIN, 0);
+
+    return {
+      availableAbove,
+      availableBelow,
+      isAlongUp:
+        Boolean(props.isAlongUp) ||
+        (menuHeight > availableMenuSpaceBelow &&
+          (menuHeight <= availableMenuSpaceAbove ||
+            availableMenuSpaceAbove > availableMenuSpaceBelow)),
+    };
+  };
+
   /**
    * 根据触发元素在视口中的位置放置 Teleport 菜单。
    * 使用 fixed 定位，避免页面已有滚动距离影响 getBoundingClientRect 的结果。
@@ -82,25 +108,28 @@ export const pltCascaderMenu = (
     if (!element) return;
 
     const { left, top, bottom, height, width } = targetElement.getBoundingClientRect();
-    const safeLeft = Math.max(
-      VIEWPORT_MARGIN,
-      Math.min(left, window.innerWidth - width - VIEWPORT_MARGIN)
-    );
+    const { availableAbove, availableBelow, isAlongUp } = getRootMenuPosition(targetElement);
+    isMenuAlongUp.value = isAlongUp;
+
+    const availableSpace = isMenuAlongUp.value ? availableAbove : availableBelow;
+    const menuWidth = Math.max(element.getBoundingClientRect().width, width);
+    const maxLeft = Math.max(VIEWPORT_MARGIN, window.innerWidth - menuWidth - VIEWPORT_MARGIN);
+    const safeLeft = Math.min(Math.max(left, VIEWPORT_MARGIN), maxLeft);
 
     cascadeTop.value = top + height;
     element.style.left = `${safeLeft}px`;
     element.style.minWidth = `${width}px`;
 
-    if (props.isAlongUp) {
+    if (isMenuAlongUp.value) {
       element.style.top = 'unset';
       element.style.bottom = `${window.innerHeight - top}px`;
-      space.value = Math.max(top, 0);
+      space.value = availableSpace;
       return;
     }
 
     element.style.top = `${bottom}px`;
     element.style.bottom = 'unset';
-    space.value = Math.max(window.innerHeight - bottom, 0);
+    space.value = availableSpace;
   };
 
   /** 打开或关闭菜单，并在打开后等待 Teleport DOM 更新再定位。 */
@@ -158,17 +187,22 @@ export const pltCascaderMenu = (
     const children = getVisibleChildren(option);
     const itemRect = targetElement.getBoundingClientRect();
     const rootRect = menuRoot.getBoundingClientRect();
-    const width = getSubmenuWidth(children, itemRect.width);
+    const preferredWidth = getSubmenuWidth(children, itemRect.width);
+    const width = Math.min(
+      preferredWidth,
+      Math.max(window.innerWidth - VIEWPORT_MARGIN * 2, itemRect.width)
+    );
     const estimatedHeight = children.length * cascaderItemHeight.value;
     const maxHeight = Math.max(window.innerHeight - VIEWPORT_MARGIN * 2, cascaderItemHeight.value);
     const actualHeight = Math.min(estimatedHeight, maxHeight);
-
-    const opensToRight = !(
-      props.turnLeft && itemRect.right + width > window.innerWidth - VIEWPORT_MARGIN
-    );
-    const left = opensToRight
-      ? itemRect.right - rootRect.left
-      : itemRect.left - rootRect.left - width;
+    const availableRight = window.innerWidth - itemRect.right - VIEWPORT_MARGIN;
+    const availableLeft = itemRect.left - VIEWPORT_MARGIN;
+    const opensToRight = !props.turnLeft
+      ? true
+      : availableRight >= width || (availableLeft < width && availableRight >= availableLeft);
+    const preferredLeft = opensToRight ? itemRect.right : itemRect.left - width;
+    const maxLeft = Math.max(VIEWPORT_MARGIN, window.innerWidth - width - VIEWPORT_MARGIN);
+    const viewportLeft = Math.min(Math.max(preferredLeft, VIEWPORT_MARGIN), maxLeft);
 
     const viewportTop = Math.min(
       Math.max(itemRect.top, VIEWPORT_MARGIN),
@@ -176,7 +210,7 @@ export const pltCascaderMenu = (
     );
 
     submenuPositions.value.set(level, {
-      left,
+      left: viewportLeft - rootRect.left,
       top: viewportTop - rootRect.top,
       width,
       maxHeight,
@@ -282,12 +316,14 @@ export const pltCascaderMenu = (
     cascaderRef,
     cascaderShow,
     cascaderToggle,
+    isMenuAlongUp,
     checkMouseLeave,
     getOptionKey,
     handleOptionClick,
     handleOptionMouseEnter,
     hasChildren,
     menuRootRef,
+    rootMenuListRef,
     rootMenuStyle,
     setMenuItemRef,
     submenus,

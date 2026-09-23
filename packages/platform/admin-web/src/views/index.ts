@@ -10,8 +10,12 @@ export const viewComponent = {
   PowerManagemement: () => import('@admin-web/views/power-managemement/power-managemement.vue'), // 权限控制
   FileManagement: () => import('@admin-web/views/file-management/file-management.vue'), // 文件管理
   FilePreview: () => import('@admin-web/views/file-preview/file-preview.vue'), // 文件预览（TODO）
-  ReleaseResources: () => import('@admin-web/views/release-resources/release-resources.vue'), // 发布资源
+  ReleaseResourcesReviews: () =>
+    import('@admin-web/views/release-resources-reviews/release-resources-reviews.vue'), // 发布资源审核
+  ResourcesReviewsPreview: () =>
+    import('@admin-web/views/release-resources-reviews/components/resources-reviews-preview.vue'), // 资源审批预览
 
   UserHomepage: () => import('@admin-web/views/user-homepage/user-homepage.vue'), // 用户首页
   Notice: () => import('@admin-web/views/notice/notice.vue'), // 通知
+  ReleaseResources: () => import('@admin-web/views/release-resources/release-resources.vue'), // 发布资源
 };

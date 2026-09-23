@@ -23,6 +23,10 @@ export enum PltMarkdownEditorToolbarEnum {
   CodeBlock = 'code-block',
   /** 链接。 */
   Link = 'link',
+  /** 添加图片链接。 */
+  ImageLink = 'image-link',
+  /** 上传图片。 */
+  ImageUpload = 'image-upload',
   /** 分隔线。 */
   HorizontalRule = 'horizontal-rule',
 }

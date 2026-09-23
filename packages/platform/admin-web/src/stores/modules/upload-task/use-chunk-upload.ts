@@ -212,6 +212,7 @@ export const useChunkUpload = () => {
         const resource = await completeFileUpload(session.sessionId);
         return {
           resourceId: resource.data.id,
+          sha256: resource.data.sha256,
           originalName: resource.data.originalName,
           fileSize: resource.data.fileSize,
         };
@@ -221,6 +222,7 @@ export const useChunkUpload = () => {
         if (isReadyProgress(progress))
           return {
             resourceId: progress.resourceId,
+            sha256: progress.sha256,
             originalName: progress.originalName,
             fileSize: progress.fileSize,
           };
@@ -260,6 +262,7 @@ export const useChunkUpload = () => {
         updateTask(id, { status: ChunkUploadStatus.Success, progress: 100 });
         return {
           resourceId: checked.resourceId,
+          sha256: checked.sha256,
           originalName: checked.originalName,
           fileSize: checked.fileSize,
         };
@@ -275,6 +278,7 @@ export const useChunkUpload = () => {
         transferKeys.delete(id);
         return {
           resourceId: uploaded.data.id,
+          sha256: uploaded.data.sha256,
           originalName: uploaded.data.originalName,
           fileSize: uploaded.data.fileSize,
         };

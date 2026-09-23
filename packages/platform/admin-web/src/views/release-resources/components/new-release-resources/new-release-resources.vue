@@ -13,7 +13,7 @@
             :is="step.component"
             :ref="
               (el: any) => {
-                formRef[step.id] = el;
+                formRef[step.name] = el;
               }
             "
           ></component>
@@ -21,16 +21,34 @@
       </div>
       <template #footer>
         <div class="card-footer">
-          <el-button type="primary" @click="triggerNext">下一步</el-button>
+          <template v-if="!isSubmitReviewStep">
+            <el-button type="primary" @click="triggerNext">下一步</el-button>
+          </template>
+          <template v-else>
+            <el-button @click="triggerCheck">查看</el-button>
+            <el-button type="success" @click="triggerPreview">预览</el-button>
+            <el-button type="primary" @click="triggerNext">提交审核</el-button>
+          </template>
         </div>
       </template>
     </el-card>
   </div>
 </template>
 <script lang="ts" setup>
-import { releaseNewResources } from '@admin-web/views/release-resources/components/release-new-resources/release-new-resources';
+import { releaseNewResources } from '@admin-web/views/release-resources/components/new-release-resources/new-release-resources';
 
-const { activeStep, steps, formRef, triggerNext } = releaseNewResources();
+const emits = defineEmits(['callback', 'check', 'preview']);
+const {
+  activeStep,
+  isSubmitReviewStep,
+  steps,
+  formRef,
+  triggerNext,
+  triggerCheck,
+  triggerPreview,
+} = releaseNewResources({
+  emits,
+});
 </script>
 
 <style lang="scss" scoped>

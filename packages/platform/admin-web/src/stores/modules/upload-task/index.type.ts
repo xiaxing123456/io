@@ -18,6 +18,8 @@ export enum ChunkUploadStatus {
 export interface ChunkUploadResult {
   /** 文件资源 ID */
   resourceId: number;
+  /** 文件sha256 */
+  sha256: string;
   /** 原始文件名 */
   originalName: string;
   /** 文件大小，单位字节 */

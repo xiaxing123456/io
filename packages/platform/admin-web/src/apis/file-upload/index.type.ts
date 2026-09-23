@@ -76,6 +76,8 @@ export interface FileUploadCheckResponseVo {
 export interface FileResourceResponseVo {
   /** 文件资源ID */
   id: number;
+  /** 文件sha256指纹 */
+  sha256: string;
   /** 原始文件名 */
   originalName: string;
   /** MIME 类型 */
@@ -126,6 +128,8 @@ export interface FileUploadProgressResponseVo {
   parts: FileUploadPartResponseVo[];
   /** 文件资源ID */
   resourceId: number | null;
+  /** sha256指纹 */
+  sha256: string;
   /** 原始文件名 */
   originalName: string;
   /** 过期时间 */
