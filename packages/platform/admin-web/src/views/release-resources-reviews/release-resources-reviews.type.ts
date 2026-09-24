@@ -4,11 +4,6 @@ import type {
 } from '@admin-web/apis/release-resources-reviews/index.type';
 
 import { ResourcePlatform } from '@admin-web/apis/release-resources/index.type';
-
-export enum PageEvent {
-  Refresh = 'RELEASE_RESOURCES_REVIEWS_REFRESH_MESSAGE',
-}
-
 export interface TreeNode {
   id: number;
   name: string;

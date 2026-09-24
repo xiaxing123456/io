@@ -1,4 +1,3 @@
-import type { UpdateResourceDraftDto } from '@admin-web/apis/release-resources/index.type';
 import type {
   PltImageCropperResult,
   PltMarkdownEditorImageUploader,
@@ -12,27 +11,28 @@ import type {
 } from 'element-plus';
 import type { Reactive, Ref } from 'vue';
 
+import type {
+  ResourceFormData,
+  ResourceFormUploadParams,
+} from '@admin-web/views/release-resources/components/add-release-resources/add-release-resources.type';
+
 import { generateImageFileUrl } from '@admin-web/apis/file';
+import { t } from '@admin-web/i18n';
 import { uploadTaskStore } from '@admin-web/stores/modules/upload-task';
+import { fileFormatting } from '@admin-web/views/release-resources/composables/common';
 import { ElMessage, genFileId } from 'element-plus';
 import { ref, shallowRef } from 'vue';
-import { fileFormatting } from '../../composables/common';
 
 interface ScreenshotUploadFile extends UploadUserFile {
   sha256?: string;
 }
 
-interface UseEditResourceUploadOptions {
-  formData: Reactive<UpdateResourceDraftDto>;
+interface UseResourceUploadOptions {
+  formData: Reactive<ResourceFormData>;
   formRef: Ref<FormInstance | undefined>;
-  initialData: UpdateResourceDraftDto;
 }
 
-export const useEditResourceUpload = ({
-  formData,
-  formRef,
-  initialData,
-}: UseEditResourceUploadOptions) => {
+export const useResourceUpload = ({ formData, formRef }: UseResourceUploadOptions) => {
   const uploadTask = uploadTaskStore();
   const screenshotFileList = shallowRef<ScreenshotUploadFile[]>([]);
   const screenshotSha256ByUid = new Map<number, string>();
@@ -45,12 +45,17 @@ export const useEditResourceUpload = ({
     void formRef.value?.validateField(field, () => undefined);
   };
 
-  const initUploadState = () => {
-    formData.iconSha256 = initialData.iconSha256;
-    iconPreviewUrl.value = generateImageFileUrl(initialData.iconSha256);
-    formData.screenshotSha256s = [...initialData.screenshotSha256s];
+  const initUploadState = (initialData: {
+    iconSha256: string;
+    screenshotSha256s: string[];
+    resourcePackSha256: string;
+  }) => {
+    const { iconSha256, screenshotSha256s, resourcePackSha256 } = initialData;
+
+    iconPreviewUrl.value = iconSha256 ? generateImageFileUrl(iconSha256) : '';
+
     screenshotSha256ByUid.clear();
-    screenshotFileList.value = initialData.screenshotSha256s.map((sha256, index) => {
+    screenshotFileList.value = screenshotSha256s.map((sha256, index) => {
       const uid = index + 1;
       screenshotSha256ByUid.set(uid, sha256);
       return {
@@ -60,10 +65,10 @@ export const useEditResourceUpload = ({
         sha256,
       };
     });
-    formData.resourcePackSha256 = initialData.resourcePackSha256;
-    resourcePackFileList.value = initialData.resourcePackSha256
-      ? [{ name: initialData.resourcePackSha256, uid: 1 }]
-      : [];
+
+    resourcePackFileList.value = resourcePackSha256 ? [{ name: resourcePackSha256, uid: 1 }] : [];
+    iconFile.value = undefined;
+    resourcePack.value = undefined;
   };
 
   /** 上传图标回调 */
@@ -86,16 +91,11 @@ export const useEditResourceUpload = ({
 
   /** 截图数量超限提示 */
   const handleScreenshotExceed: UploadProps['onExceed'] = () => {
-    ElMessage.warning('截图最多上传 5 张');
+    ElMessage.warning(t('release_resources.screenshot_maximum'));
   };
 
   const uploadImage: PltMarkdownEditorImageUploader = async file => {
-    const data = await uploadTask.startUpload({
-      name: file.name,
-      uid: 0,
-      size: file.size,
-      raw: file,
-    });
+    const data = await uploadTask.startUpload(fileFormatting(file));
 
     return {
       url: generateImageFileUrl(data.sha256),
@@ -113,7 +113,7 @@ export const useEditResourceUpload = ({
   const handleResourcePackRemove: UploadProps['onRemove'] = () => {
     resourcePackFileList.value = [];
     resourcePack.value = undefined;
-    formData.resourcePackSha256 = initialData.resourcePackSha256;
+    formData.resourcePackSha256 = '';
     validateFormField('resourcePackSha256');
   };
 
@@ -127,11 +127,7 @@ export const useEditResourceUpload = ({
     };
   };
 
-  const uploadResourceFiles = async (params: {
-    iconSha256: string;
-    screenshotSha256s: string[];
-    resourcePackSha256: string;
-  }) => {
+  const uploadResourceFiles = async (params: ResourceFormUploadParams) => {
     // 1. 提交icon图片
     if (iconFile.value) {
       const iconFileResult = await uploadTask.startUpload(fileFormatting(iconFile.value));
@@ -139,13 +135,14 @@ export const useEditResourceUpload = ({
     }
 
     // 2. 提交截图图片
+    params.screenshotSha256s = [];
     for (const screenshot of screenshotFileList.value) {
       if (screenshot.sha256) {
         params.screenshotSha256s.push(screenshot.sha256);
         continue;
       }
       if (!screenshot.raw) {
-        throw new Error('截图文件缺少上传数据');
+        throw new Error(t('release_resources.missing_screenshot_file'));
       }
       const screenshotResult = await uploadTask.startUpload(fileFormatting(screenshot.raw));
       params.screenshotSha256s.push(screenshotResult.sha256);

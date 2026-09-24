@@ -146,7 +146,7 @@ import { translatePlatform } from '../../locale';
 import PltCascaderMenu from '../plt-cascader-menu/plt-cascader-menu.vue';
 import PltDialog from '../plt-dialog/plt-dialog.vue';
 import PltIcon from '../plt-icon/plt-icon.vue';
-import PltMobileContainer from '../plt-mobile-container/plt-mobile-container';
+import PltMobileContainer from '../plt-mobile-container/plt-mobile-container.vue';
 import PltTooltip from '../plt-tooltip/plt-tooltip.vue';
 import { useMarkdownImage } from './composables/use-markdown-image';
 import { useMarkdownPreview } from './composables/use-markdown-preview';

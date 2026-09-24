@@ -1,5 +1,6 @@
 import type {
   CreateResourceDraftDto,
+  CreateResourceVersionDto,
   GameResourceSubmissionVo,
   GameResourceVersionVo,
   GameResourceVo,
@@ -29,6 +30,11 @@ export const gameResourceVersionDetail = (id: number): Vo<GameResourceVersionVo>
   return reqPost(`${baseUrl}/resource-center/resources/gameResourceVersionDetail/${id}`);
 };
 
+/** 获取游戏资源版本列表 */
+export const getGameResourceVersionList = (id: string): Vo<GameResourceVersionVo[]> => {
+  return reqPost(`${baseUrl}/resource-center/resources/gameResourceVersionList/${id}`);
+};
+
 /**  创建资源草稿 */
 export const createDraft = (params: CreateResourceDraftDto): Vo<GameResourceVo> => {
   return reqPost(`${baseUrl}/resource-center/resources/drafts`, params);
@@ -36,8 +42,8 @@ export const createDraft = (params: CreateResourceDraftDto): Vo<GameResourceVo> 
 
 /** 修改资源版本草稿 */
 export const updateDraft = (
-  resourceId: number,
-  versionId: number,
+  resourceId: string,
+  versionId: string,
   params: UpdateResourceDraftDto
 ): Vo<GameResourceVo> => {
   return reqPut(
@@ -72,7 +78,7 @@ export const offlineResource = (resourceId: number): Vo<GameResourceVo> => {
 
 /** 创建新版本 */
 export const createVersion = (
-  resourceId: number,
+  resourceId: string,
   params: CreateResourceVersionDto
 ): Vo<GameResourceVo> => {
   return reqPost(`${baseUrl}/resource-center/resources/${resourceId}/createNewVersions`, params);

@@ -68,6 +68,8 @@ import Folder from '@admin-web/assets/file-icon/folder.svg?raw';
 
 import { folderTree } from '@admin-web/views/file-management/components/folder-tree/folder-tree';
 
+const emits = defineEmits(['node-click']);
+
 const {
   treeRef,
   selectNode,
@@ -88,7 +90,7 @@ const {
   handleNodeDblclick,
   handleRenameInput,
   submitRename,
-} = folderTree();
+} = folderTree({ emits });
 
 defineExpose({
   selectNode,

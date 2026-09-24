@@ -260,7 +260,7 @@ importers:
         specifier: 1.14.0
         version: 1.14.0
       splitpanes:
-        specifier: ^4.1.2
+        specifier: 4.1.2
         version: 4.1.2(vue@3.5.35(typescript@5.9.3))
       vxe-pc-ui:
         specifier: 4.16.27

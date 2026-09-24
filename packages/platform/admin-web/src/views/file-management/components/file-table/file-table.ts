@@ -1,4 +1,8 @@
-import type { FileFolderNodeVo } from '@admin-web/apis/file-management/index.type';
+import type {
+  FileEntryVo,
+  FileFolderNodeVo,
+  OperationTargetType,
+} from '@admin-web/apis/file-management/index.type';
 import type { FileTableProps } from '@admin-web/views/file-management/components/file-table/file-table.type';
 
 import { useBtn } from '@admin-web/views/file-management/components/file-table/composables/use-btn';
@@ -6,7 +10,13 @@ import { useGrid } from '@admin-web/views/file-management/components/file-table/
 import { cloneDeep } from 'lodash';
 import { ref, watch } from 'vue';
 
-export const fileTable = ({ props }: { props: FileTableProps }) => {
+export const fileTable = ({
+  props,
+  emits,
+}: {
+  props: FileTableProps;
+  emits: (event: 'select-row', data: { res: FileEntryVo; type: OperationTargetType }) => void;
+}) => {
   const pltMainRef = ref();
   const folderNode = ref<FileFolderNodeVo>();
 
@@ -18,7 +28,7 @@ export const fileTable = ({ props }: { props: FileTableProps }) => {
     initGrid,
     handleSelectChange,
     handlePageChange,
-  } = useGrid({ pltMainRef, folderNode });
+  } = useGrid({ emits, pltMainRef, folderNode });
   const { actionButtonList, multipleUploadDialogInfo, handleMultipleUploadDialogClose } = useBtn({
     props,
     folderNode,

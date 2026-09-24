@@ -1,3 +1,8 @@
+export enum ArchiveStatusEnum {
+  /** 准备就绪 */
+  Ready = 'READY',
+}
+
 /** 文件预览会话请求 */
 export interface FilePreviewSessionRequestDto {
   /** 文件路径前缀 */
@@ -23,7 +28,7 @@ export interface FileArchiveVo extends GeneralEntity {
   /** 源文件资源SHA-256 */
   sha256: string;
   /** 归档状态 */
-  archiveStatus: string;
+  archiveStatus: ArchiveStatusEnum;
   /** 归档基础namespace，32位小写十六进制 */
   storageNamespace: string;
   /** 当前成功发布的对象前缀，内部使用 */

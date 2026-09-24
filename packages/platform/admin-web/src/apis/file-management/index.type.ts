@@ -1,3 +1,8 @@
+export enum OperationTargetType {
+  FOLDER = 'FOLDER',
+  FILE = 'FILE',
+}
+
 export enum FileFolderType {
   /** 系统文件夹 */
   SYSTEM = 'SYSTEM',

@@ -11,7 +11,7 @@ const externalDependencies = [
   'element-plus',
   'lodash-es',
   'sortablejs',
-  'splitpanes',
+  'svelte-splitpanes',
   'vue',
   'vue-router',
   'vxe-pc-ui',

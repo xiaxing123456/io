@@ -6,7 +6,7 @@ import PltGrid from './plt-grid/plt-grid.vue';
 import PltIcon from './plt-icon/plt-icon.vue';
 import PltImageCropper from './plt-image-cropper/plt-image-cropper.vue';
 import PltMarkdownEditor from './plt-markdown-editor/plt-markdown-editor.vue';
-import PltMobileContainer from './plt-mobile-container/plt-mobile-container';
+import PltMobileContainer from './plt-mobile-container/plt-mobile-container.vue';
 import PltObserverItem from './plt-observer-item/plt-observer-item';
 import PltPagination from './plt-pagination/plt-pagination.vue';
 import PltSearchButton from './plt-search-button/plt-search-button.vue';

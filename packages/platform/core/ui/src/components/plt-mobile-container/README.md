@@ -8,7 +8,7 @@
 
 ```vue
 <template>
-  <plt-mobile-container :data="panes" orientation="row" @size-change="handleSizeChange">
+  <plt-mobile-container :data="panes" @size-change="handleSizeChange">
     <template #config>
       <div class="panel">配置区</div>
     </template>
@@ -50,11 +50,11 @@ const panes = [
 
 ## 上下布局
 
-`orientation="column"` 表示上下分栏。为了保持 API 简洁，仍然使用 `width` / `minWidth` / `maxWidth`，但它们表示主轴尺寸，也就是高度。
+`horizontal` 为 `true` 时表示上下分栏。为了保持 API 简洁，仍然使用 `width` / `minWidth` / `maxWidth`，但它们表示主轴尺寸，也就是高度。
 
 ```vue
 <template>
-  <plt-mobile-container :data="panes" orientation="column">
+  <plt-mobile-container :data="panes" horizontal>
     <template #pane-0>
       <div>上方区域</div>
     </template>
@@ -85,19 +85,12 @@ const panes = [
 </template>
 ```
 
-## 兼容两栏用法
-
-未传 `data` 时，组件会保留 `left` + `preview` 的两栏行为。
+`data` 是必传的面板配置数组，组件会严格按照数组顺序渲染面板。
 
 ```vue
 <template>
-  <plt-mobile-container
-    :left-default-width="480"
-    :left-min-width="240"
-    :right-min-width="375"
-    @resized="handleResized"
-  >
-    <template #left>
+  <plt-mobile-container :data="panes" @resized="handleResized">
+    <template #editor>
       <div class="editor-panel">编辑区</div>
     </template>
 
@@ -112,18 +105,14 @@ const panes = [
 
 | 属性               | 说明                                             | 类型                             | 默认值                     |
 | ------------------ | ------------------------------------------------ | -------------------------------- | -------------------------- |
-| `data`             | 面板配置数组；传入后按数组渲染任意数量面板       | `PltMobileContainerPaneConfig[]` | `undefined`                |
-| `orientation`      | 布局方向，`row` 为左右分栏，`column` 为上下分栏  | `'row' \| 'column'`              | 根据 `horizontal` 兼容推导 |
+| `data`             | 必传的面板配置数组，按数组渲染任意数量面板         | `PltMobileContainerPaneConfig[]` | —                          |
 | `splitpanesClass`  | 透传给 `Splitpanes` 的类名                       | `string \| object \| array`      | `undefined`                |
 | `splitpanesStyle`  | 透传给 `Splitpanes` 的样式                       | `string \| object \| array`      | `undefined`                |
 | `rtl`              | 是否使用 RTL 方向                                | `boolean`                        | `false`                    |
 | `firstSplitter`    | 是否展示首个分割条                               | `boolean`                        | `false`                    |
-| `horizontal`       | 兼容旧 API；`true` 等价于 `orientation="column"` | `boolean`                        | `false`                    |
+| `horizontal`       | 是否使用上下分栏布局                             | `boolean`                        | `false`                    |
 | `pushOtherPanes`   | 是否在拖拽时推动其他面板                         | `boolean`                        | `false`                    |
 | `dblClickSplitter` | 是否允许双击分割条最大化面板                     | `boolean`                        | `false`                    |
-| `leftDefaultWidth` | 兼容两栏模式：左侧默认宽度                       | `number`                         | `400`                      |
-| `leftMinWidth`     | 兼容两栏模式：左侧最小宽度                       | `number`                         | `80`                       |
-| `rightMinWidth`    | 兼容两栏模式：右侧最小宽度                       | `number`                         | `320`                      |
 
 ## Pane Data
 
@@ -137,7 +126,7 @@ const panes = [
 | `flex`     | 剩余空间分配权重，优先级低于 `width`                | `number`                  |
 | `class`    | 面板类名                                            | `unknown`                 |
 | `style`    | 面板样式                                            | `unknown`                 |
-| `attrs`    | 透传到 `Pane` 的属性                                | `Record<string, unknown>` |
+| `attrs`    | 透传到 `Pane` 的属性                                | `PltMobileContainerPaneAttrs` |
 | `data`     | 用户自定义数据，会传给作用域插槽和事件              | `unknown`                 |
 
 尺寸规则：
@@ -148,6 +137,7 @@ const panes = [
 - 没写 `width` 的面板会自动分配剩余空间。
 - 多个自动面板会按 `flex` 权重分配剩余空间；未写 `flex` 时按 `1` 处理。
 - 像素值会按当前布局方向转换为 `splitpanes` 需要的百分比。
+- `attrs.snapSize` 为边缘吸附阈值，单位为百分比，默认 `0`（禁用）；拖拽到相邻面板边缘的阈值内时会自动吸附。
 
 ## Slots
 
@@ -156,9 +146,9 @@ const panes = [
 | `pane.slot`     | `data` 中配置的命名插槽                              |
 | `pane-${index}` | 未配置 `slot` 时可按索引提供插槽，如 `pane-0`        |
 | `default`       | 作用域默认插槽，参数为 `{ pane, index, size, data }` |
-| `left`          | 兼容两栏模式：左侧区域                               |
-| `preview`       | 兼容两栏模式：右侧预览区域                           |
-| `right`         | 兼容两栏模式：`preview` 的兜底                       |
+| `left`          | 旧配置插槽（请通过 `data` 配置面板）                 |
+| `preview`       | 旧配置插槽（请通过 `data` 配置面板）                 |
+| `right`         | 旧配置插槽（请通过 `data` 配置面板）                 |
 
 ## Events
 

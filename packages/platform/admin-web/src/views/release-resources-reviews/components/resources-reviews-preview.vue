@@ -70,7 +70,6 @@ import { generateImageFileUrl } from '@admin-web/apis/file';
 import { getGameResourceReviewItem, review } from '@admin-web/apis/release-resources-reviews';
 import { GameResourceReviewStatus } from '@admin-web/apis/release-resources-reviews/index.type';
 import { useApi } from '@admin-web/composables/use-api';
-import { PageEvent } from '@admin-web/views/release-resources-reviews/release-resources-reviews.type';
 import { categoryOptions } from '@admin-web/views/release-resources/composables/common';
 import { useMarkdownPreview } from '@io-platform/core-ui/src/components/plt-markdown-editor/composables/use-markdown-preview';
 import { computed, onMounted, ref } from 'vue';
@@ -106,7 +105,7 @@ const initPage = async () => {
 };
 
 const notifyParentRefresh = () => {
-  window.opener?.postMessage({ type: PageEvent.Refresh }, window.location.origin);
+  window.opener?.postMessage({ type: PageEventEnum.Refresh }, window.location.origin);
 };
 
 const handleCancel = () => {

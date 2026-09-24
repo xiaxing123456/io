@@ -29,3 +29,11 @@ export enum DialogTypeEnum {
   /** 复制弹窗 */
   Copy = 'copy',
 }
+
+/**
+ * @name 页面事件枚举
+ * @var Refresh === 刷新
+ */
+export enum PageEventEnum {
+  Refresh = 'Refresh',
+}

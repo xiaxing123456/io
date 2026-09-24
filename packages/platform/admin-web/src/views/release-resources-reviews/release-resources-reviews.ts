@@ -5,8 +5,7 @@ import type { PltGridProps, PltTreeProps } from '@io-platform/core-ui/src';
 import { getGameResourceReviewList } from '@admin-web/apis/release-resources-reviews';
 import { GameResourceReviewStatus } from '@admin-web/apis/release-resources-reviews/index.type';
 import { ModuleTypeEnum, useNewWindow } from '@admin-web/composables/use-new-window';
-import { Orders } from '@admin-web/enums/global.enum';
-import { PageEvent } from '@admin-web/views/release-resources-reviews/release-resources-reviews.type';
+import { Orders, PageEventEnum } from '@admin-web/enums/global.enum';
 import { formatCategory } from '@admin-web/views/release-resources/composables/common';
 import { PltActionButtonEnum } from '@io-platform/core-ui/src';
 import { ElMessage } from 'element-plus';
@@ -169,13 +168,14 @@ export const releaseResourcesReviews = () => {
       type: 'default',
       icon: 'icon-plt-shenpi',
       iconColor: '#246de6',
+      disabled: selectRows.value.length !== 1,
       operator: triggerResourcesReviews,
     },
   ]);
 
   const handleChecklistRefreshMessage = (event: MessageEvent) => {
     if (event.origin !== window.location.origin) return;
-    if (event.data?.type !== PageEvent.Refresh) return;
+    if (event.data?.type !== PageEventEnum.Refresh) return;
     ElMessage.success('操作成功');
     initPage();
   };

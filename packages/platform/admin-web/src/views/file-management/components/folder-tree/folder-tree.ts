@@ -1,8 +1,13 @@
+import { FileFolderNodeVo, OperationTargetType } from '@admin-web/apis/file-management/index.type';
 import { useFolderRename } from '@admin-web/views/file-management/components/folder-tree/composables/use-folder-rename';
 import { useMenuBtn } from '@admin-web/views/file-management/components/folder-tree/composables/use-menu-btn';
 import { useTree } from '@admin-web/views/file-management/components/folder-tree/composables/use-tree';
 import { onMounted } from 'vue';
-export const folderTree = () => {
+export const folderTree = ({
+  emits,
+}: {
+  emits: (event: 'node-click', data: { res: FileFolderNodeVo; type: OperationTargetType }) => void;
+}) => {
   const {
     treeRef,
     selectNode,
@@ -12,7 +17,7 @@ export const folderTree = () => {
     removeFolderNode,
     handleCurrentChange,
     handleNodeDragend,
-  } = useTree();
+  } = useTree({ emits });
 
   const {
     renameInputRef,

@@ -35,19 +35,19 @@ export interface CreateResourceDraftDto {
 
   /** icon 文件 */
   iconSha256: string;
-  /** 资源描述 */
-  description: string;
-  /** 售价 */
-  sellingPrice: number;
-  /** 支持平台 */
-  supportedPlatforms: ResourcePlatform[];
   /** 截图文件 */
   screenshotSha256s: string[];
+  /** 售价 */
+  sellingPrice: number;
   /** 预览视频 */
   videoPreviewUrl: string;
+  /** 资源描述 */
+  description: string;
 
   /** 版本号 */
   versionNo: string;
+  /** 支持平台 */
+  supportedPlatforms: ResourcePlatform[];
   /** 版本说明 */
   releaseNote: string;
   /** 资源包 */
@@ -132,6 +132,8 @@ export interface GameResourceSubmissionVo extends GeneralEntity {
   latestVersionNo: string;
   /** 最新版本状态 */
   latestVersionStatus: GameResourceVersionStatus;
+  /** 最新版本资源包SHA-256 */
+  latestResourcePackSha256: string;
   /** 最新版本提交时间 */
   latestSubmittedAt: string;
 }

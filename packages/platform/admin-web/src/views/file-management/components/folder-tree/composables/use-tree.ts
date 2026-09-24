@@ -3,14 +3,18 @@ import type { PltTreeProps } from '@io-platform/core-ui/src';
 import type { VxeTreeEvents, VxeTreeInstance } from 'vxe-pc-ui';
 
 import { dragFileFolder, getFileFolderList } from '@admin-web/apis/file-management';
-import { FolderDropType } from '@admin-web/apis/file-management/index.type';
+import { FolderDropType, OperationTargetType } from '@admin-web/apis/file-management/index.type';
 import { nextTick, ref } from 'vue';
 
 type FolderTreeExpose = {
   pltTreeRef: VxeTreeInstance<FileFolderNodeVo>;
 };
 
-export const useTree = () => {
+export const useTree = ({
+  emits,
+}: {
+  emits: (event: 'node-click', data: { res: FileFolderNodeVo; type: OperationTargetType }) => void;
+}) => {
   const treeRef = ref<FolderTreeExpose>();
   const selectNode = ref<FileFolderNodeVo | null>(null);
   const treeOptions = ref<PltTreeProps<FileFolderNodeVo>>({
@@ -101,6 +105,7 @@ export const useTree = () => {
 
   /** 选中节点 */
   const handleCurrentChange = ({ node }: { node: FileFolderNodeVo }) => {
+    emits('node-click', { res: node, type: OperationTargetType.FOLDER });
     if (selectNode.value?.id === node.id) return;
     selectNode.value = node;
   };

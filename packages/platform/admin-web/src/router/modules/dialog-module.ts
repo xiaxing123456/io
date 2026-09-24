@@ -10,11 +10,11 @@ const customizeOps: RouteMetaCustomizeOptions = {
 
 export const dialogRouters: RouteRecordRaw[] = [
   {
-    path: '/file-preview',
-    name: 'file-preview',
-    component: viewComponent.FilePreview,
+    path: '/add-release-resources',
+    name: 'add-release-resources',
+    component: viewComponent.AddReleaseResources,
     meta: {
-      title: '文件预览',
+      title: '添加发布资源',
       [RouteMetaCustomizeOpsKey.Name]: customizeOps,
     },
   },
@@ -24,6 +24,15 @@ export const dialogRouters: RouteRecordRaw[] = [
     component: viewComponent.ResourcesReviewsPreview,
     meta: {
       title: '资源审批预览',
+      [RouteMetaCustomizeOpsKey.Name]: customizeOps,
+    },
+  },
+  {
+    path: '/release-resources-play',
+    name: 'release-resources-play',
+    component: viewComponent.ReleaseResourcesPlay,
+    meta: {
+      title: '发布资源游玩',
       [RouteMetaCustomizeOpsKey.Name]: customizeOps,
     },
   },

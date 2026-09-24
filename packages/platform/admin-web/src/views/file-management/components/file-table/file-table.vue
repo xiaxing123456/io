@@ -43,6 +43,7 @@ import { fileTable } from '@admin-web/views/file-management/components/file-tabl
 import { formatFileSize } from '@io-platform/core-common';
 
 const props = withDefaults(defineProps<FileTableProps>(), {});
+const emits = defineEmits(['select-row']);
 
 const {
   pltMainRef,
@@ -56,7 +57,7 @@ const {
   actionButtonList,
   multipleUploadDialogInfo,
   handleMultipleUploadDialogClose,
-} = fileTable({ props });
+} = fileTable({ props, emits });
 </script>
 
 <style lang="scss" scoped>

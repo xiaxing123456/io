@@ -4,16 +4,18 @@ import type { Ref } from 'vue';
 import type { VxePagerDefines } from 'vxe-pc-ui';
 
 import { queryFileEntryList } from '@admin-web/apis/file-management';
+import { OperationTargetType } from '@admin-web/apis/file-management/index.type';
 import { useApi } from '@admin-web/composables/use-api';
 import { debounce } from 'lodash';
 import { reactive, ref } from 'vue';
-
 export const useGrid = ({
+  emits,
   pltMainRef,
   folderNode,
 }: {
   pltMainRef: Ref<HTMLElement>;
   folderNode: Ref<FileFolderNodeVo | undefined>;
+  emits: (event: 'select-row', data: { res: FileEntryVo; type: OperationTargetType }) => void;
 }) => {
   const pltGridRef = ref();
   const selectedList = ref<FileEntryVo[]>([]);
@@ -74,8 +76,9 @@ export const useGrid = ({
     100
   );
 
-  const handleSelectChange = ({ rows }: { rows: FileEntryVo[] }) => {
+  const handleSelectChange = ({ rows, row }: { rows: FileEntryVo[]; row: FileEntryVo }) => {
     selectedList.value = rows;
+    emits('select-row', { res: row, type: OperationTargetType.FILE });
   };
 
   const handlePageChange = ({ currentPage, pageSize }: VxePagerDefines.PageChangeEventParams) => {

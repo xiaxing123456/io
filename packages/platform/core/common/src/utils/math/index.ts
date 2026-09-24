@@ -23,3 +23,23 @@ export const numberFormatForDouble = (val: MathType, precision = 14): number => 
 export const isFiniteNumber = (val: number | string) => {
     return isFinite(Number(val));
 };
+
+/**
+ * 截取百分比
+ * @param value 值
+ * @param min 最小值
+ * @param max 最大值
+ * @returns
+ */
+export const clampPercent = (value: number, min = 0, max = 100) => {
+    return Math.min(max, Math.max(min, value));
+};
+
+/**
+ * 截取数字
+ * @param value 值
+ * @returns
+ */
+export const roundNumber = (value: number) => {
+    return Math.round(value * 10000) / 10000;
+};
