@@ -1,22 +1,18 @@
 import type { ReleaseResourcesPlayQuery } from '@admin-web/views/release-resources-play/release-resources-play.type';
 
 import { createPreviewSession } from '@admin-web/apis/file';
-import { computed, onMounted, ref } from 'vue';
+import { onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 
 export const releaseResourcesPlay = () => {
   const route = useRoute();
-  const queryParams = computed<ReleaseResourcesPlayQuery>(() => route.query);
-  const previewContainerRef = ref<HTMLElement>();
-  const sha256 = computed(() => {
-    return route.query.sha256 as string;
-  });
-
+  const queryParams = route.query as ReleaseResourcesPlayQuery;
   const previewUrl = ref('');
+  const previewError = ref(false);
 
   const initPage = async () => {
     try {
-      const { activeObjectPrefix, sourceRootPath } = queryParams.value;
+      const { activeObjectPrefix, sourceRootPath } = queryParams;
       console.log(activeObjectPrefix, sourceRootPath);
       const { data: data2 } = await createPreviewSession({
         activeObjectPrefix: activeObjectPrefix,
@@ -25,6 +21,7 @@ export const releaseResourcesPlay = () => {
       });
       previewUrl.value = `/api${data2.previewPath}`;
     } catch (e) {
+      previewError.value = true;
       logger.error(e);
     }
   };
@@ -33,5 +30,5 @@ export const releaseResourcesPlay = () => {
     await initPage();
   });
 
-  return { previewUrl };
+  return { previewError, previewUrl };
 };

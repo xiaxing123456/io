@@ -35,12 +35,6 @@ const commandHandlers = {
       Promise.resolve().then(() =>
         handleGeEnvFile({
           sourcePkgName: 'engine',
-          targetPkgName: 'platform/admin-vue',
-        })
-      ),
-      Promise.resolve().then(() =>
-        handleGeEnvFile({
-          sourcePkgName: 'engine',
           targetPkgName: 'platform/admin-web',
         })
       ),
@@ -53,7 +47,7 @@ const commandHandlers = {
     ];
     await Promise.all(promises);
   },
-  'build:admin-vue': async () => {
+  'build:admin-web': async () => {
     await handleBuildCommand(buildCommands['build:all']);
   },
 };

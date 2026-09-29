@@ -16,13 +16,18 @@
           </p>
         </div>
       </div>
-      <div class="release-resources-play__status" :class="{ 'is-ready': previewUrl }">
+      <div
+        class="release-resources-play__status"
+        :class="{ 'is-ready': previewUrl, 'is-error': previewError }"
+      >
         <span class="release-resources-play__status-dot" aria-hidden="true"></span>
         <span>
           {{
-            previewUrl
-              ? $t('admin-web.file_preview.ready')
-              : $t('admin-web.file_preview.loading')
+            previewError
+              ? $t('admin-web.file_preview.error')
+              : previewUrl
+                ? $t('admin-web.file_preview.ready')
+                : $t('admin-web.file_preview.loading')
           }}
         </span>
       </div>
@@ -60,7 +65,7 @@
 <script lang="ts" setup>
 import { releaseResourcesPlay } from '@admin-web/views/release-resources-play/release-resources-play';
 
-const { previewUrl } = releaseResourcesPlay();
+const { previewError, previewUrl } = releaseResourcesPlay();
 </script>
 
 <style lang="scss" scoped>
@@ -186,10 +191,8 @@ const { previewUrl } = releaseResourcesPlay();
     border: 1px solid rgba(var(--plt-color-primary-rgb), 0.18);
     border-radius: var(--plt-radius-m);
     background-color: var(--plt-color-bg-elevated);
-    background-image: linear-gradient(
-        rgba(var(--plt-color-primary-rgb), 0.06) 1px,
-        transparent 1px
-      ),
+    background-image:
+      linear-gradient(rgba(var(--plt-color-primary-rgb), 0.06) 1px, transparent 1px),
       linear-gradient(90deg, rgba(var(--plt-color-primary-rgb), 0.06) 1px, transparent 1px);
     background-size: var(--plt-btn-height) var(--plt-btn-height);
     box-shadow: var(--plt-shadow-popup);
