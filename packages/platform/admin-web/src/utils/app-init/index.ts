@@ -2,14 +2,16 @@ import type { App } from 'vue';
 
 import { setupI18n } from '@admin-web/i18n';
 import { initRouter } from '@admin-web/router';
-import { uploadTaskStore } from '@admin-web/stores/modules/upload-task';
 import { initStores } from '@admin-web/stores';
 import { appAccessStore } from '@admin-web/stores/modules/app-access';
+import { uploadTaskStore } from '@admin-web/stores/modules/upload-task';
 import { userAccessStore } from '@admin-web/stores/modules/user-access';
 import { envVariables } from '@admin-web/utils/env-var';
 
 import { SystemLanguage } from '@io-platform/core-locales/src';
 import { PlatformComponentSize, PlatformTheme, platformUI } from '@io-platform/core-ui/src';
+
+import '@io-platform/core-ui/src/styles/index.scss';
 
 import '@admin-web/assets/style/index.scss';
 
