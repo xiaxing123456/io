@@ -1,6 +1,7 @@
 import { genConfigFileForEnv } from '@io-platform/dev-tools';
 import vue from '@vitejs/plugin-vue';
 import vueJsx from '@vitejs/plugin-vue-jsx';
+import { codeInspectorPlugin } from 'code-inspector-plugin';
 import dotenv from 'dotenv';
 import { readFileSync } from 'fs';
 import { fileURLToPath, URL } from 'node:url';
@@ -41,6 +42,7 @@ export default defineConfig({
   plugins: [
     vue(),
     vueJsx(),
+    codeInspectorPlugin({ bundler: 'vite' }),
     {
       name: 'admin-vue:inject-config-script',
       transformIndexHtml(html) {
@@ -62,6 +64,11 @@ export default defineConfig({
     port: +(process.env.VITE_PORT || 3000), // 设置服务启动端口号
     open: process.env.VITE_OPEN_BROWSER === 'on', // 设置服务启动时是否自动打开浏览器
     cors: true, // 允许跨域
+    watch: {
+      // Windows 下通过轮询稳定监听 workspace 中 core-ui 等外部包的源码变化
+      usePolling: true,
+      interval: 300,
+    },
     proxy: {
       // 接口代理
       [process.env.VITE_BASE_URL]: {

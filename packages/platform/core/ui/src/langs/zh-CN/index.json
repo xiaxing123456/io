@@ -1,0 +1,88 @@
+{
+  "core-ui": {
+    "common": {
+      "cancel": "取消",
+      "confirm": "确定",
+      "placeholder": "请输入",
+      "search": "搜索"
+    },
+    "mobileContainer": {
+      "collapse": "收起",
+      "expand": "展开"
+    },
+    "empty": {
+      "description": "暂无数据"
+    },
+    "imageCropper": {
+      "title": "上传图片",
+      "sourceAlt": "待裁剪图片",
+      "previewAlt": "已裁剪图片",
+      "replace": "重新上传",
+      "zoomIn": "放大",
+      "zoomOut": "缩小",
+      "rotate": "顺时针旋转 90°",
+      "zoomInAria": "放大图片",
+      "zoomOutAria": "缩小图片",
+      "rotateAria": "顺时针旋转图片",
+      "select": "选择图片",
+      "loadFailed": "图片加载失败，请重新选择",
+      "typeUnsupported": "仅支持 {types} 格式的图片",
+      "cropFailed": "图片裁剪失败，请重试",
+      "selectFirst": "请先选择需要裁剪的图片"
+    },
+    "markdownEditor": {
+      "editor": "编辑",
+      "preview": "预览",
+      "placeholder": "请输入 Markdown 内容",
+      "empty": "暂无预览内容",
+      "insert": {
+        "heading": "标题",
+        "bold": "粗体文本",
+        "italic": "斜体文本",
+        "strike": "删除线文本",
+        "blockquote": "引用内容",
+        "listItem": "列表项",
+        "code": "代码",
+        "link": "链接文本"
+      },
+      "imageLinkDialog": {
+        "title": "添加图片连接",
+        "description": "图片描述",
+        "descriptionPlaceholder": "请输入图片描述",
+        "url": "图片连接",
+        "urlPlaceholder": "请输入图片连接",
+        "descriptionRequired": "请输入图片描述",
+        "urlRequired": "请输入图片连接",
+        "urlInvalid": "请输入有效的图片连接"
+      },
+      "imageUpload": {
+        "typeUnsupported": "仅支持 PNG、JPEG、WebP 或 GIF 格式的图片",
+        "urlMissing": "图片上传未返回连接",
+        "failed": "图片上传失败，请重试"
+      },
+      "toolbarGroups": {
+        "heading": "标题",
+        "list": "列表",
+        "code": "代码",
+        "image": "图片"
+      },
+      "toolbar": {
+        "heading1": "一级标题",
+        "heading2": "二级标题",
+        "heading3": "三级标题",
+        "bold": "粗体",
+        "italic": "斜体",
+        "strike": "删除线",
+        "blockquote": "引用",
+        "unorderedList": "无序列表",
+        "orderedList": "有序列表",
+        "inlineCode": "行内代码",
+        "codeBlock": "代码块",
+        "link": "链接",
+        "imageLink": "添加图片连接",
+        "imageUpload": "上传图片",
+        "horizontalRule": "分隔线"
+      }
+    }
+  }
+}

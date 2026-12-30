@@ -5,29 +5,29 @@
         <app-nav></app-nav>
       </template>
       <template #main>
-        <app-header></app-header>
-        <div class="app-body">
-          <router-view v-slot="{ Component, route }">
-            <keep-alive>
-              <component :is="Component" :key="route.fullPath"></component>
-            </keep-alive>
-          </router-view>
+        <div class="app-main-content">
+          <app-header></app-header>
+          <div class="app-body">
+            <router-view v-slot="{ Component }">
+              <keep-alive :include="cachedViewNames">
+                <component v-show="isAccessible" :is="Component" :key="pageRenderKey"></component>
+              </keep-alive>
+              <unauthorized v-show="!isAccessible"></unauthorized>
+            </router-view>
+          </div>
         </div>
       </template>
     </plt-mobile-container>
   </div>
 </template>
 <script lang="ts" setup>
+import Unauthorized from '@admin-web/components/unauthorized/unauthorized.vue';
 import AppHeader from '@admin-web/views/layout/components/app-header/app-header.vue';
 import AppNav from '@admin-web/views/layout/components/app-nav/app-nav.vue';
 
-import { ref } from 'vue';
+import { mainLayout } from '@admin-web/views/layout/main-layout';
 
-/** 主页面布局 */
-const layoutMainList = ref([
-  { key: 'nav', slot: 'nav', width: 260, minWidth: 80, maxWidth: 400 },
-  { key: 'main', slot: 'main' },
-]);
+const { layoutMainList, isAccessible, cachedViewNames, pageRenderKey } = mainLayout();
 </script>
 
 <style lang="scss" scoped>
@@ -35,10 +35,23 @@ const layoutMainList = ref([
   height: 100%;
   width: 100%;
   overflow: hidden;
-  .app-body {
+  color: var(--plt-color-text-primary);
+  background-color: var(--plt-color-bg-container);
+
+  .app-main-content {
+    display: flex;
+    flex-direction: column;
     width: 100%;
-    height: calc(100% - 50px);
-    padding: 20px;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .app-body {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    padding: var(--plt-padding-s);
+    background-color: var(--plt-color-bg-page);
   }
 }
 </style>

@@ -26,16 +26,18 @@
     "element-plus": "^2.13.1",
     "vue": "^3.5.26",
     "vue-router": "^4.6.4",
-    "vxe-pc-ui": "4.15.21",
+    "vxe-pc-ui": "4.16.27",
     "vxe-table": "4.19.23",
     "xe-utils": "4.0.10"
   },
   "dependencies": {
     "@io-platform/core-common": "workspace:*",
+    "@io-platform/core-locales": "workspace:*",
     "@vueuse/core": "^14.1.0",
+    "cropperjs": "^1.6.2",
     "lodash-es": "^4.17.22",
     "sortablejs": "1.14.0",
-    "splitpanes": "^4.1.2"
+    "splitpanes": "4.1.2"
   },
   "devDependencies": {
     "@element-plus/icons-vue": "^2.3.2",

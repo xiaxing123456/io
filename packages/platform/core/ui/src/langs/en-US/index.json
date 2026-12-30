@@ -1,0 +1,88 @@
+{
+  "core-ui": {
+    "common": {
+      "cancel": "Cancel",
+      "confirm": "Confirm",
+      "placeholder": "Please enter",
+      "search": "Search"
+    },
+    "mobileContainer": {
+      "collapse": "Collapse",
+      "expand": "Expand"
+    },
+    "empty": {
+      "description": "No data"
+    },
+    "imageCropper": {
+      "title": "Upload image",
+      "sourceAlt": "Image to crop",
+      "previewAlt": "Cropped image",
+      "replace": "Upload again",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "rotate": "Rotate 90° clockwise",
+      "zoomInAria": "Zoom in on image",
+      "zoomOutAria": "Zoom out on image",
+      "rotateAria": "Rotate image clockwise",
+      "select": "Select image",
+      "loadFailed": "The image could not be loaded. Please choose another image.",
+      "typeUnsupported": "Only {types} image formats are supported",
+      "cropFailed": "The image could not be cropped. Please try again.",
+      "selectFirst": "Please select an image to crop first"
+    },
+    "markdownEditor": {
+      "editor": "Editor",
+      "preview": "Preview",
+      "placeholder": "Enter Markdown content",
+      "empty": "No preview content",
+      "insert": {
+        "heading": "Heading",
+        "bold": "bold text",
+        "italic": "italic text",
+        "strike": "strikethrough text",
+        "blockquote": "Quote",
+        "listItem": "List item",
+        "code": "code",
+        "link": "link text"
+      },
+      "imageLinkDialog": {
+        "title": "Add image link",
+        "description": "Image description",
+        "descriptionPlaceholder": "Enter an image description",
+        "url": "Image link",
+        "urlPlaceholder": "Enter an image link",
+        "descriptionRequired": "Enter an image description",
+        "urlRequired": "Enter an image link",
+        "urlInvalid": "Enter a valid image link"
+      },
+      "imageUpload": {
+        "typeUnsupported": "Only PNG, JPEG, WebP, or GIF images are supported",
+        "urlMissing": "Image upload returned no link",
+        "failed": "Image upload failed. Please try again."
+      },
+      "toolbarGroups": {
+        "heading": "Heading",
+        "list": "List",
+        "code": "Code",
+        "image": "Image"
+      },
+      "toolbar": {
+        "heading1": "Heading 1",
+        "heading2": "Heading 2",
+        "heading3": "Heading 3",
+        "bold": "Bold",
+        "italic": "Italic",
+        "strike": "Strikethrough",
+        "blockquote": "Blockquote",
+        "unorderedList": "Unordered list",
+        "orderedList": "Ordered list",
+        "inlineCode": "Inline code",
+        "codeBlock": "Code block",
+        "link": "Link",
+        "imageLink": "Add image link",
+        "imageUpload": "Upload image",
+        "horizontalRule": "Horizontal rule"
+      }
+    }
+  }
+}

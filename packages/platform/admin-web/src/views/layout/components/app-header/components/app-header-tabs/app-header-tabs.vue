@@ -26,8 +26,9 @@
   </div>
 </template>
 <script lang="ts" setup>
-import type { VxeTabsEvents } from 'vxe-pc-ui';
+import type { VxePulldownEvents, VxeTabsEvents } from 'vxe-pc-ui';
 
+import { appAccessStore } from '@admin-web/stores/modules/app-access';
 import { userAccessStore } from '@admin-web/stores/modules/user-access';
 import { ClearUserTabType } from '@admin-web/stores/modules/user-access/index.type';
 import { computed, ref } from 'vue';
@@ -35,6 +36,7 @@ import { useRoute, useRouter } from 'vue-router';
 
 const router = useRouter();
 const route = useRoute();
+const appAccess = appAccessStore();
 const userAccess = userAccessStore();
 const selectTab = computed({
   get() {
@@ -86,7 +88,7 @@ const tabCloseEvent: VxeTabsEvents.TabClose = ({ name }) => {
 };
 
 /**  页签配置点击事件 */
-const tabOptionClickEvent = ({ option }: { option: { label: string; value: string } }) => {
+const tabOptionClickEvent: VxePulldownEvents.OptionClick = ({ option }) => {
   switch (option.value) {
     case ClearUserTabType.CloseOther:
     case ClearUserTabType.CloseLeft:

@@ -15,13 +15,13 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(var(--plt-basic-bg-color-rgb), 0.7);
+  background-color: rgba(var(--plt-color-bg-container-rgb), 0.7);
   background-image: url('./src/assets/loading.gif');
   background-repeat: no-repeat;
   background-position: center;
   background-size: 60px 60px;
   opacity: 0;
-  animation: show 0.25s ease-in-out 0.25s forwards;
+  animation: show 0.1s ease-in-out 0.1s forwards;
   z-index: inherit;
 }
 

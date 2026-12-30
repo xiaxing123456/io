@@ -57,6 +57,16 @@ const servicePlugin = () => {
             ],
         },
         {
+            text: 'Apache Karaf',
+            collapsed: false,
+            items: [
+                {
+                    text: 'Karaf 常用命令与插件排查',
+                    link: '/karaf/karaf-commands',
+                },
+            ],
+        },
+        {
             text: 'Docker',
             collapsed: false,
             items: [

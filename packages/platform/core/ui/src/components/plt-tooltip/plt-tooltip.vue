@@ -10,8 +10,8 @@
 import type { PltTooltipProps } from '../../types/plt-tooltip/plt-tooltip';
 
 import { computed, onMounted, onUnmounted, ref, useAttrs, useSlots } from 'vue';
+import { useTextWidth } from '../../composables/use-text-width';
 import { getElContentWidth } from '../../utils/style';
-import { useTextWidth } from '../plt-menu/src/composables/use-text-width';
 
 defineOptions({
   name: 'PltTooltip',
@@ -85,9 +85,7 @@ const getAttrs = computed(() => {
     enterable: false,
     ...attrs,
     isControlShowTooltip: props.isControlShowTooltip,
-    popperClass: userPopperClass
-      ? `${FIXED_POPPER_CLASS} ${userPopperClass}`
-      : FIXED_POPPER_CLASS,
+    popperClass: userPopperClass ? `${FIXED_POPPER_CLASS} ${userPopperClass}` : FIXED_POPPER_CLASS,
     disabled: props.disabled || (showTooltip.value && !props.isControlShowTooltip),
   };
 });

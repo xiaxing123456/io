@@ -1,27 +1,16 @@
 import type { App } from 'vue';
+import type { Locale } from 'vue-i18n';
 
-import { unref } from 'vue';
-import { createI18n, Locale } from 'vue-i18n';
+import { createI18n } from 'vue-i18n';
 import { loadLocalesMapFromDir } from './tools';
-import { LoadMessageFn, LocaleSetupOptions, SystemLanguage } from './typing';
+import {
+  LocaleMessages,
+  LocaleSetupOptions,
+  LocaleSource,
+  SystemLanguage,
+} from './typing';
 
-/**
- * 创建全局 i18n 实例。
- *
- * globalInjection: true
- * - 开启全局注入，模板中可以直接使用 $t、$te。
- *
- * legacy: false
- * - 使用 Vue I18n Composition API 模式。
- * - i18n.global.locale 是 ref，设置语言时需要使用 .value。
- *
- * locale: ''
- * - 初始化时暂不指定语言。
- * - 实际语言会在 setupI18n 中加载并设置。
- *
- * messages: {}
- * - 初始语言包为空，通过 import.meta.glob 动态加载。
- */
+/** 全局 Vue I18n 实例；语言资源统一由本模块管理。 */
 const i18n = createI18n({
   globalInjection: true,
   legacy: false,
@@ -29,97 +18,101 @@ const i18n = createI18n({
   messages: {},
 });
 
-/**
- * 使用 Vite import.meta.glob 扫描当前包内的语言包文件。
- *
- * 约定目录结构：
- *
- * src/langs/zh-CN/index.json
- * src/langs/en-US/index.json
- */
+/** 扫描 core-locales 内置语言资源。 */
 const modules = import.meta.glob('./langs/**/*.json');
-
-/**
- * 本地语言包映射。
- *
- * 将 import.meta.glob 的扫描结果转换成按语言分组的加载函数：
- *
- * {
- *   'zh-CN': async () => ({ default: { ... } }),
- *   'en-US': async () => ({ default: { ... } })
- * }
- */
 const localesMap = loadLocalesMapFromDir(/\.\/langs\/([^/]+)\/(.*)\.json$/, modules);
 
-/**
- * 外部语言包加载函数。
- *
- * 由 setupI18n 的 options.loadMessages 传入，
- * 用于让业务应用加载并合并自己的语言包。
- */
-let loadMessages: LoadMessageFn;
+/** 保存语言资源源及稳定的注册顺序。 */
+const localeSources = new Map<string, LocaleSource>();
+const localeSourceOrders = new Map<string, number>();
+let localeSourceOrder = 0;
+
+/** 避免较慢的旧请求覆盖较新的语言切换结果。 */
+let localeRequestId = 0;
+
+/** 递归合并语言资源，且不修改资源源返回的原始对象。 */
+const mergeMessages = (target: LocaleMessages, source: LocaleMessages): LocaleMessages => {
+  Object.entries(source).forEach(([key, value]) => {
+    if (value && typeof value === 'object' && !Array.isArray(value)) {
+      const currentValue = target[key];
+      const nestedTarget =
+        currentValue && typeof currentValue === 'object' && !Array.isArray(currentValue)
+          ? (currentValue as LocaleMessages)
+          : {};
+      target[key] = mergeMessages(nestedTarget, value as LocaleMessages);
+      return;
+    }
+    target[key] = Array.isArray(value) ? [...value] : value;
+  });
+  return target;
+};
 
 /**
- * 设置当前语言。
+ * 注册一个语言资源源。
  *
- * @param locale 要切换的语言，例如 zh-CN、en-US
+ * 同名资源源会被替换，因此应用热更新或插件重复安装不会重复累积。
+ * 返回注销函数，供按需加载的插件在卸载时移除资源源。
  */
-function setI18nLanguage(locale: Locale) {
-  // legacy: false 时，locale 是 ref，需要通过 .value 修改
+const registerLocaleSource = (source: LocaleSource) => {
+  if (!localeSourceOrders.has(source.name)) {
+    localeSourceOrders.set(source.name, localeSourceOrder++);
+  }
+  localeSources.set(source.name, source);
+
+  return () => {
+    if (localeSources.get(source.name) !== source) return;
+    localeSources.delete(source.name);
+    localeSourceOrders.delete(source.name);
+  };
+};
+
+/** 设置 Vue I18n 当前语言并同步 HTML lang 属性。 */
+const setI18nLanguage = (locale: Locale) => {
   i18n.global.locale.value = locale;
-
-  // 同步更新 html lang 属性，便于 SEO、无障碍和浏览器识别语言
   document?.querySelector('html')?.setAttribute('lang', locale);
-}
-
-/**
- * 加载并切换语言。
- *
- * 执行流程：
- * 1. 如果当前语言已经是目标语言，则直接返回
- * 2. 加载核心包内置语言包
- * 3. 加载业务应用扩展语言包
- * 4. 合并业务语言包
- * 5. 设置当前语言
- */
-const loadLocaleMessages = async (lang: SystemLanguage) => {
-  // 当前语言已是目标语言，无需重复加载
-  if (unref(i18n.global.locale) === lang) {
-    return setI18nLanguage(lang);
-  }
-
-  // 加载核心包内置语言包
-  const message = await localesMap[lang]?.();
-  if (message?.default) {
-    i18n.global.setLocaleMessage(lang, message.default);
-  }
-
-  // 加载业务应用扩展语言包
-  const mergeMessage = await loadMessages(lang);
-  i18n.global.mergeLocaleMessage(lang, mergeMessage);
-
-  // 语言包加载完成后再切换语言
-  return setI18nLanguage(lang);
 };
 
 /**
- * 初始化国际化。
+ * 从所有已注册资源源加载目标语言，并一次性提交到 Vue I18n。
  *
- * @param app Vue 应用实例
- * @param options 国际化初始化配置
+ * 所有资源源并行加载，最终按照优先级和注册顺序稳定合并。
  */
+const setLocale = async (locale: SystemLanguage) => {
+  const requestId = ++localeRequestId;
+  const sources = [...localeSources.values()].sort((left, right) => {
+    const priorityDifference = (left.priority || 0) - (right.priority || 0);
+    if (priorityDifference) return priorityDifference;
+    return (localeSourceOrders.get(left.name) || 0) - (localeSourceOrders.get(right.name) || 0);
+  });
+  const loadedMessages = await Promise.all(
+    sources.map(async source => ({ source, messages: await source.load(locale) }))
+  );
+
+  // 用户在加载期间再次切换语言时，丢弃本次过期结果。
+  if (requestId !== localeRequestId) return;
+
+  const messages = loadedMessages.reduce<LocaleMessages>((result, loaded) => {
+    if (loaded.messages) mergeMessages(result, loaded.messages);
+    return result;
+  }, {});
+
+  i18n.global.setLocaleMessage(locale, messages);
+  setI18nLanguage(locale);
+};
+
+/** 安装 Vue I18n 并加载初始语言。 */
 const setupI18n = async (app: App, options: LocaleSetupOptions = {}) => {
-  // 默认语言，未传入时使用简体中文
   const { defaultLocale = SystemLanguage.ZhCn } = options;
-
-  // 保存业务扩展语言包加载函数；未传入时使用空函数
-  loadMessages = options.loadMessages || (async () => ({}));
-
-  // 安装 vue-i18n 插件
   app.use(i18n);
-
-  // 加载默认语言包并设置当前语言
-  await loadLocaleMessages(defaultLocale);
+  await setLocale(defaultLocale);
 };
 
-export { i18n, loadLocaleMessages, setupI18n };
+registerLocaleSource({
+  name: 'core-locales',
+  priority: -100,
+  async load(locale) {
+    return (await localesMap[locale]?.())?.default;
+  },
+});
+
+export { i18n, registerLocaleSource, setLocale, setupI18n };

@@ -1,0 +1,22 @@
+.plt-grid {
+  .vxe-table--header {
+    .vxe-header--column {
+      font-weight: var(--plt-font-weight-medium);
+    }
+  }
+
+  .vxe-table--layout-wrapper {
+    background-color: transparent;
+  }
+  .vxe-table--render-default {
+    .vxe-table--body-wrapper {
+      background-color: transparent;
+    }
+  }
+}
+
+.vxe-table--render-wrapper {
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--plt-scrollbar-thumb-color) !important;
+  }
+}

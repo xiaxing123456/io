@@ -22,4 +22,10 @@ export const userRouters: RouteRecordRaw[] = [
     component: viewComponent.Notice,
     meta: { title: '通知', [RouteMetaCustomizeOpsKey.Name]: customizeOps },
   },
+  {
+    path: '/release-resources',
+    name: 'release-resources',
+    component: viewComponent.ReleaseResources,
+    meta: { title: '发布资源', [RouteMetaCustomizeOpsKey.Name]: customizeOps },
+  },
 ];

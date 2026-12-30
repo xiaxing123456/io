@@ -57,6 +57,10 @@ export interface UserAccessState {
   navigationType: MenuStatus;
   /** 菜单列表 */
   menuTreeList: UserMenuOpt[];
+  /** 菜单权限状态 */
+  menuPermissionStatus: {
+    accessible: boolean;
+  };
   /** 当前激活的页签 */
   activeUserTab: string;
   /** 页签列表 */

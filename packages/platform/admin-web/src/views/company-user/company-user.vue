@@ -1,20 +1,62 @@
 <template>
   <div class="plt-container">
-    <div></div>
-    <div class="plt-grid-wrap">
-      <plt-grid ref="pltGridRef" v-bind="pltGridOption"></plt-grid>
-      <vxe-grid v-bind="pltGridOption"></vxe-grid>
+    <div class="plt-header">
+      <plt-action-button-area :actionButtonList="actionButtonList"></plt-action-button-area>
     </div>
+    <div ref="gridWrapRef" class="plt-main">
+      <plt-grid
+        ref="pltGridRef"
+        v-bind="pltGridOption"
+        @select-row="handleSelectChange"
+        @cell-dblclick="triggerUserDialog(DialogTypeEnum.Edit)"
+      >
+        <template #nickname="{ row, column }">
+          <plt-user-avatar
+            v-bind="{ ...row, username: row.nickname, showName: true }"
+          ></plt-user-avatar>
+          <!-- <span>{{ row.nickname }}</span> -->
+        </template>
+      </plt-grid>
+    </div>
+    <plt-pagination
+      v-model:current-page="pagination.page"
+      v-model:page-size="pagination.pageSize"
+      :page-sizes="pagination.pageSizes"
+      :total="pagination.total"
+      @page-change="handlePageChange"
+    ></plt-pagination>
   </div>
+
+  <user-dialog
+    v-if="userDialogInfo.show"
+    v-model="userDialogInfo.show"
+    :type="userDialogInfo.type"
+    :res="userDialogInfo.data"
+    @callback="callbackUserDialog"
+  ></user-dialog>
 </template>
 <script lang="ts" setup>
-import { companyUser } from '@admin-vue/views/company-user/company-user';
+import UserDialog from '@admin-web/views/company-user/components/user-dialog.vue';
 
-const { pltGridRef, pltGridOption } = companyUser();
+import { DialogTypeEnum } from '@admin-web/enums/global.enum';
+import { companyUser } from '@admin-web/views/company-user/company-user';
+
+defineOptions({
+  name: 'company-user',
+});
+
+const {
+  gridWrapRef,
+  pltGridRef,
+  pltGridOption,
+  pagination,
+  handleSelectChange,
+  handlePageChange,
+  userDialogInfo,
+  actionButtonList,
+  triggerUserDialog,
+  callbackUserDialog,
+} = companyUser();
 </script>
 
-<style lang="scss" scoped>
-.plt-grid-wrap {
-  height: calc(100% - 52px);
-}
-</style>
+<style lang="scss" scoped></style>

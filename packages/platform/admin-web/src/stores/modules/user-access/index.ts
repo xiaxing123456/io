@@ -6,8 +6,9 @@ import {
   UserTabsOpt,
 } from '@admin-web/stores/modules/user-access/index.type';
 
+import { generateImageFileUrl } from '@admin-web/apis/file';
 import { currentUserMenu } from '@admin-web/apis/sys-menu';
-import { login } from '@admin-web/apis/users';
+import { getProfileInfo, login, logout } from '@admin-web/apis/users';
 import { MenuStatus } from '@admin-web/enums/global.enum';
 import { PiniaName } from '@admin-web/stores/index.enum';
 import { updateTreeNodeForTree } from '@io-platform/core-common';
@@ -19,10 +20,13 @@ export const userAccessStore = defineStore(PiniaName.UserAccess, {
     return {
       accessToken: null,
       timeStamp: 0,
-      tokenTimeoutValue: 2 * 3600 * 1000, // 默认2小时
+      tokenTimeoutValue: 24 * 3600 * 1000, // 默认2小时
       userInfo: null,
       navigationType: MenuStatus.CompanyPerson,
       menuTreeList: [],
+      menuPermissionStatus: {
+        accessible: false,
+      },
       activeUserTab: '',
       userTabs: [],
     };
@@ -58,20 +62,30 @@ export const userAccessStore = defineStore(PiniaName.UserAccess, {
     // ============= 用户服务控制 ============
     /** 初始化服务 */
     async initServer() {
-      if (this.loginStatus) {
-        // 更新用户菜单
-        await this.updateUserMenu();
-        return;
+      if (!this.loginStatus) {
+        return false;
       }
-      return Promise.resolve(false);
+      // 更新用户信息、更新用户菜单
+      await Promise.all([this.updateUserInfo(), this.updateUserMenu()]);
+      return true;
     },
     /** 登录服务 */
     async loginServer(params: LoginDto) {
       try {
         const { data } = await login(params);
         this.setToken({ accessToken: data.token });
-        this.userInfo = data.userInfo;
+        await this.updateUserInfo();
         await this.updateUserMenu();
+      } catch (error) {
+        logger.log(error);
+      }
+    },
+    /** 登出服务 */
+    async logoutServer() {
+      try {
+        await logout();
+        this.clearToken();
+        this.clearInfo();
       } catch (error) {
         logger.log(error);
       }
@@ -91,6 +105,16 @@ export const userAccessStore = defineStore(PiniaName.UserAccess, {
     /** 清除token信息 */
     clearToken() {
       this.accessToken = null;
+    },
+
+    // ============= 用户信息控制 ============
+    /** 更新用户信息 */
+    async updateUserInfo() {
+      const { data } = await getProfileInfo();
+      this.userInfo = data;
+      if (data.avatarFileId && this.userInfo) {
+        this.userInfo.avatar = generateImageFileUrl(data.avatarFileId);
+      }
     },
 
     // ============= 菜单控制 =================
@@ -121,6 +145,18 @@ export const userAccessStore = defineStore(PiniaName.UserAccess, {
         this.navigationType === MenuStatus.CompanyPerson
           ? MenuStatus.CompanyManagement
           : MenuStatus.CompanyPerson;
+    },
+
+    /** 设置菜单权限状态 */
+    setMenuPermissionStatus(status: UserAccessState['menuPermissionStatus']) {
+      this.menuPermissionStatus = status;
+    },
+
+    /** 获取菜单权限 */
+    getMenuPermissionMask(menuCode: string) {
+      const menuItem = this.menuNameMaps[menuCode];
+      console.log(menuItem);
+      return menuItem.permissionMask;
     },
 
     // ================== 页签控制 ===================
@@ -172,9 +208,14 @@ export const userAccessStore = defineStore(PiniaName.UserAccess, {
     clearInfo() {
       this.clearToken();
       this.userInfo = null;
+
+      this.navigationType = MenuStatus.CompanyPerson;
+      this.menuTreeList = [];
+
+      this.clearUserTab(ClearUserTabType.CloseAll);
     },
   },
   persist: {
-    pick: ['accessToken', 'timeStamp', 'userInfo', 'menuTreeList'],
+    pick: ['accessToken', 'timeStamp', 'userInfo', 'navigationType', 'menuTreeList', 'userTabs'],
   },
 });

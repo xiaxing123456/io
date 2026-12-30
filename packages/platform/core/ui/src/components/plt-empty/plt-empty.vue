@@ -9,7 +9,7 @@
     </div>
     <div class="plt-empty__description">
       <slot name="description">
-        <p>{{ description }}</p>
+        <p>{{ emptyDescription }}</p>
       </slot>
     </div>
     <div class="plt-empty__bottom">
@@ -20,6 +20,8 @@
 
 <script lang="ts" setup>
 import { computed } from 'vue';
+import empty from '../../assets/images/empty/table-empty.webp';
+import { translatePlatform } from '../../locale';
 import { PltEmptyProps } from '../../types/plt-empty/plt-empty';
 
 defineOptions({
@@ -27,11 +29,14 @@ defineOptions({
 });
 
 const props = withDefaults(defineProps<PltEmptyProps>(), {
-  image: '',
+  image: empty,
   width: '',
   height: '',
-  description: '暂无数据',
 });
+
+const emptyDescription = computed(
+  () => props.description || translatePlatform('empty.description')
+);
 
 const imageWidth = computed(() => {
   if (typeof props.width === 'number') return `${props.width}px`;
@@ -69,16 +74,16 @@ const imageStyle = computed(() => {
 }
 
 .plt-empty .plt-empty__description {
-  margin-top: var(--plt-basic-padding-common);
-  font-size: var(--plt-basic-font-size-common);
+  margin-top: var(--plt-padding-s);
+  font-size: var(--plt-font-size-xs);
   box-sizing: border-box;
 }
 
 .plt-empty .plt-empty__bottom {
-  margin-top: var(--plt-basic-padding-xl);
+  margin-top: var(--plt-padding-xl);
 }
 
 .plt-empty .plt-empty__bottom .el-button + .el-button {
-  margin-left: var(--plt-basic-padding-xxl);
+  margin-left: var(--plt-padding-xxl);
 }
 </style>

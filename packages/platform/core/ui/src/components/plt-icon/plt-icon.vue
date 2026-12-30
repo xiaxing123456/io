@@ -8,8 +8,21 @@
     v-bind="attrs"
   />
   <!-- 因为菜单中对span做了隐藏处理，这里暂时用div -->
-  <div v-else-if="svgUse" ref="svgEl" :style="style" class="svg-box inline-block" v-html="svgUse" />
-  <i v-else :class="icon" class="iconfont inline-block text-center" :style="style"></i>
+  <span
+    v-else-if="svgUse"
+    ref="svgEl"
+    :style="style"
+    class="svg-box inline-block"
+    v-bind="attrs"
+    v-html="svgUse"
+  />
+  <i
+    v-else
+    :class="icon"
+    class="iconfont inline-block text-center"
+    :style="style"
+    v-bind="attrs"
+  ></i>
 </template>
 
 <script lang="ts">
@@ -20,6 +33,7 @@ import { fontToSvgMap } from './font-mapping-icon';
 
 export default defineComponent({
   name: 'PltIcon',
+  inheritAttrs: false,
   props: {
     size: {
       type: [Number, String],
@@ -88,6 +102,7 @@ export default defineComponent({
     const resolvedIconComponent = computed(() => {
       const iconKey: string | undefined = props.icon;
 
+      console.log('iconKey', iconKey);
       // 第一步：从 props.icon 中提取（如果存在）
       if (typeof iconKey === 'string' && iconKey.trim()) {
         const directMatch = fontToSvgMap[iconKey] || iconKey;
@@ -142,13 +157,13 @@ export default defineComponent({
 :deep(svg),
 .font-svg {
   display: inline-block;
-  width: var(--plt-icon-svg-size);
-  height: var(--plt-icon-svg-size);
+  width: var(--plt-icon-svg-size, 1em);
+  height: var(--plt-icon-svg-size, 1em);
   vertical-align: baseline !important;
-  margin-right: var(--plt-basic-margin-s);
+  margin-right: var(--plt-margin-s);
 }
 
 .font-svg {
-  margin-right: var(--plt-basic-margin-s);
+  margin-right: var(--plt-margin-s);
 }
 </style>

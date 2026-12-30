@@ -44,14 +44,21 @@ export const pltDialog = (props: PltDialogProps, emits: PltDialogEmits) => {
     emits('update:modelValue', value);
   };
 
-  const modalAttrs = computed(() => ({
-    ...attrs,
-    ...props,
-    beforeHideMethod,
-    onShow: showModal,
-    onMove: handleMove,
-    'onUpdate:modelValue': handleUpdateModelValue,
-  }));
+  const modalAttrs = computed(() => {
+    const className = ` plt-dialog ${props.className}`;
+    const { showFooter: _showFooter, ...modalProps } = props;
+    console.log('modalProps', modalProps, _showFooter, props, attrs);
+    return {
+      ...attrs,
+      ...modalProps,
+      type: 'modal',
+      className,
+      beforeHideMethod,
+      onShow: showModal,
+      onMove: handleMove,
+      'onUpdate:modelValue': handleUpdateModelValue,
+    };
+  });
 
   return {
     pltDialogRef,

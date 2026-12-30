@@ -12,6 +12,18 @@ export interface LoginDto {
   codeKey: string;
 }
 
+/** 修改用户信息 */
+export interface UpdateOwnProfileDto {
+  /** 账号名称 */
+  accountName: string;
+  /** 密码 */
+  nickname: string;
+  /** 手机号 */
+  phone: string;
+  /** 描述 */
+  description: string;
+}
+
 /** 登录返回信息 */
 export interface LoginVo {
   token: string;
@@ -28,12 +40,20 @@ export interface SysUserInfo {
   accountName: string;
   /** 昵称 */
   nickname: string;
+  /** 邮箱 */
+  email: string;
   /** 手机号码 */
   phone: string;
   /** 头像 */
   avatar: string;
+  /** 头像文件id */
+  avatarFileId: number;
+  /** 头像版本号 */
+  avatarVersion: number;
   /** 描述 */
   description: string;
+  /** 状态 */
+  status: number;
   /** 创建时间 */
   createTime: string;
   /** 更新时间 */

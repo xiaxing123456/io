@@ -1,0 +1,20 @@
+:root,
+[data-plt-theme='light'],
+[data-plt-theme='dark'] {
+  // 外边距
+  --plt-margin-xs: 4px;
+  --plt-margin-s: 8px;
+  --plt-margin-m: 12px;
+  --plt-margin-l: 16px;
+  --plt-margin-xl: 24px;
+  --plt-margin-xxl: 32px;
+
+  // 内边距
+  --plt-padding-xs: 4px;
+  --plt-padding-s: 8px;
+  --plt-padding-m: 12px;
+  --plt-padding-l: 16px;
+  --plt-padding-xl: 24px;
+  --plt-padding-xxl: 32px;
+  --plt-padding-xxxl: 48px;
+}

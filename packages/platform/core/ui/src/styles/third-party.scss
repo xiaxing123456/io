@@ -1,0 +1,127 @@
+html[data-plt-theme] {
+  // Element Plus 主题色
+  --el-color-primary: var(--plt-color-primary);
+  --el-color-primary-light-3: var(--plt-color-primary-light-3);
+  --el-color-primary-light-5: var(--plt-color-primary-light-5);
+  --el-color-primary-light-7: var(--plt-color-primary-light-7);
+  --el-color-primary-light-8: var(--plt-color-primary-light-8);
+  --el-color-primary-light-9: var(--plt-color-primary-light-9);
+  --el-color-primary-dark-2: var(--plt-color-primary-light-2);
+  --el-color-white: var(--plt-color-white);
+
+  // Element Plus 状态色
+  --el-color-success: var(--plt-color-success);
+  --el-color-warning: var(--plt-color-warning);
+  --el-color-danger: var(--plt-color-danger);
+  --el-color-error: var(--plt-color-danger);
+  --el-color-info: var(--plt-color-info);
+
+  // Element Plus 背景色
+  --el-bg-color-page: var(--plt-color-bg-page);
+  --el-bg-color: var(--plt-color-bg-container);
+  --el-bg-color-overlay: var(--plt-color-bg-elevated);
+  --el-disabled-bg-color: var(--plt-color-bg-disabled);
+
+  // Element Plus 文本色
+  --el-text-color-primary: var(--plt-color-text-primary);
+  --el-text-color-regular: var(--plt-color-text-secondary);
+  --el-text-color-secondary: var(--plt-color-text-secondary);
+  --el-text-color-placeholder: var(--plt-color-text-placeholder);
+  --el-text-color-disabled: var(--plt-color-text-disabled);
+
+  // Element Plus 边框色
+  --el-border-color: var(--plt-color-border);
+  --el-border-color-light: var(--plt-color-border-light);
+  --el-border-color-lighter: var(--plt-color-border-light);
+  --el-border-color-extra-light: var(--plt-color-border-light);
+
+  // Element Plus 填充色
+  --el-fill-color: var(--plt-color-fill);
+  --el-fill-color-light: var(--plt-color-fill-light);
+  --el-fill-color-lighter: var(--plt-color-bg-page);
+  --el-fill-color-blank: var(--plt-color-bg-container);
+
+  // Element Plus 阴影
+  --el-box-shadow-light: var(--plt-shadow-popup);
+  --el-box-shadow-lighter: var(--plt-shadow-popup);
+
+  // Element Plus 圆角
+  --el-border-radius-small: var(--plt-radius-xs);
+  --el-border-radius-base: var(--plt-radius-s);
+  --el-border-radius-round: var(--plt-radius-l);
+
+  // ========================================= VXE =========================================
+
+  // VXE UI 文本色与主题色
+  --vxe-ui-font-color: var(--plt-color-text-primary);
+  --vxe-ui-font-secondary-color: var(--plt-color-text-secondary);
+  --vxe-ui-font-placeholder-color: var(--plt-color-text-placeholder);
+  --vxe-ui-font-primary-color: var(--plt-color-primary);
+
+  // VXE UI 状态色
+  --vxe-ui-status-success-color: var(--plt-color-success);
+  --vxe-ui-status-info-color: var(--plt-color-info);
+  --vxe-ui-status-warning-color: var(--plt-color-warning);
+  --vxe-ui-status-danger-color: var(--plt-color-danger);
+  --vxe-ui-status-error-color: var(--plt-color-danger);
+
+  // VXE UI 弹层
+  --vxe-ui-base-popup-border-color: var(--plt-color-border);
+  --vxe-ui-base-popup-box-shadow: var(--plt-shadow-popup);
+
+  // VXE UI 交互色
+  --vxe-ui-base-active-background-color: var(--plt-color-active);
+  --vxe-ui-base-hover-background-color: var(--plt-color-hover);
+
+  // VXE UI 布局背景色
+  --vxe-ui-layout-background-color: var(--plt-color-bg-container);
+
+  // VXE UI 输入框
+  --vxe-ui-input-border-color: var(--plt-color-border);
+  --vxe-ui-input-placeholder-color: var(--plt-color-text-placeholder);
+
+  // VXE UI 标签页
+  --vxe-ui-tabs-card-header-background-color: var(--plt-color-bg-page);
+  --vxe-ui-tabs-close-hover-background-color: var(--plt-color-hover);
+
+  // VXE UI 菜单
+  --vxe-ui-menu-collapse-wrapper-box-shadow: var(--plt-shadow-popup);
+
+  // VXE UI 树
+  --vxe-ui-tree-node-height: var(--plt-tree-node-height);
+  --vxe-ui-tree-node-hover-background-color: var(--plt-color-hover);
+  --vxe-ui-tree-node-current-background-color: var(--plt-color-active);
+  --vxe-ui-tree-node-hover-current-background-color: var(--plt-color-active);
+
+  // VXE UI 未提供树节点按下态和当前节点文字色变量
+  .vxe-tree .vxe-tree--node-item {
+    &:active {
+      background-color: var(--plt-color-active);
+    }
+
+    &.is--current {
+      color: var(--plt-color-primary);
+    }
+  }
+
+  // 确保按下态优先于 VXE UI 的移入态和当前移入态
+  .vxe-tree.node--hover .vxe-tree--node-item:hover:active,
+  .vxe-tree.node--hover .vxe-tree--node-item:hover.is--current:active {
+    background-color: var(--plt-color-active);
+  }
+
+  // VXE UI 表格
+  --vxe-ui-table-header-background-color: var(--plt-color-primary-light-8);
+  --vxe-ui-table-column-to-row-background-color: var(--plt-color-fill-light);
+  --vxe-ui-table-column-hover-background-color: var(--plt-color-hover);
+  --vxe-ui-table-column-current-background-color: var(--plt-color-active);
+  --vxe-ui-table-column-hover-current-background-color: var(--plt-color-active);
+  --vxe-ui-table-border-color: var(--plt-color-border-light);
+  --vxe-ui-table-row-hover-background-color: var(--plt-color-hover);
+  --vxe-ui-table-row-striped-background-color: var(--plt-color-bg-page);
+  --vxe-ui-table-row-hover-striped-background-color: var(--plt-color-hover);
+  --vxe-ui-table-row-current-background-color: var(--plt-color-active);
+  --vxe-ui-table-row-hover-current-background-color: var(--plt-color-active);
+  --vxe-ui-table-row-checkbox-checked-background-color: var(--plt-color-active);
+  --vxe-ui-table-row-hover-checkbox-checked-background-color: var(--plt-color-active);
+}

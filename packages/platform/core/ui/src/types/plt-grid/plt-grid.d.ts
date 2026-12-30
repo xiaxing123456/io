@@ -1,65 +1,34 @@
-import type { Sortable } from 'sortablejs';
-import type { VxeGridProps, VxeTableDefines } from 'vxe-table';
+import type { VxeGridDefines, VxeGridEvents, VxeGridProps, VxeTableDefines } from 'vxe-table';
 
-/** plt-grid 自有属性，避免把 VxeGridProps 的 boolean 默认值透传成 false */
-export interface PltGridOwnProps {
-  /** 是否显示表格列拖拽按钮 默认false */
-  showDragBtn?: boolean;
-  /** 是否多选 默认true */
-  multipleChoice?: boolean;
+type PltGridSelectionParams =
+  | VxeGridDefines.CellClickEventParams<unknown>
+  | VxeGridDefines.CheckboxChangeEventParams<unknown>
+  | VxeGridDefines.CheckboxAllEventParams<unknown>;
 
-  /** 自定义列拖拽 默认false */
-  customColumnDrag?: boolean;
-  customColumnDragConfig?: {
-    /** 是否禁用拖拽按钮，该返回值决定是否为拖拽按钮禁用状态 */
-    disabledMethod?: (column: VxeTableDefines.ColumnInfo) => boolean;
+/** Vue 透传给 VXE Grid 的属性及事件监听器 */
+export type PltGridAttrs = VxeGridProps<unknown> &
+  Record<string, unknown> & {
+    onCellClick?: VxeGridEvents.CellClick<unknown> | VxeGridEvents.CellClick<unknown>[];
+    onCheckboxChange?:
+      | VxeGridEvents.CheckboxChange<unknown>
+      | VxeGridEvents.CheckboxChange<unknown>[];
+    onCheckboxAll?: VxeGridEvents.CheckboxAll<unknown> | VxeGridEvents.CheckboxAll<unknown>[];
   };
-}
 
-/** 表格组件属性：对外保留 VXE 配置类型，组件内部 defineProps 只使用 PltGridOwnProps */
-export type PltGridProps = Omit<VxeGridProps, 'columns'> & PltGridOwnProps & {
+/** 表格组件属性，保留 VXE 配置并覆盖 columns 类型 */
+export type PltGridProps<T = AnyObj> = Omit<VxeGridProps<T>, 'columns'> & {
+  /** 是否多选。默认 true；true 显示复选列，false 使用当前行高亮进行单选 */
+  multipleChoice?: boolean;
   /** 表格列 */
-  columns?: PltColumn[];
+  columns: PltColumn[];
+  data: T[];
 };
 
-export interface PltGridEmits {
-  /** 列拖拽开始 */
-  (
-    e: 'column-drag-start',
-    res: {
-      column: VxeTableDefines.ColumnInfo;
-      $event: Sortable.SortableEvent;
-    }
-  ): void;
-  /** 更新拖拽列 */
-  (e: 'update-drag-columns', fullColumn: VxeTableDefines.ColumnInfo[]);
-  /** 脱出表格触发事件 */
-  (
-    e: 'column-move-to-group',
-    res: {
-      newColumn: VxeTableDefines.ColumnInfo;
-      oldColumn: VxeTableDefines.ColumnInfo;
-      $event: Sortable.SortableEvent;
-    }
-  );
-  /** 列拖拽结束 */
-  (
-    e: 'column-drag-end',
-    res: {
-      newColumn: VxeTableDefines.ColumnInfo;
-      oldColumn: VxeTableDefines.ColumnInfo;
-      fullColumn: VxeTableDefines.ColumnInfo[];
-      $event: Sortable.SortableEvent;
-    }
-  );
-  /**列拖拽移动 */
-  (
-    e: 'column-drag-move',
-    res: {
-      $event: Sortable.SortableEvent;
-    }
-  );
-}
+export type PltGridEmit = {
+  /** 多选时返回复选记录，单选时返回当前点击行 */
+  (event: 'select-row', params: PltGridSelectionParams & { rows: unknown[] }): void;
+  (event: 'cell-dblclick', params: VxeGridDefines.CellDblclickEventParams<unknown>): void;
+};
 
 export interface PltColumn extends VxeTableDefines.ColumnOptions {
   /** 是否自适应宽度- 应用最后一列是否自动扑满 */

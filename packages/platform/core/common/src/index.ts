@@ -24,6 +24,7 @@ import * as styleUtils from './utils/style';
 import * as subscriberUtils from './utils/subscriber';
 import * as timeUtils from './utils/time';
 import * as treeUtils from './utils/tree';
+import * as flattenTreeUtils from './utils/tree/flatten-tree';
 import * as uuidUtils from './utils/uuid';
 
 // const logger = PltLogger.generateCustomizeLogger({ useLogger: true });
@@ -66,6 +67,7 @@ export {
     domUtils,
     equalUtils,
     fileUtils,
+    flattenTreeUtils,
     keyConverterUtils,
     listUtils,
     mathFormatUtils,
@@ -80,11 +82,11 @@ export {
 
 // 导出常用函数(便于直接使用)
 export { evaluateLogic, getSortValForOptionIndex, getTrimData } from './utils/array';
-export { hasPltAuth } from './utils/auth';
+export { hasAllPermissions, hasAnyPermission, hasPltAuth } from './utils/auth';
 export { compose } from './utils/compose';
 export { appendElement, createElment, getActiveDialogSubBox } from './utils/dom';
 export { isEqual, isEqualTrim } from './utils/equal';
-export { getFileType } from './utils/file';
+export { formatFileSize, getFileName, getFileType } from './utils/file';
 export { dealWithChildren, MoveTypeEnum, objRowMove } from './utils/list';
 export {
     formatFloat,

@@ -1,35 +1,81 @@
 import type { VxeGridProps, VxeTableMethods } from 'vxe-table';
 
-import { computed, nextTick, onMounted, ref, useAttrs } from 'vue';
-import type { PltGridEmits, PltGridOwnProps } from '../../types/plt-grid/plt-grid';
-import { usePltGridDrag } from './composables/use-drag';
+import { computed, ref, useAttrs, useSlots } from 'vue';
 
-export const pltGrid = (props: PltGridOwnProps, emits: PltGridEmits) => {
-  const attrs = useAttrs() as VxeGridProps;
+import type { PltGridAttrs, PltGridEmit, PltGridProps } from '../../types';
+import { useEvents } from './composables/use-events';
+
+export const pltGrid = (
+  props: Required<Pick<PltGridProps<unknown>, 'multipleChoice'>>,
+  emit: PltGridEmit
+) => {
+  const attrs: PltGridAttrs = useAttrs();
+  const slots = useSlots();
 
   const pltGridRef = ref<VxeTableMethods>();
+  const slotNames = computed(() => Object.keys(slots).filter(slotName => slotName !== 'empty'));
+  const events = useEvents(props, attrs, emit);
 
-  // 统一的列配置管理
-  const { headerCellClassName, initGridColumnsDrag } = usePltGridDrag({ props, attrs, emits, pltGridRef });
+  const defaultConfig: VxeGridProps = {
+    showOverflow: true, // 默认溢出隐藏
+    height: '100%',
+    border: 'full',
+    stripe: true,
+  };
 
-  const getAttrs = computed(() => {
-    const gridAttrs: VxeGridProps & Record<string, unknown> = { ...attrs };
-
-    if (props.customColumnDrag || attrs.headerCellClassName) {
-      gridAttrs.headerCellClassName = headerCellClassName;
-    }
-
-    return gridAttrs;
+  /**
+   * 是否有空数据插槽
+   */
+  const hasEmptySlot = computed(() => {
+    return Boolean(slots.empty);
   });
 
-  onMounted(async () => {
-    await nextTick();
-    // 初始化表格拖拽列
-    initGridColumnsDrag();
+  const getAttrs = computed(() => {
+    // 这些事件由 useEvents 统一接管，移除后再通过模板绑定，避免同一监听器触发两次。
+    const {
+      onCellClick: _onCellClick,
+      onCheckboxChange: _onCheckboxChange,
+      onCheckboxAll: _onCheckboxAll,
+      ...gridAttrs
+    } = attrs;
+    const columns = [...(attrs.columns || [])];
+
+    if (props.multipleChoice && !columns.some(column => column.type === 'checkbox')) {
+      columns.unshift({ type: 'checkbox', title: '', width: 60, align: 'center' });
+    }
+
+    const options: VxeGridProps = {
+      ...defaultConfig,
+      ...gridAttrs,
+      columns,
+      rowConfig: {
+        isCurrent: true,
+        isHover: true,
+        ...attrs.rowConfig,
+      },
+      columnConfig: {
+        resizable: true,
+        ...attrs.columnConfig,
+      },
+    };
+
+    if (props.multipleChoice) {
+      options.checkboxConfig = {
+        highlight: true,
+        ...attrs.checkboxConfig,
+        trigger: 'default',
+        isShiftKey: false,
+      };
+    }
+
+    return options;
   });
 
   return {
     pltGridRef,
     getAttrs,
+    slotNames,
+    hasEmptySlot,
+    ...events,
   };
 };

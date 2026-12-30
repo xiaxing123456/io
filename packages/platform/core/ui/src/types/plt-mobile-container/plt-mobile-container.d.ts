@@ -1,11 +1,12 @@
-import type {
-  PaneData,
-  SplitpanesResizePayload,
-  SplitpanesResizedPayload,
-} from 'splitpanes';
+import type { PaneData, SplitpanesResizePayload, SplitpanesResizedPayload } from 'splitpanes';
 
 export type PltMobileContainerOrientation = 'row' | 'column';
 export type PltMobileContainerSize = number | string;
+
+export interface PltMobileContainerPaneAttrs extends Record<string, unknown> {
+  /** 边缘吸附阈值，单位为百分比；0 表示禁用 */
+  snapSize?: number;
+}
 
 export interface PltMobileContainerPaneConfig {
   /** 面板唯一标识 */
@@ -25,7 +26,7 @@ export interface PltMobileContainerPaneConfig {
   /** 面板自定义样式 */
   style?: unknown;
   /** 透传到 Pane 的属性 */
-  attrs?: Record<string, unknown>;
+  attrs?: PltMobileContainerPaneAttrs;
   /** 用户自定义数据 */
   data?: unknown;
 }
@@ -62,29 +63,21 @@ export interface PltMobileContainerPayloadExtra {
 
 export interface PltMobileContainerProps {
   /** 面板配置数据 */
-  data?: PltMobileContainerPaneConfig[];
-  /** 布局方向 */
-  orientation?: PltMobileContainerOrientation;
+  data: PltMobileContainerPaneConfig[];
   /** splitpanes 自定义类名 */
   splitpanesClass?: unknown;
   /** splitpanes 自定义样式 */
   splitpanesStyle?: unknown;
   /** 是否 RTL */
-  rtl: boolean;
+  rtl?: boolean;
   /** 是否展示首个分割条 */
-  firstSplitter: boolean;
-  /** 左侧默认宽度 */
-  leftDefaultWidth: number;
-  /** 左侧最小宽度 */
-  leftMinWidth: number;
-  /** 右侧预览区域最小宽度 */
-  rightMinWidth: number;
+  firstSplitter?: boolean;
   /** 是否为上下分割 */
-  horizontal: boolean;
+  horizontal?: boolean;
   /** 拖拽时是否推动其他面板 */
-  pushOtherPanes: boolean;
+  pushOtherPanes?: boolean;
   /** 是否允许双击分割条最大化面板 */
-  dblClickSplitter: boolean;
+  dblClickSplitter?: boolean;
 }
 
 export interface PltMobileContainerSlotScope {

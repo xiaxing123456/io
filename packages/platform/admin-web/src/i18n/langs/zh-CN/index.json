@@ -1,6 +1,24 @@
 {
   "admin-web": {
-    "global": {},
+    "global": {
+      "cancel_btn": "取消",
+      "all_cancel_btn": "取消全部",
+      "confirm_btn": "确定",
+
+      "field_account_name": "账号",
+      "field_nickname": "姓名",
+      "field_email": "邮箱",
+      "field_phone": "电话",
+      "field_role": "角色",
+      "field_status": "状态",
+
+      "field_file_name": "文件名称",
+      "field_file_size": "文件大小",
+      "field_progress": "上传进度",
+      "field_operation": "操作",
+
+      "span_no_permission": "暂无权限，请联系管理员"
+    },
     "message": {
       "placeholder": {
         "span_input": "请输入",
@@ -8,9 +26,131 @@
         "span_input_password": "请输入密码"
       }
     },
+    "formatter": {
+      "user_status_disabled": "禁用",
+      "user_status_normal": "正常"
+    },
     "login_page": {
       "title": "用户登录",
       "login": "登录"
+    },
+    "company_role": {
+      "permission_all": "全部",
+      "add_user_dialog": {
+        "title": "添加用户",
+        "selected": "已选择",
+        "clear_all": "清除全部"
+      }
+    },
+    "power_management": {
+      "add_permission_dialog": {
+        "title": "添加权限",
+        "role_tab": "角色",
+        "user_tab": "用户",
+        "permission_tab": "权限",
+        "selected": "已选择",
+        "selected_roles": "已选角色",
+        "selected_users": "已选用户",
+        "empty_roles": "暂无已选角色",
+        "empty_users": "暂无已选用户",
+        "select_subject": "请选择角色或用户",
+        "select_permission": "请选择权限"
+      }
+    },
+    "file_management": {
+      "folder_tree": {
+        "create": "新建",
+        "move": "移动",
+        "rename": "重命名",
+        "delete": "删除",
+        "delete_confirm": "确定删除文件夹？",
+        "confirm_btn": "确定",
+        "cancel_btn": "取消",
+        "folder_name_required": "请输入文件夹名称",
+        "folder_name_duplicated": "文件夹名称已存在"
+      }
+    },
+    "release_resources": {
+      "create_draft_title": "创建资源草稿",
+      "new_version_title": "发布新版本",
+      "edit_draft_title": "编辑资源草稿",
+      "field_name": "名称",
+      "field_category": "类别",
+      "field_supported_platforms": "支持平台",
+      "field_price": "售价",
+      "field_icon": "图标",
+      "field_screenshots": "截图",
+      "field_video_preview_url": "视频预览地址",
+      "field_description": "资源描述",
+      "field_resource_pack": "资源包",
+      "field_version": "版本号",
+      "field_release_note": "发布说明",
+      "platform_html5": "HTML5",
+      "select_image": "选择图片",
+      "upload": "上传",
+      "back": "返回",
+      "save": "保存",
+      "save_draft": "保存草稿",
+      "new_version": "发布新版本",
+      "icon_tip": "支持 jpg 或 png 格式，且单张不超过 2048KB",
+      "screenshot_limit_tip": "最多 5 张截图",
+      "screenshot_size_tip": "尺寸高与宽最小 500px，最大 2048px（推荐 1200 * 900px，比例建议尽量 4:3）",
+      "resource_pack_tip": "zip 文件不能超过 100mb",
+      "required_name": "请输入名称",
+      "required_category": "请选择类别",
+      "required_platform": "请选择支持平台",
+      "required_icon": "请上传图标",
+      "required_screenshot": "请至少上传一张截图",
+      "required_description": "请输入资源描述",
+      "required_resource_pack": "请上传资源包",
+      "required_version": "请输入版本号",
+      "screenshot_maximum": "截图最多上传 5 张",
+      "missing_screenshot_file": "截图文件缺少上传数据",
+      "invalid_operation": "资源操作参数不完整",
+      "operation_success": "操作成功"
+    },
+    "file_preview": {
+      "title": "资源预览",
+      "subtitle": "在隔离环境中查看已发布资源",
+      "iframe_title": "资源预览内容",
+      "loading": "正在准备",
+      "ready": "预览就绪",
+      "loading_title": "正在准备预览环境",
+      "loading_description": "资源加载完成后，预览内容会显示在这里"
+    },
+    "file_upload": {
+      "title": "文件上传",
+      "uploading_tab": "正在上传",
+      "completed_tab": "已完成",
+      "failed_tab": "上传失败",
+      "cancel_all": "取消全部",
+      "clear_all": "全部清空",
+      "select_files": "选择文件",
+      "clear_finished": "清除已完成",
+      "file_name": "文件名称",
+      "file_size": "文件大小",
+      "progress": "上传进度",
+      "status": "状态",
+      "operation": "操作",
+      "retry": "重试",
+      "cancel": "取消",
+      "pending": "等待上传",
+      "hashing": "计算文件校验值",
+      "uploading": "上传中",
+      "completing": "完成文件校验",
+      "binding": "保存文件信息",
+      "success": "上传成功",
+      "error": "上传失败",
+      "cancelled": "已取消",
+      "close_confirm": "仍有文件正在上传，确定关闭吗？",
+      "upload_failed": "文件上传失败",
+      "select_file_required": "请选择文件",
+      "task_not_found": "上传任务不存在",
+      "target_not_found": "请选择目标文件夹",
+      "session_missing": "上传检查响应缺少会话参数",
+      "hash_failed": "文件校验失败",
+      "transport": "传输文件",
+      "folder": "目标文件夹"
     }
   }
 }

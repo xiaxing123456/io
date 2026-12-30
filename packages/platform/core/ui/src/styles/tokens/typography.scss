@@ -1,0 +1,26 @@
+:root,
+[data-plt-theme='light'],
+[data-plt-theme='dark'] {
+  // 字号
+  --plt-font-size-xxs: 12px;
+  --plt-font-size-xs: 14px;
+  --plt-font-size-s: 15px;
+  --plt-font-size-ms: 16px;
+  --plt-font-size-m: 18px;
+  --plt-font-size-l: 20px;
+
+  // 字重
+  --plt-font-weight-light: 350;
+  --plt-font-weight-normal: 400;
+  --plt-font-weight-regular: 450;
+  --plt-font-weight-medium: 500;
+  --plt-font-weight-bold: 600;
+  --plt-font-weight-heavy: 650;
+  --plt-font-weight-bolder: 700;
+
+  // 图标尺寸
+  --plt-icon-size-common: 14px;
+  --plt-icon-size-btn: 16px;
+  --plt-icon-size-menu: 18px;
+  --plt-icon-size-header: 22px;
+}

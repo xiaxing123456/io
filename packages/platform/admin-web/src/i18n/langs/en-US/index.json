@@ -1,1 +1,132 @@
-{}
+{
+  "admin-web": {
+    "global": {
+      "cancel_btn": "Cancel",
+      "all_cancel_btn": "Cancel all",
+      "confirm_btn": "Confirm",
+      "field_status": "Status",
+      "field_file_name": "File name",
+      "field_file_size": "File size",
+      "field_progress": "Progress",
+      "field_operation": "Operation"
+    },
+    "company_role": {
+      "permission_all": "All",
+      "add_user_dialog": {
+        "title": "Add Users",
+        "selected": "Selected",
+        "clear_all": "Clear All"
+      }
+    },
+    "power_management": {
+      "add_permission_dialog": {
+        "title": "Add Permission",
+        "role_tab": "Roles",
+        "user_tab": "Users",
+        "permission_tab": "Permissions",
+        "selected": "Selected",
+        "selected_roles": "Selected Roles",
+        "selected_users": "Selected Users",
+        "empty_roles": "No selected roles",
+        "empty_users": "No selected users",
+        "select_subject": "Select a role or user",
+        "select_permission": "Select a permission"
+      }
+    },
+    "file_management": {
+      "folder_tree": {
+        "create": "New Folder",
+        "move": "Move",
+        "rename": "Rename",
+        "delete": "Delete",
+        "delete_confirm": "Are you sure you want to delete this folder?",
+        "confirm_btn": "Confirm",
+        "cancel_btn": "Cancel",
+        "folder_name_required": "Enter a folder name",
+        "folder_name_duplicated": "The folder name already exists"
+      }
+    },
+    "release_resources": {
+      "create_draft_title": "Create resource draft",
+      "new_version_title": "Publish new version",
+      "edit_draft_title": "Edit resource draft",
+      "field_name": "Name",
+      "field_category": "Category",
+      "field_supported_platforms": "Supported platforms",
+      "field_price": "Price",
+      "field_icon": "Icon",
+      "field_screenshots": "Screenshots",
+      "field_video_preview_url": "Video preview URL",
+      "field_description": "Resource description",
+      "field_resource_pack": "Resource package",
+      "field_version": "Version",
+      "field_release_note": "Release notes",
+      "platform_html5": "HTML5",
+      "select_image": "Select image",
+      "upload": "Upload",
+      "back": "Back",
+      "save": "Save",
+      "save_draft": "Save draft",
+      "new_version": "Publish new version",
+      "icon_tip": "JPG or PNG only; each file must be no larger than 2048 KB",
+      "screenshot_limit_tip": "Up to 5 screenshots",
+      "screenshot_size_tip": "Width and height must be between 500 px and 2048 px (1200 x 900 px recommended; 4:3 ratio preferred)",
+      "resource_pack_tip": "ZIP files must not exceed 100 MB",
+      "required_name": "Enter a name",
+      "required_category": "Select a category",
+      "required_platform": "Select a supported platform",
+      "required_icon": "Upload an icon",
+      "required_screenshot": "Upload at least one screenshot",
+      "required_description": "Enter a resource description",
+      "required_resource_pack": "Upload a resource package",
+      "required_version": "Enter a version",
+      "screenshot_maximum": "You can upload up to 5 screenshots",
+      "missing_screenshot_file": "Screenshot upload data is missing",
+      "invalid_operation": "Resource operation parameters are incomplete",
+      "operation_success": "Operation successful"
+    },
+    "file_preview": {
+      "title": "Resource preview",
+      "subtitle": "View the published resource in an isolated environment",
+      "iframe_title": "Resource preview content",
+      "loading": "Preparing",
+      "ready": "Preview ready",
+      "loading_title": "Preparing the preview environment",
+      "loading_description": "The preview will appear here when the resource is ready"
+    },
+    "file_upload": {
+      "title": "File upload",
+      "uploading_tab": "Uploading",
+      "completed_tab": "Completed",
+      "failed_tab": "Upload failed",
+      "cancel_all": "Cancel all",
+      "clear_all": "Clear all",
+      "select_files": "Select files",
+      "clear_finished": "Clear finished",
+      "file_name": "File name",
+      "file_size": "File size",
+      "progress": "Progress",
+      "status": "Status",
+      "operation": "Operation",
+      "retry": "Retry",
+      "cancel": "Cancel",
+      "pending": "Waiting",
+      "hashing": "Calculating checksum",
+      "uploading": "Uploading",
+      "completing": "Verifying",
+      "binding": "Saving file",
+      "success": "Uploaded",
+      "error": "Upload failed",
+      "cancelled": "Cancelled",
+      "close_confirm": "Files are still uploading. Close anyway?",
+      "upload_failed": "File upload failed",
+      "select_file_required": "Please select files",
+      "task_not_found": "Upload task not found",
+      "target_not_found": "Please select a target folder",
+      "session_missing": "Upload session information is missing",
+      "hash_failed": "File checksum failed",
+      "transport": "Transfer files",
+      "folder": "Target folder"
+    }
+  }
+}

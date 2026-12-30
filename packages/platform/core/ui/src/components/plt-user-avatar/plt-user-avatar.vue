@@ -11,7 +11,7 @@
       v-else
       class="plt-user-avatar__text"
       :style="{
-        background: bgColor || '#006EFF',
+        background: bgColor || undefined,
         width: `${size}px`,
         height: `${size}px`,
         lineHeight: `${size}px`,
@@ -32,16 +32,13 @@ type PltUserProps = import('../../types/plt-user-avatar/plt-user-avatar').PltUse
 defineOptions({
   name: 'PltUserAvatar',
 });
-const props = withDefaults(
-  defineProps<PltUserProps>(),
-  {
-    avatar: '',
-    size: 26,
-    bgColor: 'linear-gradient(#4c99ff, #006eff)',
-    username: '',
-    showName: false,
-  }
-);
+const props = withDefaults(defineProps<PltUserProps>(), {
+  avatar: '',
+  size: 26,
+  bgColor: '',
+  username: '',
+  showName: false,
+});
 const emits = defineEmits(['click']);
 const getAvatarText = computed(() => {
   return props.username ? props.username.slice(-1) : '';
@@ -63,11 +60,14 @@ const triggerClick = () => {
   }
   &__text {
     display: inline-block;
-    color: #ffffff;
-    background: linear-gradient(#4c99ff, #006eff);
+    color: var(--plt-user-avatar-color);
+    background: var(--plt-user-avatar-background);
+    border-radius: 50%;
+    text-align: center;
   }
   &__username {
-    padding-left: 6px;
+    padding-left: var(--plt-user-avatar-name-gap);
+    color: var(--plt-user-avatar-name-color);
   }
 }
 </style>

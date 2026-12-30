@@ -3,13 +3,15 @@ import type {
   NavigationGuardNext,
   NavigationGuardWithThis,
   NavigationHookAfter,
+  RouteLocationNormalized,
   RouteLocationNormalizedGeneric,
   RouteLocationNormalizedLoadedGeneric,
   Router,
 } from 'vue-router';
 
+import { menuCanAccess } from '@admin-web/apis/power-managemement';
 import { LOGIN_PAGE_NAME } from '@admin-web/router/modules/config';
-import { isIgnoreLoginPath } from '@admin-web/router/tools/common';
+import { isExamineIgnorePath, isIgnoreLoginPath } from '@admin-web/router/tools/common';
 import { userAccessStore } from '@admin-web/stores/modules/user-access';
 
 /**
@@ -30,16 +32,19 @@ export const useRouteGuard = (router: Router, options?: UseRouteGuardOptions): R
    * @param from
    * @param next
    */
-  const handleRoutePermission = (
+  const handleRoutePermission = async (
     to: RouteLocationNormalizedGeneric,
     _from: RouteLocationNormalizedLoadedGeneric,
     next: NavigationGuardNext
   ) => {
-    const userStore = userAccessStore();
+    const userAccess = userAccessStore();
 
     // 如果是默认首页
     if (to.path === '/') {
-      const defaultHomeMenu = userStore.defaultHomeMenu;
+      const defaultHomeMenu = userAccess.defaultHomeMenu;
+      if (!defaultHomeMenu) {
+        await userAccess.initServer();
+      }
       if (defaultHomeMenu) {
         next({
           ...defaultHomeMenu.routerLink,
@@ -47,12 +52,27 @@ export const useRouteGuard = (router: Router, options?: UseRouteGuardOptions): R
         });
         return;
       }
-      next({
-        name: 'PageError403',
-      });
+      if (defaultHomeMenu)
+        next({
+          name: 'PageError403',
+        });
       return;
     }
     next();
+  };
+
+  const checkAuth = async (to: RouteLocationNormalized) => {
+    const userAccess = userAccessStore();
+    if (to.name)
+      try {
+        const { data } = await menuCanAccess(to.name as string);
+        userAccess.setMenuPermissionStatus(data);
+      } catch (e) {
+        userAccess.setMenuPermissionStatus({
+          accessible: false,
+        });
+        console.log('checkAuth error', e);
+      }
   };
 
   // 默认前置守卫
@@ -99,6 +119,7 @@ export const useRouteGuard = (router: Router, options?: UseRouteGuardOptions): R
   // 默认后置钩子
   const $_afterEach: NavigationHookAfter = to => {
     const userAccess = userAccessStore();
+    console.log('$_afterEach', to);
     // 更新页签
     if (userAccess.loginStatus) {
       userAccess.addUserTab({
@@ -111,5 +132,23 @@ export const useRouteGuard = (router: Router, options?: UseRouteGuardOptions): R
     }
   };
   router?.afterEach(options?.afterEach || $_afterEach);
+
+  // 默认解析守卫
+  const $_beforeResolve: NavigationGuardWithThis<undefined> = async to => {
+    console.log('$_beforeResolve', to);
+    if (isExamineIgnorePath(to)) {
+      const userAccess = userAccessStore();
+      userAccess.setMenuPermissionStatus({
+        accessible: true,
+      });
+      return true;
+    }
+
+    // 检测权限
+    checkAuth(to);
+    return true;
+  };
+
+  router?.beforeResolve(options?.beforeResolve || $_beforeResolve);
   return router;
 };

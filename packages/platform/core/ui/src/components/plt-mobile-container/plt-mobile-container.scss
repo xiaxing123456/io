@@ -27,29 +27,72 @@
       display: flex;
       justify-content: center;
       overflow: auto;
-      background: var(--plt-mobile-container-preview-bg, #f5f7fa);
+      background: var(--plt-mobile-container-preview-bg);
     }
   }
 
   .splitpanes__splitter {
     position: relative;
+    z-index: 1;
     box-sizing: border-box;
     flex-shrink: 0;
-    background: var(--plt-mobile-container-splitter-bg, #e5e7eb);
+    background: transparent;
     transition: background-color 0.2s ease;
-  }
 
-  .splitpanes__splitter:hover {
-    background: var(--plt-mobile-container-splitter-hover-bg, var(--el-color-primary, #409eff));
+    &::before {
+      position: absolute;
+      content: '';
+      border-radius: var(--plt-radius-xs);
+      background: var(--plt-mobile-container-splitter-bg);
+      transition:
+        width 0.2s ease,
+        height 0.2s ease,
+        background-color 0.2s ease;
+    }
+
+    &:hover,
+    &:active {
+      background: var(--plt-mobile-container-splitter-hover-track-bg);
+
+      &::before {
+        background: var(--plt-mobile-container-splitter-hover-bg);
+      }
+    }
   }
 
   .splitpanes--vertical > .splitpanes__splitter {
-    width: var(--plt-mobile-container-splitter-size, 6px);
+    width: var(--plt-mobile-container-splitter-size);
     cursor: col-resize;
+
+    &::before {
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: var(--plt-mobile-container-splitter-line-size);
+      transform: translateX(-50%);
+    }
+
+    &:hover::before,
+    &:active::before {
+      width: var(--plt-mobile-container-splitter-active-line-size);
+    }
   }
 
   .splitpanes--horizontal > .splitpanes__splitter {
-    height: var(--plt-mobile-container-splitter-size, 6px);
+    height: var(--plt-mobile-container-splitter-size);
     cursor: row-resize;
+
+    &::before {
+      top: 50%;
+      right: 0;
+      left: 0;
+      height: var(--plt-mobile-container-splitter-line-size);
+      transform: translateY(-50%);
+    }
+
+    &:hover::before,
+    &:active::before {
+      height: var(--plt-mobile-container-splitter-active-line-size);
+    }
   }
 }
